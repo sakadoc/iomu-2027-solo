@@ -2650,6 +2650,9 @@
 .iomu-fx--zoom:not(.is-in){translate:0 48px}
 .iomu-fx--left:not(.is-in){translate:-110px 0;rotate:y 14deg}
 .iomu-fx--right:not(.is-in){translate:110px 0;rotate:y -14deg}
+@media (max-width:1023px){.iomu-fx--left:not(.is-in),.iomu-fx--right:not(.is-in){translate:0 32px;rotate:none}}
+#iomu-scroll-main,#iomu-chapters-wrapper,#iomu-chapters-wrapper > section{max-width:100%;overflow-x:clip}
+#iomu-chapters-wrapper .pointer-events-auto{max-width:100%;overflow-wrap:break-word}
 .iomu-fx--tilt{transform-origin:50% 100%}
 .iomu-fx--tilt:not(.is-in){translate:0 90px;rotate:x 22deg}
 .iomu-fx--container-scroll{transform-origin:50% 50%;will-change:transform,opacity}
@@ -2894,7 +2897,7 @@
     const soloIntroLandmarks = EVENT_DATA.landmarks.filter((l) => l.chapterId === 'about');
 
     uiRoot.innerHTML = `
-      <header class="fixed inset-x-0 top-0 z-40 border-b border-kawung-gold/30 bg-keraton/95 backdrop-blur-md iomu-kawung-accent">
+      <header class="fixed inset-x-0 top-0 z-40 max-w-full overflow-x-clip border-b border-kawung-gold/30 bg-keraton/95 backdrop-blur-md iomu-kawung-accent">
         <!-- Top Bar: Email, Social Icons (YouTube, Instagram), Search -->
         <div class="border-b border-kawung-gold/20 bg-keraton/95 px-3 py-1 text-[11px] text-ivory/85 sm:px-6">
           <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
@@ -2963,7 +2966,7 @@
         </div>
       </header>
 
-      <main id="iomu-scroll-main" class="relative">
+      <main id="iomu-scroll-main" class="relative w-full max-w-full" style="overflow-x:clip;">
         <div id="iomu-chapters-wrapper" class="relative z-10 pointer-events-none transition-opacity duration-300 ${state.selectedItem ? 'opacity-10' : ''}">
 
           <!-- SCENE 01 — HOME (HERO WITH IOMU 2026 BG + ASSOCIATES + TWO WELCOME MESSAGES) -->
