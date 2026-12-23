@@ -1714,6 +1714,63 @@
     renderDetailDrawer();
   }
 
+  function closeSpeakerModal() {
+    const modal = document.getElementById('iomu-speaker-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function openSpeakerModal(sp) {
+    const modal = document.getElementById('iomu-speaker-modal');
+    if (!modal || !sp) return;
+    const photoHtml = sp.photo
+      ? `<img src="${escapeHtml(sp.photo)}" alt="${escapeHtml(L(sp.fullName))}" class="h-full w-full object-cover" />`
+      : `<div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-emerald/80 to-keraton p-4 text-center"><span class="text-4xl">🩺</span><span class="mt-2 font-display text-[10px] font-extrabold uppercase tracking-wider text-kawung-gold">${t('photoTba')}</span></div>`;
+    modal.innerHTML = `
+      <div id="iomu-speaker-modal-card" class="iomu-modal-zoom relative w-full max-w-2xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-ivory text-keraton shadow-keraton">
+        <div class="flex items-start justify-between gap-4 border-b border-kawung-gold/40 bg-keraton px-6 py-4 text-ivory">
+          <div>
+            <span class="inline-block rounded-full border border-kawung-gold/60 bg-emerald/80 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-light-gold">${escapeHtml(L(sp.slotLabel))}</span>
+            <h3 class="mt-1 font-display text-lg sm:text-xl font-extrabold text-ivory">${escapeHtml(L(sp.fullName))}</h3>
+            <p class="text-xs font-semibold text-kawung-gold">${escapeHtml(L(sp.titles))}</p>
+          </div>
+          <button id="iomu-close-speaker-modal" type="button" aria-label="Close" class="rounded-full border border-kawung-gold/60 bg-emerald/80 px-3 py-1 text-xs font-bold text-ivory hover:bg-kawung-gold hover:text-keraton">✕</button>
+        </div>
+        <div class="grid gap-6 p-6 sm:grid-cols-12 max-h-[75vh] overflow-y-auto">
+          <div class="sm:col-span-5 flex flex-col items-center">
+            <div class="iomu-arch-frame h-60 w-48 overflow-hidden bg-keraton shadow-gold ring-2 ring-kawung-gold">
+              ${photoHtml}
+            </div>
+            <span class="mt-3 rounded-full border border-dark-gold/40 bg-white px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">${escapeHtml(sp.status)}</span>
+          </div>
+          <div class="sm:col-span-7 space-y-3 text-xs">
+            <div class="rounded-2xl border border-kawung-gold/45 bg-white/90 p-3.5">
+              <span class="font-bold uppercase tracking-wider text-dark-gold">${t('roleTrackLabel')}</span>
+              <p class="mt-1 font-display text-sm font-bold text-keraton">${escapeHtml(L(sp.positionTitle))}</p>
+            </div>
+            <div class="rounded-2xl border border-kawung-gold/45 bg-white/90 p-3.5">
+              <span class="font-bold uppercase tracking-wider text-dark-gold">${t('institutionLabel')}</span>
+              <p class="mt-1 font-semibold text-emerald">${escapeHtml(L(sp.institution))}</p>
+            </div>
+            <div class="rounded-2xl border border-kawung-gold/45 bg-white/90 p-3.5">
+              <span class="font-bold uppercase tracking-wider text-dark-gold">${t('presentationLabel')}</span>
+              <p class="mt-1 font-semibold text-keraton">${escapeHtml(L(sp.presentationTitle))}</p>
+            </div>
+            <div class="rounded-2xl border border-kawung-gold/45 bg-white/90 p-3.5">
+              <span class="font-bold uppercase tracking-wider text-dark-gold">${t('bioLabel')}</span>
+              <p class="mt-1 leading-relaxed text-emerald">${escapeHtml(L(sp.biography))}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+    const closeBtn = document.getElementById('iomu-close-speaker-modal');
+    if (closeBtn) closeBtn.onclick = closeSpeakerModal;
+    modal.onclick = (ev) => {
+      if (ev.target === modal) closeSpeakerModal();
+    };
+  }
+
   function renderDetailDrawer() {
     const drawer = document.getElementById('iomu-detail-drawer');
     if (!drawer) return;
@@ -2080,7 +2137,7 @@
             <button type="button" data-select-speaker="${sp.id}" class="iomu-cf-cta">${t('spViewProfile')} &rarr;</button>
           `;
           const cta = capEl.querySelector('[data-select-speaker]');
-          if (cta) cta.onclick = () => selectItem({ kind: 'speaker', data: sp });
+          if (cta) cta.onclick = () => openSpeakerModal(sp);
         }
       }
     }
@@ -2206,7 +2263,7 @@
       r.observer.observe(stage);
     }
 
-    const px = ARC_GEO[rowKey].W + ARC_GEO[rowKey].gap;
+    const px = (ARC_GEO[rowKey].W + ARC_GEO[rowKey].gap) * 0.62;
 
     stage.addEventListener('pointerdown', (e) => {
       arcLastPointer = Date.now();
@@ -2224,7 +2281,7 @@
       const dx = e.clientX - d.x;
       const dy = e.clientY - d.y;
       if (!d.moved) {
-        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        if (Math.abs(dx) < 3 || Math.abs(dx) < Math.abs(dy)) return;
         d.moved = true;
         stage.classList.add('is-dragging');
         try {
@@ -2238,11 +2295,16 @@
       const ddt = (now - d.lastT) / 1000;
       if (ddt > 0) {
         const inst = -(e.clientX - d.lastX) / px / ddt;
-        d.v = d.v * 0.6 + inst * 0.4;
+        d.v = d.v * 0.5 + inst * 0.5;
       }
       d.lastX = e.clientX;
       d.lastT = now;
       r.lastTouch = Date.now();
+      const cards = stage.querySelectorAll('.iomu-arc-card');
+      if (cards.length) {
+        r.force = false;
+        arcApply(rowKey, cards, cards.length);
+      }
     });
 
     const endDrag = () => {
@@ -2259,7 +2321,10 @@
       arcDragEndAt = Date.now();
       r.lastTouch = Date.now();
       if (performance.now() - d.lastT > 120) d.v = 0;
-      r.vel = Math.max(-14, Math.min(14, d.v));
+      const vel = Math.max(-14, Math.min(14, d.v));
+      const carried = Math.max(-3, Math.min(3, vel * 0.18));
+      r.vel = 0;
+      r.target = Math.round(r.pos + carried);
     };
     stage.addEventListener('pointerup', endDrag);
     stage.addEventListener('pointercancel', endDrag);
@@ -2323,9 +2388,9 @@
 
     stage.addEventListener('click', (e) => {
       const card = e.target.closest('[data-select-speaker]');
-      if (!card || Date.now() - arcDragEndAt < 300) return;
+      if (!card || Date.now() - arcDragEndAt < 180) return;
       const sp = findSpeakerById(card.getAttribute('data-select-speaker'));
-      if (sp) selectItem({ kind: 'speaker', data: sp });
+      if (sp) openSpeakerModal(sp);
     });
 
     if (rowEl) {
@@ -2556,17 +2621,17 @@
   const FX_PLAN = [
     { sel: '#home .iomu-diagonal-band', fx: 'zoom', minScale: 0.84, exit: 'zoomfade' },
     { sel: '#home article', fx: 'alt', stagger: 160 },
-    { sel: '#about > div > .pointer-events-auto', fx: 'alt', stagger: 160 },
-    { sel: '#conference > .pointer-events-auto', fx: 'tilt' },
-    { sel: '#workshops > .pointer-events-auto', fx: 'rise' },
+    { sel: '#about > div > .pointer-events-auto', fx: 'container-scroll', stagger: 120 },
+    { sel: '#conference > .pointer-events-auto', fx: 'container-scroll' },
+    { sel: '#workshops > .pointer-events-auto', fx: 'container-scroll' },
     { sel: '#speakers .iomu-sp-head', fx: 'rise', noScale: true },
     { sel: '#speakers .iomu-sp-row', fx: 'rise', noScale: true, stagger: 140 },
-    { sel: '#program > .pointer-events-auto', fx: 'tilt' },
-    { sel: '#gallery > .pointer-events-auto', fx: 'rise' },
-    { sel: '#news > .pointer-events-auto', fx: 'rise' },
+    { sel: '#program > .pointer-events-auto', fx: 'container-scroll' },
+    { sel: '#gallery > .pointer-events-auto', fx: 'container-scroll' },
+    { sel: '#news > .pointer-events-auto', fx: 'container-scroll' },
     { sel: '#explore-solo > .pointer-events-auto', fx: 'rise', noScale: true },
-    { sel: '#accommodation > .pointer-events-auto', fx: 'zoom', minScale: 0.88 },
-    { sel: '#registration > .pointer-events-auto', fx: 'rise' },
+    { sel: '#accommodation > .pointer-events-auto', fx: 'container-scroll' },
+    { sel: '#registration > .pointer-events-auto', fx: 'container-scroll' },
   ];
   const FX_CARD_SEL = 'article, figure, form > div, .grid > div, .grid > button, .grid > article';
   const FX_HEAD_SEL = '.font-script, h2, .iomu-sp-pill, .iomu-sp-script, .iomu-sp-desc, .iomu-sp-search';
@@ -2583,6 +2648,9 @@
 .iomu-fx--right:not(.is-in){translate:110px 0;rotate:y -14deg}
 .iomu-fx--tilt{transform-origin:50% 100%}
 .iomu-fx--tilt:not(.is-in){translate:0 90px;rotate:x 22deg}
+.iomu-fx--container-scroll{transform-origin:50% 50%;will-change:transform,opacity}
+@keyframes iomuZoomIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.iomu-modal-zoom{animation:iomuZoomIn .32s cubic-bezier(.16,1,.3,1) both}
 .iomu-fx--clip{clip-path:inset(-80px round 24px)}
 .iomu-fx--clip:not(.is-in){clip-path:inset(18% 26% round 24px)}
 .iomu-fx.is-in{opacity:1;translate:0 0;rotate:none}
@@ -2636,7 +2704,7 @@
         let fx = plan.fx;
         if (fx === 'alt') fx = idx % 2 === 0 ? 'left' : 'right';
         addClass(el, 'iomu-fx', `iomu-fx--${fx}`);
-        if (el.parentElement && /^(left|right|tilt)$/.test(fx)) addClass(el.parentElement, 'iomu-fx-stage');
+        if (el.parentElement && /^(left|right|tilt|container-scroll)$/.test(fx)) addClass(el.parentElement, 'iomu-fx-stage');
         el.style.setProperty('--fx-d', String(idx * (plan.stagger || 0)));
 
         // Cards (outermost wins over nested cards) and headings cascade in.
@@ -2670,6 +2738,7 @@
 
         items.push({
           el,
+          fx,
           in: false,
           noScale: !!plan.noScale,
           minScale: plan.minScale || 0.94,
@@ -2739,6 +2808,18 @@
         const r = rects[k];
         if (!it.in && r.top < vh * 0.88 && r.bottom > vh * 0.06) setIn(it, true);
         else if (it.in && r.top > vh * 1.02) setIn(it, false);
+        if (it.fx === 'container-scroll') {
+          // Container Scroll Animation (Manu Arora): rotateX(20deg -> 0deg), scale(1.05 -> 1 / 0.88 -> 1)
+          const p = clamp01((vh - r.top) / (vh * 0.72));
+          const ease = easeOut(p);
+          const rotX = 20 * (1 - ease);
+          const isMob = window.innerWidth <= 768;
+          const scStart = isMob ? 0.88 : 1.05;
+          const sc = scStart + (1 - scStart) * ease;
+          const ty = (1 - ease) * 32;
+          it.el.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+          return;
+        }
         if (it.noScale) return;
         const enter = easeOut(clamp01((vh - r.top) / (vh * 0.7)));
         let s = it.minScale + (1 - it.minScale) * enter;
@@ -3370,6 +3451,8 @@ ${arcRowHtml('sem')}
         </div>
       </footer>
 
+      <div id="iomu-speaker-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm"></div>
+
       <div id="iomu-policy-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm">
         <div class="relative w-full max-w-lg rounded-3xl border-2 border-kawung-gold bg-ivory p-6 text-keraton shadow-keraton">
           <div class="flex items-center justify-between border-b border-kawung-gold/40 pb-3">
@@ -3668,8 +3751,11 @@ ${arcRowHtml('sem')}
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDetailDrawer();
+      closeSpeakerModal();
       const modal = document.getElementById('iomu-map-modal');
       if (modal) modal.classList.add('hidden');
+      const pol = document.getElementById('iomu-policy-modal');
+      if (pol) pol.classList.add('hidden');
     }
   });
 
