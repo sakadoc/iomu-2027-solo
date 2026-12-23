@@ -494,3 +494,29 @@ img { height: auto; }
 /* Explore Solo 2-row sticky & icon buttons */
 .grid-rows-2 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .h-64 { height: 16rem; }
+
+/* Responsive Polish Utilities */
+.py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.pb-24 { padding-bottom: 6rem; }
+.w-48 { width: 12rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+@media (min-width: 640px) {
+  .sm\:pb-20 { padding-bottom: 5rem; }
+  .sm\:pb-28 { padding-bottom: 7rem; }
+  .sm\:pt-24 { padding-top: 6rem; }
+  .sm\:pt-36 { padding-top: 9rem; }
+}
+@media (min-width: 768px) {
+  .md\:inline-flex { display: inline-flex; }
+  .md\:text-left { text-align: left; }
+  .md\:items-start { align-items: flex-start; }
+  .md\:justify-start { justify-content: flex-start; }
+}
+@media (min-width: 1024px) {
+  .lg\:block { display: block; }
+  .lg\:min-h-\[95vh\] { min-height: 95vh; }
+  .lg\:min-h-\[100vh\] { min-height: 100vh; }
+  .lg\:min-h-\[115vh\] { min-height: 115vh; }
+  .lg\:min-h-\[120vh\] { min-height: 120vh; }
+}

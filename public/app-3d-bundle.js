@@ -1941,14 +1941,17 @@
 .iomu-sp-nav svg{width:18px;height:18px}
 .iomu-arc-stage{position:relative;width:100%;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .iomu-arc-stage[hidden]{display:none}
-.iomu-arc-stage--ws{height:300px}
-.iomu-arc-stage--sem{height:270px}
+.iomu-arc-stage--ws{height:270px}
+.iomu-arc-stage--sem{height:250px}
+@media (min-width:640px){.iomu-arc-stage--ws{height:300px}.iomu-arc-stage--sem{height:270px}}
 .iomu-arc-stage.is-dragging{cursor:grabbing}
 .iomu-arc-stage.is-dragging .iomu-arc-card{pointer-events:none}
 .iomu-arc-ring{position:relative;width:100%;height:100%;perspective:680px;transform-style:preserve-3d}
 .iomu-arc-card{position:absolute;left:50%;top:18px;display:flex;flex-direction:column;padding:0;border:1.5px solid rgba(198,156,84,.55);border-radius:18px;overflow:hidden;background:#14302B;color:#F4E9D7;font:inherit;text-align:left;cursor:pointer;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%;box-shadow:0 22px 44px -18px rgba(0,0,0,.85)}
-.iomu-arc-card--ws{width:230px;height:230px}
-.iomu-arc-card--sem{width:200px;height:200px}
+.iomu-arc-card--ws{width:clamp(175px,48vw,230px);height:clamp(175px,48vw,230px)}
+.iomu-arc-card--sem{width:clamp(160px,44vw,200px);height:clamp(160px,44vw,200px)}
+.iomu-cf-caption{width:calc(100% - 32px);max-width:520px;box-sizing:border-box;margin:4px auto 10px;padding:14px 18px;border-radius:18px;border:1px solid rgba(198,156,84,.45);background:rgba(20,48,43,.92);backdrop-filter:blur(8px);text-align:center}
+@media (max-width:639px){.iomu-sp-rowhead{flex-direction:column;align-items:center;text-align:center}.iomu-sp-titleline{justify-content:center}.iomu-sp-controls{justify-content:center}}
 .iomu-arc-card:focus-visible{outline:2px solid #DDBE82;outline-offset:3px}
 .iomu-arc-photo{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#14302B}
 .iomu-arc-photo::after{content:"";position:absolute;inset:0;background-image:var(--iomu-kawung-accent-url);background-size:180px auto;opacity:.08;pointer-events:none}
@@ -2921,28 +2924,28 @@
         <!-- Row 1: Official Co-Branding Pill + Utility Controls + Buy Ticket CTA -->
         <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2 sm:px-6">
           <a href="#home" data-scroll-target="home" aria-label="IOMU 2027 Home — Co-branded PERDOKI, IDI, and IOMU" class="inline-flex shrink-0 items-center overflow-hidden rounded-full bg-white shadow-sm transition hover:opacity-95">
-            <img src="${ASSETS.logoHeaderCobrand || `${assetBase}/logo-header-cobrand.jpg`}" alt="PERDOKI · IDI | IOMU Solo 2027" width="220" height="44" style="max-width:min(235px,40vw);display:block;" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='./assets/brand/logo-header-cobrand.jpg';}else{this.onerror=null;this.src='./public/assets/brand/logo-header-cobrand.jpg';}" class="h-8 sm:h-10 md:h-11 w-auto object-contain" />
+            <img src="${ASSETS.logoHeaderCobrand || `${assetBase}/logo-header-cobrand.jpg`}" alt="PERDOKI · IDI | IOMU Solo 2027" width="220" height="44" style="max-width:min(210px,38vw);display:block;" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='./assets/brand/logo-header-cobrand.jpg';}else{this.onerror=null;this.src='./public/assets/brand/logo-header-cobrand.jpg';}" class="h-7 sm:h-10 md:h-11 w-auto object-contain" />
           </a>
 
-          <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <!-- Bilingual EN / ID Language Switcher -->
             <div role="group" aria-label="Language selection" class="inline-flex items-center rounded-full border border-kawung-gold/70 bg-keraton/90 p-0.5 text-[10px] sm:text-[11px] font-bold">
               <button type="button" data-set-lang="en" class="rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 transition ${state.lang === 'en' ? 'bg-kawung-gold text-keraton' : 'text-ivory/80 hover:text-light-gold'}">EN</button>
               <button type="button" data-set-lang="id" class="rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 transition ${state.lang === 'id' ? 'bg-kawung-gold text-keraton' : 'text-ivory/80 hover:text-light-gold'}">ID</button>
             </div>
-            <button id="iomu-btn-map" type="button" class="inline-flex items-center rounded-full border border-kawung-gold/70 bg-emerald/70 px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald"><span>${t('journeyMap')}</span></button>
-            <button id="iomu-btn-lite" type="button" class="hidden sm:inline-flex items-center gap-1 rounded-full border border-kawung-gold/50 bg-keraton/80 px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-medium text-light-gold hover:bg-emerald"><span>${state.liteMode ? t('mode3d') : t('mode2d')}</span></button>
-            <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center rounded-full bg-kawung-gold px-3 py-1.5 sm:px-4 font-display text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('buyTicket')}</a>
+            <button id="iomu-btn-map" type="button" class="hidden sm:inline-flex items-center rounded-full border border-kawung-gold/70 bg-emerald/70 px-3 py-1.5 text-xs font-semibold text-ivory hover:bg-emerald"><span>${t('journeyMap')}</span></button>
+            <button id="iomu-btn-lite" type="button" class="hidden md:inline-flex items-center gap-1 rounded-full border border-kawung-gold/50 bg-keraton/80 px-3 py-1.5 text-xs font-medium text-light-gold hover:bg-emerald"><span>${state.liteMode ? t('mode3d') : t('mode2d')}</span></button>
+            <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center rounded-full bg-kawung-gold px-3 py-1.5 sm:px-4 font-display text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('buyTicket')}</a>
             <button id="iomu-btn-mobile-menu" type="button" aria-expanded="${state.mobileMenuOpen}" class="inline-flex lg:hidden items-center gap-1 rounded-full border border-kawung-gold/70 bg-emerald/80 px-2.5 py-1.5 text-[11px] font-bold text-ivory hover:bg-emerald">☰ <span class="hidden sm:inline">${t('menuBtn')}</span></button>
           </div>
         </div>
 
-        <!-- Row 2: Full-Width Unclipped Chapter Ribbon -->
-        <div class="border-t border-kawung-gold/25 bg-keraton/35">
-          <nav id="iomu-chapter-ribbon" aria-label="Main navigation" class="no-scrollbar mx-auto flex max-w-[1440px] items-center justify-start gap-1 overflow-x-auto px-3 py-1.5 sm:px-6 lg:flex-wrap lg:justify-center">
-            ${EVENT_DATA.chapters.map((c) => `<button type="button" data-nav-chapter="${c.index}" data-scroll-target="${c.id}" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] sm:text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">${L(c.menuLabelObj || c.menuLabel)}</button>`).join('')}
-            <button type="button" data-scroll-target="gallery" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] sm:text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">Gallery</button>
-            <button type="button" data-scroll-target="news" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] sm:text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">News</button>
+        <!-- Row 2: Full-Width Unclipped Chapter Ribbon (Desktop Only; Mobile/Tablet uses clean Drawer) -->
+        <div class="hidden lg:block border-t border-kawung-gold/25 bg-keraton/35">
+          <nav id="iomu-chapter-ribbon" aria-label="Main navigation" class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-1.5 px-6 py-1.5">
+            ${EVENT_DATA.chapters.map((c) => `<button type="button" data-nav-chapter="${c.index}" data-scroll-target="${c.id}" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">${L(c.menuLabelObj || c.menuLabel)}</button>`).join('')}
+            <button type="button" data-scroll-target="gallery" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">Gallery</button>
+            <button type="button" data-scroll-target="news" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">News</button>
           </nav>
         </div>
 
@@ -2953,6 +2956,10 @@
             <button type="button" data-scroll-target="gallery" class="rounded-xl border border-kawung-gold/35 bg-emerald/45 px-3 py-2 text-left text-xs font-semibold text-ivory hover:border-kawung-gold"><span class="block text-[10px] opacity-75">2026</span><span>Gallery</span></button>
             <button type="button" data-scroll-target="news" class="rounded-xl border border-kawung-gold/35 bg-emerald/45 px-3 py-2 text-left text-xs font-semibold text-ivory hover:border-kawung-gold"><span class="block text-[10px] opacity-75">Info</span><span>News</span></button>
           </div>
+          <div class="mt-3 flex flex-wrap gap-2 border-t border-kawung-gold/25 pt-3 sm:hidden">
+            <button id="iomu-btn-map-mobile" type="button" class="flex-1 rounded-xl border border-kawung-gold/70 bg-emerald/70 px-3 py-2 text-xs font-semibold text-ivory">${t('journeyMap')}</button>
+            <button id="iomu-btn-lite-mobile" type="button" class="flex-1 rounded-xl border border-kawung-gold/50 bg-keraton/80 px-3 py-2 text-xs font-semibold text-light-gold">${state.liteMode ? t('mode3d') : t('mode2d')}</button>
+          </div>
         </div>
       </header>
 
@@ -2960,8 +2967,8 @@
         <div id="iomu-chapters-wrapper" class="relative z-10 pointer-events-none transition-opacity duration-300 ${state.selectedItem ? 'opacity-10' : ''}">
 
           <!-- SCENE 01 — HOME (HERO WITH IOMU 2026 BG + ASSOCIATES + TWO WELCOME MESSAGES) -->
-          <section id="home" class="relative flex min-h-[140vh] flex-col justify-center px-3 sm:px-8 pb-20 sm:pb-24 pt-36 sm:pt-40">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl space-y-8 sm:space-y-10">
+          <section id="home" class="relative flex lg:min-h-[120vh] flex-col justify-center px-4 sm:px-8 pb-16 sm:pb-24 pt-28 sm:pt-36">
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl space-y-6 sm:space-y-10">
               <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                 <span class="inline-flex items-center gap-2 rounded-full border border-kawung-gold/70 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-light-gold backdrop-blur-md">${t('heroTag')}</span>
                 <button type="button" data-scroll-target="conference" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
@@ -2970,28 +2977,28 @@
                 <!-- Background Photo (IOMU 2026) with #14302B Transparent Overlay -->
                 <img src="${ASSETS.delegates2026OverlayPhoto}" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35" />
                 <div class="pointer-events-none absolute inset-0 bg-keraton/80"></div>
-                <div class="iomu-diagonal-band-inner relative z-10 space-y-5 px-4 py-6 text-center sm:px-10 sm:py-10">
+                <div class="iomu-diagonal-band-inner relative z-10 space-y-4 sm:space-y-5 px-5 py-7 text-center sm:px-10 sm:py-10">
                   <div class="flex flex-col items-center">
-                    <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="mb-2 w-56 sm:w-72 md:w-80 max-w-full object-contain" />
-                    <span class="font-display text-xs font-bold uppercase tracking-[0.28em] text-light-gold sm:text-sm">${t('heroEyebrow')}</span>
+                    <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="mb-2 w-48 sm:w-72 md:w-80 max-w-full object-contain" />
+                    <span class="font-display text-[11px] font-bold uppercase tracking-[0.28em] text-light-gold sm:text-sm">${t('heroEyebrow')}</span>
                     <h1 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-wider text-kawung-gold sm:text-5xl">${t('heroTitleGold')}</h1>
-                    <p class="mt-0.5 font-display text-xl font-extrabold tracking-widest text-ivory sm:text-2xl">${t('heroSubtitleYear')}</p>
+                    <p class="mt-0.5 font-display text-lg font-extrabold tracking-widest text-ivory sm:text-2xl">${t('heroSubtitleYear')}</p>
                   </div>
-                  <p class="mx-auto max-w-3xl font-display text-sm font-semibold italic leading-relaxed text-ivory/95 sm:text-base md:text-lg">
+                  <p class="mx-auto max-w-3xl font-display text-xs font-semibold italic leading-relaxed text-ivory/95 sm:text-base md:text-lg">
                     &ldquo;${EVENT_DATA.theme}&rdquo;
                   </p>
                   <!-- Combined Event Details without Ellipse Box, centered -->
                   <div class="mx-auto max-w-2xl space-y-1 py-1 text-center">
-                    <p class="font-display text-sm font-extrabold tracking-wide text-light-gold sm:text-base">
+                    <p class="font-display text-xs font-extrabold tracking-wide text-light-gold sm:text-base">
                       ${t('whenLabel')} &middot; Surakarta, Indonesia
                     </p>
-                    <p class="text-xs font-medium tracking-wide text-ivory/85 sm:text-sm">
+                    <p class="text-[11px] font-medium tracking-wide text-ivory/85 sm:text-sm">
                       ${t('venueBadge')}
                     </p>
                   </div>
-                  <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/80 bg-emerald px-7 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-kawung-gold hover:text-keraton sm:text-sm">${t('bookReservation')}</a>
-                    <button type="button" data-scroll-target="about" class="rounded-full bg-kawung-gold px-7 py-3 font-display text-xs font-extrabold tracking-wider text-keraton transition hover:bg-light-gold sm:text-sm">${t('exploreCta')}</button>
+                  <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="w-full sm:w-auto text-center rounded-full border border-kawung-gold/80 bg-emerald px-7 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-kawung-gold hover:text-keraton sm:text-sm">${t('bookReservation')}</a>
+                    <button type="button" data-scroll-target="about" class="w-full sm:w-auto text-center rounded-full bg-kawung-gold px-7 py-3 font-display text-xs font-extrabold tracking-wider text-keraton transition hover:bg-light-gold sm:text-sm">${t('exploreCta')}</button>
                   </div>
                 </div>
               </div>
@@ -3037,7 +3044,7 @@
           </section>
 
           <!-- SCENE 02 — ABOUT + KNOW MORE ABOUT OUR GRAND EVENT -->
-          <section id="about" class="flex min-h-[125vh] items-center px-4 py-24 sm:px-8">
+          <section id="about" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="mx-auto grid w-full max-w-7xl items-start gap-8 lg:grid-cols-12">
               <div class="pointer-events-auto rounded-3xl border border-kawung-gold/60 bg-keraton/90 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent lg:col-span-5 sm:p-8">
                 <span class="font-script text-3xl text-light-gold">${t('aboutScript')}</span>
@@ -3072,7 +3079,7 @@
           </section>
 
           <!-- SCENE 03 — WHY ATTEND OUR EVENT & ESTEEMED SPONSORS -->
-          <section id="conference" class="flex min-h-[120vh] items-center px-4 py-24 sm:px-8">
+          <section id="conference" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl space-y-8 rounded-3xl border-2 border-kawung-gold/70 bg-keraton/92 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
               <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div class="space-y-4 lg:col-span-8">
@@ -3104,7 +3111,7 @@
           </section>
 
           <!-- SCENE 04 — WORKSHOPS (HOME IVORY GLASS THEME) -->
-          <section id="workshops" class="flex min-h-[120vh] items-center px-4 py-24 sm:px-8">
+          <section id="workshops" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/40 pb-6 md:flex-row md:items-end">
                 <div>
@@ -3125,7 +3132,7 @@
           </section>
 
           <!-- SCENE 05 — SPEAKERS & EXPERTS (full-bleed curved carousels, no panel box) -->
-          <section id="speakers" class="flex min-h-[140vh] items-center py-24">
+          <section id="speakers" class="flex lg:min-h-[115vh] items-center py-16 sm:py-24">
             <div class="iomu-sp pointer-events-auto w-full">
               <div class="iomu-sp-head">
                 <span class="iomu-sp-pill">${t('spTag')}</span>
@@ -3144,7 +3151,7 @@ ${arcRowHtml('sem')}
           </section>
 
           <!-- SCENE 06 — AGENDA -->
-          <section id="program" class="flex min-h-[115vh] items-center px-4 py-24 sm:px-8">
+          <section id="program" class="flex lg:min-h-[95vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-5xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('agScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('agTag')}</p><h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('agHeading')}</h2></div>
               <div class="mt-6 grid gap-3 sm:grid-cols-3">${EVENT_DATA.agendaDays.map((d) => `<button type="button" data-day-tab="${d.id}" class="rounded-2xl border-2 p-4 text-left transition"><span class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${L(d.label)}</span><p class="mt-1 font-display text-sm font-bold">${L(d.fullDate)}</p></button>`).join('')}</div>
@@ -3153,7 +3160,7 @@ ${arcRowHtml('sem')}
           </section>
 
           <!-- SCENE 06B — GALLERY (IOMU 2026 PREVIOUS EVENT) -->
-          <section id="gallery" class="flex min-h-[85vh] items-center px-4 py-20 sm:px-8">
+          <section id="gallery" class="flex items-center px-4 py-14 sm:px-8 sm:py-20">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
               <div class="border-b border-kawung-gold/30 pb-5">
                 <span class="font-script text-3xl text-light-gold">${t('galleryScript')}</span>
@@ -3176,7 +3183,7 @@ ${arcRowHtml('sem')}
           </section>
 
           <!-- SCENE 06C — NEWS & UPDATES -->
-          <section id="news" class="flex min-h-[75vh] items-center px-4 py-20 sm:px-8">
+          <section id="news" class="flex items-center px-4 py-14 sm:px-8 sm:py-20">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="border-b border-kawung-gold/40 pb-5">
                 <span class="font-script text-3xl text-dark-gold">${t('newsScript')}</span>
@@ -3289,7 +3296,7 @@ ${arcRowHtml('sem')}
           </section>
 
           <!-- SCENE 08 — ACCOMMODATION (VENUE: HOTEL ALILA SOLO) -->
-          <section id="accommodation" class="flex min-h-[125vh] items-center px-4 py-24 sm:px-8">
+          <section id="accommodation" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-7xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/40 pb-6 md:flex-row md:items-end">
                 <div>
@@ -3348,7 +3355,7 @@ ${arcRowHtml('sem')}
           </section>
 
           <!-- SCENE 09 — CONTACT US & REGISTRATION -->
-          <section id="registration" class="flex min-h-[115vh] items-center px-4 pb-32 pt-24 sm:px-8">
+          <section id="registration" class="flex lg:min-h-[95vh] items-center px-4 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
             <div class="pointer-events-auto mx-auto w-full max-w-5xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('regScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('regTag')}</p><h2 class="mt-1 font-display text-3xl font-extrabold text-keraton sm:text-4xl">${t('regHeading')}</h2><p class="mt-1 font-display text-sm font-bold tracking-[0.16em] text-emerald">${t('regSub')}</p></div>
 
@@ -3403,14 +3410,14 @@ ${arcRowHtml('sem')}
           </div>
         </div>
         <div class="relative border-t-2 border-kawung-gold bg-ivory text-keraton">
-          <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-12">
+          <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 text-center sm:px-6 md:grid-cols-12 md:text-left">
             <!-- Partner Logos & Event Info -->
-            <div class="space-y-3 md:col-span-5">
+            <div class="flex flex-col items-center space-y-3 md:col-span-5 md:items-start">
               <img src="${ASSETS.logoHeaderCobrand}" alt="PERDOKI · IDI · IOMU 2027" class="h-10 w-auto object-contain rounded-lg bg-white px-2 py-1 border border-kawung-gold/30" />
-              <p class="text-xs leading-relaxed text-emerald">
+              <p class="max-w-sm text-xs leading-relaxed text-emerald">
                 <strong>IOMU 2027</strong> — The 19th Indonesian Occupational Medicine Updates, organized by PERDOKI / IOMA. May 7–9, 2027 at Alila Solo, Surakarta.
               </p>
-              <div class="flex flex-wrap gap-1.5">${EVENT_DATA.hashtags.map((tag) => `<span class="rounded-full border border-kawung-gold/60 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-dark-gold">${tag}</span>`).join('')}</div>
+              <div class="flex flex-wrap justify-center gap-1.5 md:justify-start">${EVENT_DATA.hashtags.map((tag) => `<span class="rounded-full border border-kawung-gold/60 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-dark-gold">${tag}</span>`).join('')}</div>
             </div>
 
             <!-- Quick Links -->
@@ -3437,7 +3444,7 @@ ${arcRowHtml('sem')}
             <!-- Social Media & Website (Icons Only) -->
             <div class="space-y-2.5 md:col-span-3">
               <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('followUs')}</h4>
-              <div class="flex items-center gap-3 pt-1">
+              <div class="flex items-center justify-center gap-3 pt-1 md:justify-start">
                 <a href="https://instagram.com/iomu.official" target="_blank" rel="noreferrer" aria-label="Instagram @iomu.official" title="Instagram: @iomu.official" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
                   <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
                 </a>
@@ -3450,7 +3457,7 @@ ${arcRowHtml('sem')}
               </div>
             </div>
           </div>
-          <div class="border-t border-kawung-gold/30 bg-white/60 px-4 py-3 text-[11px] text-emerald">
+          <div class="border-t border-kawung-gold/30 bg-white/60 px-4 pt-3 pb-24 sm:pb-20 text-[11px] text-emerald">
             <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
               <span>© 2027 IOMU – PERDOKI · ${t('footerVenue')} · Photo Credit: Herusutimbul (CC BY-SA 4.0)</span>
               <div class="flex items-center gap-3 font-semibold text-dark-gold">
@@ -3636,6 +3643,15 @@ ${arcRowHtml('sem')}
     }
 
     document.getElementById('iomu-btn-map').onclick = () => document.getElementById('iomu-map-modal').classList.remove('hidden');
+    const mobMapBtn = document.getElementById('iomu-btn-map-mobile');
+    if (mobMapBtn) {
+      mobMapBtn.onclick = () => {
+        state.mobileMenuOpen = false;
+        const dr = document.getElementById('iomu-mobile-menu-drawer');
+        if (dr) dr.classList.add('hidden');
+        document.getElementById('iomu-map-modal').classList.remove('hidden');
+      };
+    }
     document.getElementById('iomu-close-map').onclick = () => document.getElementById('iomu-map-modal').classList.add('hidden');
     document.querySelectorAll('[data-map-target]').forEach((el) => {
       el.addEventListener('click', () => {
@@ -3645,11 +3661,16 @@ ${arcRowHtml('sem')}
     });
 
     const liteBtn = document.getElementById('iomu-btn-lite');
-    liteBtn.onclick = () => {
+    const mobLiteBtn = document.getElementById('iomu-btn-lite-mobile');
+    const toggleLite = () => {
       state.liteMode = !state.liteMode;
-      liteBtn.innerHTML = `<span class="sm:hidden">${state.liteMode ? '3D' : '2D'}</span><span class="hidden sm:inline">${state.liteMode ? t('mode3d') : t('mode2d')}</span>`;
+      const label = state.liteMode ? t('mode3d') : t('mode2d');
+      if (liteBtn) liteBtn.innerHTML = `<span>${label}</span>`;
+      if (mobLiteBtn) mobLiteBtn.textContent = label;
       showFallbackBackdrop(state.liteMode || !state.webglReady);
     };
+    if (liteBtn) liteBtn.onclick = toggleLite;
+    if (mobLiteBtn) mobLiteBtn.onclick = toggleLite;
 
     document.getElementById('iomu-hud-prev').onclick = () => {
       const prev = EVENT_DATA.chapters.find((c) => c.index === state.activeChapterIndex - 1);
