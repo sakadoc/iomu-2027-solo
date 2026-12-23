@@ -3174,12 +3174,15 @@
     const emblemSize = isCompact ? 'h-6 w-6 sm:h-7 sm:w-7' : 'h-7 w-7 sm:h-8 sm:w-8';
     const iomuSize = isCompact ? 'h-6 sm:h-7' : 'h-7 sm:h-9';
     const divHeight = isCompact ? 'h-5 sm:h-6' : 'h-6 sm:h-7';
+    const pxEmblem = isCompact ? '24px' : '28px';
+    const pxIomu = isCompact ? '24px' : '30px';
+    const pxDiv = isCompact ? '20px' : '24px';
     return `
-      <span class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border-2 border-kawung-gold px-2.5 py-1 sm:px-3.5 sm:py-1" style="background:transparent;">
-        <img src="${ASSETS.logoPerdoki}" alt="PERDOKI" class="${emblemSize} shrink-0 rounded-full object-contain" />
-        <img src="${ASSETS.logoIdi}" alt="IDI" class="${emblemSize} shrink-0 rounded-full object-contain" />
-        <span aria-hidden="true" class="${divHeight} shrink-0" style="width:1.5px;background-color:#C69C54;"></span>
-        <img src="${iomuLogo}" alt="IOMU Solo 2027" class="${iomuSize} w-auto object-contain" />
+      <span class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border-2 border-kawung-gold px-2.5 py-1 sm:px-3.5 sm:py-1" style="display:inline-flex;align-items:center;gap:6px;border-radius:9999px;border:2px solid #C69C54;padding:4px 12px;background:transparent;max-width:100%;">
+        <img src="${ASSETS.logoPerdoki}" alt="PERDOKI" class="${emblemSize} shrink-0 rounded-full object-contain" style="height:${pxEmblem};width:${pxEmblem};object-fit:contain;display:block;flex-shrink:0;" />
+        <img src="${ASSETS.logoIdi}" alt="IDI" class="${emblemSize} shrink-0 rounded-full object-contain" style="height:${pxEmblem};width:${pxEmblem};object-fit:contain;display:block;flex-shrink:0;" />
+        <span aria-hidden="true" class="${divHeight} shrink-0" style="width:1.5px;height:${pxDiv};background-color:#C69C54;flex-shrink:0;display:inline-block;"></span>
+        <img src="${iomuLogo}" alt="IOMU Solo 2027" class="${iomuSize} w-auto object-contain" style="height:${pxIomu};width:auto;max-width:130px;object-fit:contain;display:block;" />
       </span>`;
   }
 
