@@ -2539,7 +2539,7 @@
     { sel: '#program > .pointer-events-auto', fx: 'tilt' },
     { sel: '#gallery > .pointer-events-auto', fx: 'rise' },
     { sel: '#news > .pointer-events-auto', fx: 'rise' },
-    { sel: '#explore-solo > .pointer-events-auto', fx: 'clip' },
+    { sel: '#explore-solo > .pointer-events-auto', fx: 'rise', noScale: true },
     { sel: '#accommodation > .pointer-events-auto', fx: 'zoom', minScale: 0.88 },
     { sel: '#registration > .pointer-events-auto', fx: 'rise' },
   ];
@@ -3091,39 +3091,87 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 07 — EXPLORE SOLO -->
-          <section id="explore-solo" class="flex min-h-[135vh] items-center px-3 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-7xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-5 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
-              <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/30 pb-6 md:flex-row md:items-end">
-                <div>
-                  <span class="font-script text-3xl text-light-gold">${t('exScript')}</span>
-                  <p class="mt-1 font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('exTag')}</p>
-                  <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-3xl">${t('exHeading')}</h2>
-                  <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('exDesc')}</p>
+          <!-- SCENE 07 — EXPLORE SOLO (STICKY SCROLL 3-COLUMN SHOWCASE) -->
+          <section id="explore-solo" class="relative px-3 py-16 sm:px-8 sm:py-24">
+            <div class="pointer-events-auto mx-auto w-full max-w-7xl space-y-6">
+              <!-- Intro Header Block -->
+              <div class="rounded-3xl border border-kawung-gold/70 bg-keraton/95 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
+                <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                  <div>
+                    <span class="font-script text-3xl text-light-gold">${t('exScript')}</span>
+                    <p class="mt-1 font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('exTag')}</p>
+                    <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-4xl">${t('exHeading')}</h2>
+                    <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('exDesc')}</p>
+                  </div>
+                  <span class="w-fit rounded-full border border-kawung-gold bg-emerald px-4 py-1.5 text-xs font-bold text-light-gold">${t('exVenueBadge')}</span>
                 </div>
-                <span class="w-fit rounded-full border border-kawung-gold bg-emerald px-4 py-1.5 text-xs font-bold text-light-gold">${t('exVenueBadge')}</span>
               </div>
-              <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                ${EVENT_DATA.soloDestinations
-                  .map(
-                    (dest) => `
-                  <article class="flex flex-col overflow-hidden rounded-3xl border border-kawung-gold/55 bg-emerald/45 text-ivory backdrop-blur-sm iomu-kawung-accent transition hover:-translate-y-1 hover:border-kawung-gold">
-                    <div class="p-4 pb-0"><div class="iomu-arch-frame overflow-hidden bg-keraton"><img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-44 sm:h-48 w-full object-cover" /></div></div>
-                    <div class="flex flex-1 flex-col p-4">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-kawung-gold">${L(dest.category)}</span>
-                      <h3 class="mt-1 font-display text-sm font-extrabold text-ivory">${dest.name}</h3>
-                      <p class="mt-1 text-[11px] font-semibold text-light-gold">${L(dest.narrativeTitle)}</p>
-                      <p class="mt-2 line-clamp-3 flex-1 text-xs leading-relaxed text-ivory/85">${L(dest.narrativeStory)}</p>
-                      <p class="mt-2 text-[10px] text-ivory/70">${dest.imageCaption}</p>
-                      <div class="mt-3 flex flex-wrap gap-1.5 border-t border-kawung-gold/25 pt-2.5">
-                        <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
-                        <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/60 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-keraton">${t('openMap')} ↗</a>
-                        <a href="${dest.googlePhotosUrl || 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(dest.name)}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/60 px-2.5 py-1 text-[11px] font-semibold text-light-gold hover:bg-keraton">📷 ${t('googlePhotos')} ↗</a>
+
+              <!-- 3-Column Sticky Scroll Gallery -->
+              <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+                <!-- Left Scrolling Column (4 cols) -->
+                <div class="grid gap-4 lg:col-span-4">
+                  ${[0, 2, 4, 6]
+                    .map((i) => EVENT_DATA.soloDestinations[i])
+                    .filter(Boolean)
+                    .map(
+                      (dest) => `
+                    <article class="group relative h-80 sm:h-96 overflow-hidden rounded-2xl border border-kawung-gold/60 bg-keraton shadow-keraton">
+                      <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-kawung-gold">${L(dest.category)}</span>
+                        <h3 class="mt-0.5 font-display text-base font-extrabold text-ivory">${dest.name}</h3>
+                        <p class="mt-1 line-clamp-2 text-xs text-ivory/85">${L(dest.narrativeTitle)}</p>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                          <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
+                          <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-keraton/75 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-emerald">${t('openMap')} ↗</a>
+                        </div>
                       </div>
-                    </div>
-                  </article>`
-                  )
-                  .join('')}
+                    </article>`
+                    )
+                    .join('')}
+                </div>
+
+                <!-- Center Sticky Column (4 cols, sticks while scrolling left & right) -->
+                <div class="grid grid-rows-3 gap-3 lg:sticky lg:top-28 lg:col-span-4 lg:h-[calc(100vh-8rem)]">
+                  ${[0, 3, 1]
+                    .map((i) => EVENT_DATA.soloDestinations[i])
+                    .filter(Boolean)
+                    .map(
+                      (dest) => `
+                    <button type="button" data-select-destination="${dest.id}" class="group relative h-44 lg:h-full w-full overflow-hidden rounded-2xl border-2 border-kawung-gold bg-keraton text-left shadow-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-kawung-gold">
+                      <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-4">
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-light-gold">${L(dest.category)}</span>
+                        <h3 class="font-display text-sm font-extrabold text-ivory">${dest.name}</h3>
+                      </div>
+                    </button>`
+                    )
+                    .join('')}
+                </div>
+
+                <!-- Right Scrolling Column (4 cols) -->
+                <div class="grid gap-4 lg:col-span-4">
+                  ${[1, 3, 5, 7]
+                    .map((i) => EVENT_DATA.soloDestinations[i])
+                    .filter(Boolean)
+                    .map(
+                      (dest) => `
+                    <article class="group relative h-80 sm:h-96 overflow-hidden rounded-2xl border border-kawung-gold/60 bg-keraton shadow-keraton">
+                      <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-kawung-gold">${L(dest.category)}</span>
+                        <h3 class="mt-0.5 font-display text-base font-extrabold text-ivory">${dest.name}</h3>
+                        <p class="mt-1 line-clamp-2 text-xs text-ivory/85">${L(dest.narrativeTitle)}</p>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                          <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
+                          <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-keraton/75 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-emerald">${t('openMap')} ↗</a>
+                        </div>
+                      </div>
+                    </article>`
+                    )
+                    .join('')}
+                </div>
               </div>
             </div>
           </section>

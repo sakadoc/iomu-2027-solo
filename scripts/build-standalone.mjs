@@ -256,6 +256,8 @@ function buildStaticTailwindCss() {
         return { decls: 'position: absolute;' };
       case 'relative':
         return { decls: 'position: relative;' };
+      case 'sticky':
+        return { decls: 'position: sticky;' };
       case 'inset-0':
         return { decls: 'inset: 0px;' };
       case 'inset-x-0':
@@ -498,6 +500,10 @@ function buildStaticTailwindCss() {
     if (u.startsWith('grid-cols-')) {
       const cols = u.slice(10);
       return { decls: `grid-template-columns: repeat(${cols}, minmax(0, 1fr));` };
+    }
+    if (u.startsWith('grid-rows-')) {
+      const rows = u.slice(10);
+      return { decls: `grid-template-rows: repeat(${rows}, minmax(0, 1fr));` };
     }
     if (u.startsWith('col-span-')) {
       const span = u.slice(9);
