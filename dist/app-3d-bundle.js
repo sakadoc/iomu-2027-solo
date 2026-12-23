@@ -925,13 +925,14 @@
   }
 
   function applySilhouetteLineDesign(THREE, rootObj, options) {
-    const lineColor = (options && options.lineColor) || '#DDBE82';
+    const rawLineColor = (options && options.lineColor) || '#8A662C';
+    const lineColor = rawLineColor.toUpperCase() === '#F4E9D7' ? '#C69C54' : rawLineColor;
     const accentColor = (options && options.accentColor) || '#C69C54';
-    const fillOpacity = options && typeof options.fillOpacity === 'number' ? options.fillOpacity : 0.92;
+    const fillOpacity = options && typeof options.fillOpacity === 'number' ? options.fillOpacity : 0.94;
     const thresholdAngle = (options && options.thresholdAngle) || 12;
 
     const silhouetteOcclusionMat = new THREE.MeshBasicMaterial({
-      color: '#0B1E1A',
+      color: '#14302B',
       transparent: true,
       opacity: fillOpacity,
       polygonOffset: true,
@@ -984,8 +985,8 @@
       renderer.shadowMap.enabled = false;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#0C1F1B');
-      scene.fog = new THREE.FogExp2('#0C1F1B', 0.0155);
+      scene.background = new THREE.Color('#F4E9D7');
+      scene.fog = new THREE.FogExp2('#F4E9D7', 0.0135);
 
       function getResponsiveFov() {
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
@@ -997,7 +998,7 @@
       const camera = new THREE.PerspectiveCamera(getResponsiveFov(), window.innerWidth / Math.max(1, window.innerHeight), 0.1, 280);
       camera.position.set(0, 3.2, 36.5);
 
-      scene.add(new THREE.HemisphereLight('#F4E9D7', '#0B1E1A', 0.65));
+      scene.add(new THREE.HemisphereLight('#FFFDF8', '#D8C39E', 0.9));
 
       const texLoader = new THREE.TextureLoader();
       const kawungTex = texLoader.load(ASSETS.kawungGold);
@@ -1014,22 +1015,22 @@
       const logoFinal3dTex = texLoader.load(ASSETS.logoFinal3d);
       logoFinal3dTex.encoding = THREE.sRGBEncoding;
 
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 380), new THREE.MeshBasicMaterial({ color: '#091915' }));
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 380), new THREE.MeshBasicMaterial({ color: '#EDE0C8' }));
       ground.rotation.x = -Math.PI / 2;
       ground.position.set(0, -0.04, -120);
       scene.add(ground);
 
       [-20, -220].forEach((gz) => {
-        const grid = new THREE.GridHelper(200, 80, 0xc69c54, 0x1a3d36);
+        const grid = new THREE.GridHelper(200, 80, 0xc69c54, 0xdfc9a6);
         grid.position.set(0, 0.0, gz);
         grid.material.transparent = true;
-        grid.material.opacity = 0.28;
+        grid.material.opacity = 0.45;
         scene.add(grid);
       });
 
       const kawungPlane = new THREE.Mesh(
         new THREE.PlaneGeometry(120, 360),
-        new THREE.MeshBasicMaterial({ map: kawungTex, transparent: true, opacity: 0.08, depthWrite: false })
+        new THREE.MeshBasicMaterial({ map: kawungTex, transparent: true, opacity: 0.16, depthWrite: false })
       );
       kawungPlane.rotation.x = -Math.PI / 2;
       kawungPlane.position.set(0, 0.006, -120);
@@ -1039,7 +1040,7 @@
         [-25, 25].forEach((sx, sideIdx) => {
           const sky = new THREE.Mesh(
             new THREE.PlaneGeometry(54, 14),
-            new THREE.MeshBasicMaterial({ map: skylineTex, color: '#DDBE82', transparent: true, opacity: 0.14 + (idx % 2) * 0.05, side: THREE.DoubleSide, depthWrite: false })
+            new THREE.MeshBasicMaterial({ map: skylineTex, color: '#8A662C', transparent: true, opacity: 0.18 + (idx % 2) * 0.05, side: THREE.DoubleSide, depthWrite: false })
           );
           sky.position.set(sx, 6.4, sz - sideIdx * 12);
           sky.rotation.y = sx < 0 ? Math.PI * 0.42 : -Math.PI * 0.42;
@@ -1064,7 +1065,7 @@
       scene.add(
         new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(pathPts),
-          new THREE.LineBasicMaterial({ color: '#F4E9D7', transparent: true, opacity: 0.75 })
+          new THREE.LineBasicMaterial({ color: '#14302B', transparent: true, opacity: 0.7 })
         )
       );
 
@@ -1073,7 +1074,7 @@
         scene.add(
           new THREE.Line(
             new THREE.BufferGeometry().setFromPoints(offsetPts),
-            new THREE.LineBasicMaterial({ color: idx < 2 ? '#DDBE82' : '#C69C54', transparent: true, opacity: idx < 2 ? 0.85 : 0.45 })
+            new THREE.LineBasicMaterial({ color: idx < 2 ? '#8A662C' : '#C69C54', transparent: true, opacity: idx < 2 ? 0.8 : 0.45 })
           )
         );
       });
@@ -1088,7 +1089,7 @@
           scene.add(
             new THREE.LineLoop(
               new THREE.BufferGeometry().setFromPoints(ringPts),
-              new THREE.LineBasicMaterial({ color: rIdx === 2 ? '#DDBE82' : '#C69C54', transparent: true, opacity: rIdx === 2 ? 0.85 : 0.4 })
+              new THREE.LineBasicMaterial({ color: rIdx === 2 ? '#8A662C' : '#C69C54', transparent: true, opacity: rIdx === 2 ? 0.7 : 0.4 })
             )
           );
         });
@@ -1104,8 +1105,8 @@
       const trunkGeo = new THREE.CylinderGeometry(0.14, 0.22, 1.8, 6);
       const canopyGeo = new THREE.DodecahedronGeometry(1.35, 0);
       const canopyEdges = new THREE.EdgesGeometry(canopyGeo, 5);
-      const treeLineMat = new THREE.LineBasicMaterial({ color: '#C69C54', transparent: true, opacity: 0.6 });
-      const treeOccMat = new THREE.MeshBasicMaterial({ color: '#0B1E1A', transparent: true, opacity: 0.85 });
+      const treeLineMat = new THREE.LineBasicMaterial({ color: '#C69C54', transparent: true, opacity: 0.7 });
+      const treeOccMat = new THREE.MeshBasicMaterial({ color: '#1F4A42', transparent: true, opacity: 0.92 });
 
       treeCoords.forEach(([x, y, z, s]) => {
         const tg = new THREE.Group();
@@ -1134,7 +1135,7 @@
           pPos[i * 3 + 2] = 36 - Math.random() * 310;
         }
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: '#DDBE82', size: 0.18, transparent: true, opacity: 0.78 })));
+        scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: '#8A662C', size: 0.18, transparent: true, opacity: 0.55 })));
       }
 
       function registerHotspot(worldPos, label, sublabel, itemPayload) {
@@ -1909,32 +1910,32 @@
   const ARC_SILHOUETTE = '<svg viewBox="0 0 120 160" aria-hidden="true"><circle cx="60" cy="52" r="27" fill="#DDBE82" fill-opacity="0.28"></circle><path d="M8 160 C8 116 32 92 60 92 C88 92 112 116 112 160 Z" fill="#DDBE82" fill-opacity="0.22"></path></svg>';
 
   const ARC_CSS = `
-.iomu-sp{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:48px;color:#F4E9D7;font-family:Inter,sans-serif}
-.iomu-sp::before{content:"";position:absolute;left:0;right:0;top:-96px;bottom:-96px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,31,27,0) 0%,rgba(12,31,27,.82) 14%,rgba(12,31,27,.82) 86%,rgba(12,31,27,0) 100%)}
+.iomu-sp{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:48px;color:#14302B;font-family:Inter,sans-serif}
+.iomu-sp::before{content:"";position:absolute;left:0;right:0;top:-96px;bottom:-96px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(244,233,215,0) 0%,rgba(244,233,215,.85) 14%,rgba(244,233,215,.85) 86%,rgba(244,233,215,0) 100%)}
 .iomu-sp-head{width:100%;max-width:860px;margin:0 auto;box-sizing:border-box;padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.iomu-sp-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border:1px solid rgba(198,156,84,.5);border-radius:999px;background:rgba(198,156,84,.14);font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#DDBE82}
-.iomu-sp-script{font-family:'Great Vibes',cursive;font-size:36px;line-height:1.1;color:#DDBE82}
-.iomu-sp-title{margin:0;font-family:Montserrat,sans-serif;font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.1;color:#F4E9D7}
-.iomu-sp-desc{margin:4px 0 0;max-width:620px;font-size:15px;line-height:1.6;color:rgba(244,233,215,.86)}
-.iomu-sp-desc strong{color:#F4E9D7}
+.iomu-sp-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 14px;border:1px solid rgba(138,102,44,.55);border-radius:999px;background:rgba(198,156,84,.18);font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8A662C}
+.iomu-sp-script{font-family:'Great Vibes',cursive;font-size:36px;line-height:1.1;color:#8A662C}
+.iomu-sp-title{margin:0;font-family:Montserrat,sans-serif;font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.1;color:#14302B}
+.iomu-sp-desc{margin:4px 0 0;max-width:620px;font-size:15px;line-height:1.6;color:#2B2B2B}
+.iomu-sp-desc strong{color:#14302B}
 .iomu-sp-search{position:relative;width:100%;max-width:360px;margin-top:8px}
 .iomu-sp-search svg{position:absolute;left:15px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none}
-.iomu-sp-search input{width:100%;height:44px;box-sizing:border-box;padding:0 16px 0 40px;border:1px solid rgba(198,156,84,.6);border-radius:999px;background:rgba(31,74,66,.6);color:#F4E9D7;font-family:Inter,sans-serif;font-size:13px}
-.iomu-sp-search input::placeholder{color:rgba(244,233,215,.62)}
-.iomu-sp-search input:focus{border-color:#DDBE82;outline:none}
-.iomu-sp-search input:focus-visible{outline:2px solid #DDBE82;outline-offset:2px}
+.iomu-sp-search input{width:100%;height:44px;box-sizing:border-box;padding:0 16px 0 40px;border:1px solid rgba(138,102,44,.65);border-radius:999px;background:#FFFFFF;color:#14302B;font-family:Inter,sans-serif;font-size:13px}
+.iomu-sp-search input::placeholder{color:rgba(43,43,43,.55)}
+.iomu-sp-search input:focus{border-color:#14302B;outline:none}
+.iomu-sp-search input:focus-visible{outline:2px solid #8A662C;outline-offset:2px}
 .iomu-sp-row{display:flex;flex-direction:column;gap:8px}
 .iomu-sp-rowhead,.iomu-sp-progress{width:100%;max-width:1280px;margin:0 auto;box-sizing:border-box;padding:0 20px}
 .iomu-sp-rowhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
-.iomu-sp-eyebrow{display:block;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C69C54}
+.iomu-sp-eyebrow{display:block;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8A662C}
 .iomu-sp-titleline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
-.iomu-sp-rowtitle{margin:0;font-family:Montserrat,sans-serif;font-size:22px;font-weight:800;color:#F4E9D7}
-.iomu-sp-count{display:inline-flex;align-items:center;height:24px;padding:0 12px;border:1px solid rgba(198,156,84,.5);border-radius:999px;background:rgba(31,74,66,.6);font-size:11px;font-weight:700;color:#DDBE82}
+.iomu-sp-rowtitle{margin:0;font-family:Montserrat,sans-serif;font-size:22px;font-weight:800;color:#14302B}
+.iomu-sp-count{display:inline-flex;align-items:center;height:24px;padding:0 12px;border:1px solid rgba(138,102,44,.55);border-radius:999px;background:#FFFFFF;font-size:11px;font-weight:700;color:#8A662C}
 .iomu-sp-controls{display:flex;align-items:center;gap:10px}
-.iomu-sp-range{min-width:72px;text-align:right;font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#DDBE82}
-.iomu-sp-nav{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid #C69C54;border-radius:999px;background:transparent;color:#F4E9D7;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
-.iomu-sp-nav--soft{border-color:rgba(198,156,84,.45);color:#DDBE82}
-.iomu-sp-nav:hover{background:#C69C54;border-color:#C69C54;color:#14302B}
+.iomu-sp-range{min-width:72px;text-align:right;font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:#8A662C}
+.iomu-sp-nav{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid #8A662C;border-radius:999px;background:#FFFFFF;color:#14302B;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.iomu-sp-nav--soft{border-color:rgba(138,102,44,.45);color:#8A662C}
+.iomu-sp-nav:hover{background:#14302B;border-color:#14302B;color:#F4E9D7}
 .iomu-sp-nav:focus-visible{outline:2px solid #DDBE82;outline-offset:2px}
 .iomu-sp-nav[hidden]{display:none}
 .iomu-sp-nav svg{width:18px;height:18px}
@@ -1976,7 +1977,7 @@
 .iomu-sp-progress{display:flex;align-items:center;gap:16px}
 .iomu-sp-track{position:relative;flex:1 1 auto;height:2px;overflow:hidden;border-radius:2px;background:rgba(198,156,84,.22)}
 .iomu-sp-bar{position:absolute;inset:0;display:block;background:#C69C54;transform-origin:left center;transform:scaleX(0);transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.iomu-sp-hint{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;color:rgba(244,233,215,.72)}
+.iomu-sp-hint{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;color:#2B2B2B}
 .iomu-sp-hint svg{width:14px;height:14px}
 .iomu-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){.iomu-arc-photo,.iomu-arc-photo img,.iomu-arc-photo svg,.iomu-sp-bar,.iomu-sp-nav,.iomu-arc-name{transition:none}}
@@ -2593,9 +2594,9 @@
       root.innerHTML = `
         <canvas id="iomu-webgl-canvas" class="fixed inset-0 z-0 h-full w-full"></canvas>
         <div id="iomu-hotspots-layer" class="pointer-events-none fixed inset-0 z-[5] overflow-hidden"></div>
-        <div id="iomu-fallback-backdrop" class="hidden fixed inset-0 z-0 overflow-hidden bg-keraton">
-          <div class="pointer-events-none absolute inset-0 opacity-10" style="background-image:url('${ASSETS.kawungGold}');background-size:360px auto;background-repeat:repeat;"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-keraton/90 via-emerald/45 to-keraton"></div>
+        <div id="iomu-fallback-backdrop" class="hidden fixed inset-0 z-0 overflow-hidden bg-ivory">
+          <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image:url('${ASSETS.kawungGold}');background-size:360px auto;background-repeat:repeat;"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/65 to-ivory"></div>
           <img src="${ASSETS.gununganGold}" alt="" class="pointer-events-none absolute right-[-6%] top-20 h-[70vh] opacity-15 object-contain" />
           <img src="${ASSETS.skylineCream}" alt="" class="pointer-events-none absolute bottom-0 left-0 w-full opacity-20 object-cover" />
         </div>
