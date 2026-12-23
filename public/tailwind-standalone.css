@@ -520,3 +520,20 @@ img { height: auto; }
   .lg\:min-h-\[115vh\] { min-height: 115vh; }
   .lg\:min-h-\[120vh\] { min-height: 120vh; }
 }
+
+/* Transparent Co-Brand Pill Sizing */
+.h-6 { height: 1.5rem; }
+.w-6 { width: 1.5rem; }
+.h-7 { height: 1.75rem; }
+.w-7 { width: 1.75rem; }
+.h-8 { height: 2rem; }
+.w-8 { width: 2rem; }
+@media (min-width: 640px) {
+  .sm\:h-6 { height: 1.5rem; }
+  .sm\:h-7 { height: 1.75rem; }
+  .sm\:w-7 { width: 1.75rem; }
+  .sm\:h-8 { height: 2rem; }
+  .sm\:w-8 { width: 2rem; }
+  .sm\:h-9 { height: 2.25rem; }
+  .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+}

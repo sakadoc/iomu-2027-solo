@@ -2536,6 +2536,282 @@
     ensureArcLoop();
   }
 
+  // ===================================================================
+  // SCENE 07 — HANGING POLAROID IMAGE CAROUSEL (EXPLORE SOLO)
+  // ===================================================================
+  const POLAROID_CSS = `
+.pl-root{position:relative;width:100%;height:clamp(470px,68vh,620px);overflow:hidden;background:radial-gradient(circle at 50% 20%,#FAF3E6 0%,#F4E9D7 65%,#EADAC0 100%);color:#14302B;user-select:none;-webkit-user-select:none;touch-action:pan-y;outline:none;cursor:grab;border-radius:1.5rem}
+.pl-root[data-drag='1']{cursor:grabbing}
+.pl-root:focus-visible{box-shadow:inset 0 0 0 2px #8A662C}
+.pl-string{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pl-card{position:absolute;left:0;top:0;width:var(--pl-cw,240px);transform-origin:50% 0;will-change:transform;cursor:pointer}
+.pl-print{margin-top:10px;background:#fbfaf7;padding:10px 10px 0;border:1px solid rgba(198,156,84,.45);border-radius:4px;box-shadow:0 2px 4px rgba(20,48,43,.14),0 18px 30px -16px rgba(20,48,43,.42);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.pl-card[data-on='0'] .pl-print{transform:scale(.9);filter:saturate(.72) brightness(.95)}
+.pl-card[data-on='1'] .pl-print{box-shadow:0 4px 10px rgba(20,48,43,.18),0 24px 40px -14px rgba(20,48,43,.45)}
+.pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#14302B;border-radius:2px}
+.pl-shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}
+.pl-note{height:44px;display:flex;align-items:center;justify-content:center;padding:0 6px;font:italic 600 13px/1.15 ui-serif,Georgia,'Times New Roman',serif;color:#14302B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#b88940,#ddbe82 45%,#9a6e2b);box-shadow:0 2px 4px rgba(0,0,0,.28)}
+.pl-peg::after{content:'';position:absolute;left:4px;top:8px;width:2px;height:7px;background:rgba(20,48,43,.5);border-radius:1px}
+.pl-bar{position:absolute;left:clamp(14px,3vw,36px);right:clamp(14px,3vw,36px);bottom:clamp(14px,2.8vh,28px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:default;background:rgba(255,252,246,.88);border:1px solid rgba(198,156,84,.55);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px);box-shadow:0 10px 25px -12px rgba(20,48,43,.25)}
+.pl-cap{flex:1 1 220px;min-width:0;overflow:hidden}
+.pl-cap>*{display:block;animation:pl-in .45s cubic-bezier(.2,.8,.2,1) both}
+.pl-title{font-family:Montserrat,sans-serif;font-size:clamp(14px,1.8vw,18px);font-weight:800;line-height:1.2;color:#14302B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-sub{margin-top:3px;font-size:12px;line-height:1.35;color:#1F4A42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pl-count{font:700 12px/1 Montserrat,sans-serif;letter-spacing:.12em;color:#8A662C;margin-right:4px}
+.pl-count b{color:#14302B;font-weight:800}
+.pl-btn{appearance:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #C69C54;background:#FFFFFF;color:#14302B;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,color .2s ease}
+.pl-btn:hover{background:#14302B;color:#F4E9D7;border-color:#14302B}
+.pl-btn:focus-visible{outline:2px solid #8A662C;outline-offset:2px}
+@keyframes pl-in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pl-cap>*{animation:none}.pl-print{transition:none}}
+`;
+
+  let polaroidDestroy = null;
+
+  function ensurePolaroidStyles() {
+    if (document.getElementById('iomu-polaroid-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'iomu-polaroid-styles';
+    style.textContent = POLAROID_CSS;
+    document.head.appendChild(style);
+  }
+
+  function initPolaroidCarousel() {
+    if (polaroidDestroy) {
+      polaroidDestroy();
+      polaroidDestroy = null;
+    }
+    ensurePolaroidStyles();
+    const root = document.getElementById('iomu-polaroid-root');
+    const pathEl = document.getElementById('iomu-polaroid-path');
+    if (!root || !pathEl) return;
+
+    const dests = EVENT_DATA.soloDestinations;
+    const n = dests.length;
+    const cardEls = Array.from(root.querySelectorAll('.pl-card'));
+    const titleEl = document.getElementById('iomu-pl-title');
+    const subEl = document.getElementById('iomu-pl-sub');
+    const countEl = document.getElementById('iomu-pl-count');
+    const storyBtn = document.getElementById('iomu-pl-story');
+    const mapLink = document.getElementById('iomu-pl-map');
+    const prevBtn = document.getElementById('iomu-pl-prev');
+    const nextBtn = document.getElementById('iomu-pl-next');
+
+    const clampNum = (v, a, b) => Math.min(b, Math.max(a, v));
+    const stringY = (x, w, y0, sag) => {
+      const u = clampNum(x / Math.max(1, w), 0, 1);
+      return y0 + 4 * sag * u * (1 - u);
+    };
+    const springStep = (x, v, target, dt, k = 70) => {
+      const c = 2 * Math.sqrt(k);
+      const nv = v + (k * (target - x) - c * v) * dt;
+      return [x + nv * dt, nv];
+    };
+    const swingStep = (a, w, lineVel, dt, gain) => {
+      const nw = w + (-38 * a - 4.2 * w + lineVel * 0.0034 * gain) * dt;
+      return [clampNum(a + nw * dt, -0.6, 0.6), nw];
+    };
+
+    const sim = { off: 0, vel: 0, target: 0, a: new Array(n).fill(0), w: new Array(n).fill(0) };
+    let active = 0;
+    let cw = 230;
+    let rw = 1000;
+    let rh = 560;
+    let spacing = cw * 1.1;
+    let drag = null;
+    let lastTouch = 0;
+    let visible = true;
+    let raf = 0;
+    let prevTime = performance.now();
+    const sag = 42;
+
+    function syncActiveUI(idx) {
+      active = idx;
+      const d = dests[idx];
+      if (!d) return;
+      cardEls.forEach((el, i) => el.setAttribute('data-on', i === idx ? '1' : '0'));
+      if (titleEl) {
+        titleEl.textContent = d.name;
+        titleEl.style.animation = 'none';
+        void titleEl.offsetWidth;
+        titleEl.style.animation = '';
+      }
+      if (subEl) subEl.textContent = `${L(d.category)} · ${L(d.narrativeTitle)}`;
+      if (countEl) countEl.innerHTML = `<b>${pad2(idx + 1)}</b> / ${pad2(n)}`;
+      if (storyBtn) storyBtn.onclick = () => selectItem({ kind: 'destination', data: d });
+      if (mapLink) mapLink.href = d.mapUrl;
+    }
+
+    function goTo(i) {
+      const idx = clampNum(i, 0, n - 1);
+      sim.target = idx * spacing;
+      syncActiveUI(idx);
+    }
+
+    function measure() {
+      const r = root.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      rw = r.width;
+      rh = r.height;
+      cw = Math.round(Math.max(150, Math.min(255, rw * 0.42, rh * 0.44)));
+      spacing = cw * 1.1;
+      root.style.setProperty('--pl-cw', `${cw}px`);
+      sim.target = active * spacing;
+      sim.off = active * spacing;
+    }
+
+    measure();
+    syncActiveUI(0);
+
+    const ro = 'ResizeObserver' in window ? new ResizeObserver(measure) : null;
+    if (ro) ro.observe(root);
+
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver(([e]) => {
+          visible = e.isIntersecting;
+          if (visible && !raf) {
+            prevTime = performance.now();
+            raf = requestAnimationFrame(frame);
+          }
+        })
+      : null;
+    if (io) io.observe(root);
+
+    function frame(now) {
+      raf = 0;
+      if (!visible || !root.isConnected) return;
+      const dt = Math.min(0.033, Math.max(0.001, (now - prevTime) / 1000));
+      prevTime = now;
+      const y0 = Math.max(24, rh * 0.11);
+      const gain = state.prefersReducedMotion ? 0 : 1;
+
+      let lineVel = 0;
+      if (drag && drag.moved) {
+        lineVel = drag.v * 1000;
+      } else {
+        const before = sim.off;
+        [sim.off, sim.vel] = springStep(sim.off, sim.vel, sim.target, dt);
+        lineVel = -(sim.off - before) / dt;
+      }
+
+      const near = clampNum(Math.round(sim.off / spacing), 0, n - 1);
+      for (let i = 0; i < n; i++) {
+        const el = cardEls[i];
+        if (!el) continue;
+        const x = rw / 2 + i * spacing - sim.off;
+        if (x < -cw * 1.5 || x > rw + cw * 1.5) {
+          el.style.visibility = 'hidden';
+          continue;
+        }
+        el.style.visibility = 'visible';
+        let a = sim.a[i] || 0;
+        let av = sim.w[i] || 0;
+        [a, av] = swingStep(a, av, lineVel, dt, gain);
+        if (gain) a += Math.sin(now / 1300 + i * 1.7) * 0.0009 * gain;
+        sim.a[i] = a;
+        sim.w[i] = av;
+        const y = stringY(x, rw, y0, sag) - 6;
+        el.style.transform = `translate(${(x - cw / 2).toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(4)}rad)`;
+        el.style.zIndex = String(i === near ? n + 1 : n - Math.abs(i - near));
+      }
+
+      pathEl.setAttribute('d', `M0 ${y0} Q${rw / 2} ${y0 + 2 * sag} ${rw} ${y0}`);
+      if (near !== active) syncActiveUI(near);
+      raf = requestAnimationFrame(frame);
+    }
+
+    raf = requestAnimationFrame(frame);
+
+    const autoTimer = window.setInterval(() => {
+      if (document.hidden || drag || !visible || performance.now() - lastTouch < 5000) return;
+      goTo(active >= n - 1 ? 0 : active + 1);
+    }, 5200);
+
+    const onDown = (e) => {
+      if (e.target.closest('.pl-bar')) return;
+      lastTouch = performance.now();
+      drag = { x: e.clientX, off: sim.off, lx: e.clientX, lt: performance.now(), v: 0, moved: false };
+    };
+    const onMove = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) {
+        drag.moved = true;
+        root.setAttribute('data-drag', '1');
+        try {
+          root.setPointerCapture(e.pointerId);
+        } catch (err) {
+          /* ignore */
+        }
+      }
+      if (!drag.moved) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - drag.lt);
+      drag.v = 0.7 * ((e.clientX - drag.lx) / dt) + 0.3 * drag.v;
+      drag.lx = e.clientX;
+      drag.lt = now;
+      const max = (n - 1) * spacing;
+      let off = drag.off - dx;
+      if (off < 0) off *= 0.35;
+      if (off > max) off = max + (off - max) * 0.35;
+      sim.off = off;
+    };
+    const onUp = (e) => {
+      const d = drag;
+      drag = null;
+      lastTouch = performance.now();
+      if (!d) return;
+      if (d.moved) {
+        root.setAttribute('data-drag', '0');
+        sim.vel = -d.v * 1000;
+        goTo(clampNum(Math.round((sim.off - d.v * 180) / spacing), 0, n - 1));
+        return;
+      }
+      const card = e.target.closest('[data-pl-i]');
+      if (card) {
+        const idx = Number(card.getAttribute('data-pl-i'));
+        if (idx === active && dests[idx]) {
+          selectItem({ kind: 'destination', data: dests[idx] });
+        } else {
+          goTo(idx);
+        }
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        lastTouch = performance.now();
+        goTo(active + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        lastTouch = performance.now();
+        goTo(active - 1);
+      }
+    };
+
+    root.addEventListener('pointerdown', onDown);
+    root.addEventListener('pointermove', onMove);
+    root.addEventListener('pointerup', onUp);
+    root.addEventListener('pointercancel', onUp);
+    root.addEventListener('keydown', onKey);
+    if (prevBtn) prevBtn.onclick = () => { lastTouch = performance.now(); goTo(active - 1); };
+    if (nextBtn) nextBtn.onclick = () => { lastTouch = performance.now(); goTo(active + 1); };
+
+    polaroidDestroy = () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.clearInterval(autoTimer);
+      if (ro) ro.disconnect();
+      if (io) io.disconnect();
+      root.removeEventListener('pointerdown', onDown);
+      root.removeEventListener('pointermove', onMove);
+      root.removeEventListener('pointerup', onUp);
+      root.removeEventListener('pointercancel', onUp);
+      root.removeEventListener('keydown', onKey);
+    };
+  }
+
   function renderProgramGrid() {
     const container = document.getElementById('iomu-program-grid');
     if (!container) return;
@@ -2891,6 +3167,22 @@
     fxInitCount += 1;
   }
 
+  function renderCobrandPill(variant, size) {
+    const isDark = variant === 'dark';
+    const isCompact = size === 'sm';
+    const iomuLogo = isDark ? ASSETS.logoDarkBg : ASSETS.logoLightBg;
+    const emblemSize = isCompact ? 'h-6 w-6 sm:h-7 sm:w-7' : 'h-7 w-7 sm:h-8 sm:w-8';
+    const iomuSize = isCompact ? 'h-6 sm:h-7' : 'h-7 sm:h-9';
+    const divHeight = isCompact ? 'h-5 sm:h-6' : 'h-6 sm:h-7';
+    return `
+      <span class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border-2 border-kawung-gold px-2.5 py-1 sm:px-3.5 sm:py-1" style="background:transparent;">
+        <img src="${ASSETS.logoPerdoki}" alt="PERDOKI" class="${emblemSize} shrink-0 rounded-full object-contain" />
+        <img src="${ASSETS.logoIdi}" alt="IDI" class="${emblemSize} shrink-0 rounded-full object-contain" />
+        <span aria-hidden="true" class="${divHeight} shrink-0" style="width:1.5px;background-color:#C69C54;"></span>
+        <img src="${iomuLogo}" alt="IOMU Solo 2027" class="${iomuSize} w-auto object-contain" />
+      </span>`;
+  }
+
   function renderUI() {
     const uiRoot = ensureCanvasLayers();
     if (!uiRoot) return;
@@ -2924,10 +3216,10 @@
           </div>
         </div>
 
-        <!-- Row 1: Official Co-Branding Pill + Utility Controls + Buy Ticket CTA -->
+        <!-- Row 1: Official Co-Branding Pill (Transparent Gold Border) + Utility Controls + Buy Ticket CTA -->
         <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2 sm:px-6">
-          <a href="#home" data-scroll-target="home" aria-label="IOMU 2027 Home — Co-branded PERDOKI, IDI, and IOMU" class="inline-flex shrink-0 items-center overflow-hidden rounded-full bg-white shadow-sm transition hover:opacity-95">
-            <img src="${ASSETS.logoHeaderCobrand || `${assetBase}/logo-header-cobrand.jpg`}" alt="PERDOKI · IDI | IOMU Solo 2027" width="220" height="44" style="max-width:min(210px,38vw);display:block;" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='./assets/brand/logo-header-cobrand.jpg';}else{this.onerror=null;this.src='./public/assets/brand/logo-header-cobrand.jpg';}" class="h-7 sm:h-10 md:h-11 w-auto object-contain" />
+          <a href="#home" data-scroll-target="home" aria-label="IOMU 2027 Home — Co-branded PERDOKI, IDI, and IOMU" class="inline-flex shrink-0 items-center transition hover:opacity-95">
+            ${renderCobrandPill('dark', 'sm')}
           </a>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -3010,7 +3302,7 @@
               <div class="rounded-3xl border border-kawung-gold/60 bg-ivory/95 p-5 text-center text-keraton shadow-keraton backdrop-blur-md">
                 <p class="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-dark-gold">${t('associatesTitle')}</p>
                 <div class="mt-3 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-                  <img src="${ASSETS.logoHeaderCobrand}" alt="PERDOKI · IDI · IOMU 2027" class="h-10 sm:h-12 w-auto object-contain rounded-lg bg-white px-2 py-1 border border-kawung-gold/30" />
+                  ${renderCobrandPill('light', 'md')}
                   <div class="flex flex-wrap items-center justify-center gap-2.5">
                     ${EVENT_DATA.associates.map((a) => `<span title="${a.full}" class="rounded-full border border-kawung-gold/70 bg-white px-4 py-1.5 font-display text-xs font-extrabold tracking-wider text-keraton shadow-sm">${a.name} <span class="text-[10px] font-medium text-dark-gold">(Partner)</span></span>`).join('')}
                   </div>
@@ -3208,91 +3500,57 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 07 — EXPLORE SOLO (STICKY SCROLL 3-COLUMN SHOWCASE) -->
-          <section id="explore-solo" class="relative px-3 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-7xl space-y-6">
-              <!-- Intro Header Block -->
-              <div class="rounded-3xl border border-kawung-gold/70 bg-keraton/95 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
-                <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                  <div>
-                    <span class="font-script text-3xl text-light-gold">${t('exScript')}</span>
-                    <p class="mt-1 font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('exTag')}</p>
-                    <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-4xl">${t('exHeading')}</h2>
-                    <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('exDesc')}</p>
-                  </div>
-                  <span class="w-fit rounded-full border border-kawung-gold bg-emerald px-4 py-1.5 text-xs font-bold text-light-gold">${t('exVenueBadge')}</span>
+          <!-- SCENE 07 — EXPLORE SOLO (HANGING POLAROID IMAGE CAROUSEL) -->
+          <section id="explore-solo" class="relative px-4 py-16 sm:px-8 sm:py-24">
+            <div class="pointer-events-auto mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-keraton/95 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
+              <!-- Header Block -->
+              <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/30 p-6 md:flex-row md:items-end sm:p-10">
+                <div>
+                  <span class="font-script text-3xl text-light-gold">${t('exScript')}</span>
+                  <p class="mt-1 font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('exTag')}</p>
+                  <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-4xl">${t('exHeading')}</h2>
+                  <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('exDesc')}</p>
                 </div>
+                <span class="w-fit rounded-full border border-kawung-gold bg-emerald px-4 py-1.5 text-xs font-bold text-light-gold">${t('exVenueBadge')}</span>
               </div>
 
-              <!-- 3-Column Sticky Scroll Gallery (8 unique destinations, zero duplicates) -->
-              <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
-                <!-- Left Scrolling Column (4 cols) -->
-                <div class="grid gap-4 lg:col-span-4">
-                  ${[2, 4, 6]
-                    .map((i) => EVENT_DATA.soloDestinations[i])
-                    .filter(Boolean)
+              <!-- Hanging Polaroid Line Stage -->
+              <div class="p-3 sm:p-5">
+                <div id="iomu-polaroid-root" class="pl-root border border-kawung-gold/50" data-drag="0" role="region" aria-roledescription="carousel" aria-label="${t('exHeading')}" tabindex="0">
+                  <svg class="pl-string" aria-hidden="true">
+                    <path id="iomu-polaroid-path" fill="none" stroke="#8A662C" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  ${EVENT_DATA.soloDestinations
                     .map(
-                      (dest) => `
-                    <article class="group relative h-80 sm:h-96 overflow-hidden rounded-2xl border border-kawung-gold/60 bg-keraton shadow-keraton">
-                      <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-kawung-gold">${L(dest.category)}</span>
-                        <h3 class="mt-0.5 font-display text-base font-extrabold text-ivory">${dest.name}</h3>
-                        <p class="mt-1 line-clamp-2 text-xs text-ivory/85">${L(dest.narrativeTitle)}</p>
-                        <div class="mt-3 flex flex-wrap gap-1.5">
-                          <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
-                          <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-keraton/75 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-emerald">${t('openMap')} ↗</a>
+                      (dest, idx) => `
+                    <div class="pl-card" data-pl-i="${idx}" data-on="${idx === 0 ? '1' : '0'}">
+                      <div class="pl-print">
+                        <div class="pl-shot">
+                          <img src="${dest.image}" alt="${dest.name}" loading="lazy" draggable="false" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" />
                         </div>
+                        <div class="pl-note">${dest.name}</div>
                       </div>
-                    </article>`
+                      <div class="pl-peg"></div>
+                    </div>`
                     )
                     .join('')}
-                </div>
-
-                <!-- Center Sticky Column (4 cols, sticks while scrolling left & right) -->
-                <div class="grid grid-rows-2 gap-4 lg:sticky lg:top-28 lg:col-span-4 lg:h-[calc(100vh-8rem)]">
-                  ${[0, 3]
-                    .map((i) => EVENT_DATA.soloDestinations[i])
-                    .filter(Boolean)
-                    .map(
-                      (dest) => `
-                    <article class="group relative h-64 lg:h-full w-full overflow-hidden rounded-2xl border-2 border-kawung-gold bg-keraton text-left shadow-gold">
-                      <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-light-gold">${L(dest.category)}</span>
-                        <h3 class="mt-0.5 font-display text-base font-extrabold text-ivory">${dest.name}</h3>
-                        <p class="mt-1 line-clamp-2 text-xs text-ivory/85">${L(dest.narrativeTitle)}</p>
-                        <div class="mt-3 flex flex-wrap gap-1.5">
-                          <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
-                          <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-keraton/75 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-emerald">${t('openMap')} ↗</a>
-                        </div>
-                      </div>
-                    </article>`
-                    )
-                    .join('')}
-                </div>
-
-                <!-- Right Scrolling Column (4 cols) -->
-                <div class="grid gap-4 lg:col-span-4">
-                  ${[1, 5, 7]
-                    .map((i) => EVENT_DATA.soloDestinations[i])
-                    .filter(Boolean)
-                    .map(
-                      (dest) => `
-                    <article class="group relative h-80 sm:h-96 overflow-hidden rounded-2xl border border-kawung-gold/60 bg-keraton shadow-keraton">
-                      <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-kawung-gold">${L(dest.category)}</span>
-                        <h3 class="mt-0.5 font-display text-base font-extrabold text-ivory">${dest.name}</h3>
-                        <p class="mt-1 line-clamp-2 text-xs text-ivory/85">${L(dest.narrativeTitle)}</p>
-                        <div class="mt-3 flex flex-wrap gap-1.5">
-                          <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
-                          <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-keraton/75 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-emerald">${t('openMap')} ↗</a>
-                        </div>
-                      </div>
-                    </article>`
-                    )
-                    .join('')}
+                  <div class="pl-bar">
+                    <div class="pl-cap">
+                      <span id="iomu-pl-title" class="pl-title">${EVENT_DATA.soloDestinations[0].name}</span>
+                      <span id="iomu-pl-sub" class="pl-sub">${L(EVENT_DATA.soloDestinations[0].category)}</span>
+                    </div>
+                    <div class="pl-actions">
+                      <button id="iomu-pl-story" type="button" class="rounded-full bg-kawung-gold px-3.5 py-1.5 font-display text-[11px] font-bold text-keraton transition hover:bg-light-gold">${t('readStory')}</button>
+                      <a id="iomu-pl-map" href="${EVENT_DATA.soloDestinations[0].mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold bg-white px-3 py-1.5 font-display text-[11px] font-semibold text-keraton transition hover:bg-ivory">${t('openMap')} ↗</a>
+                      <span id="iomu-pl-count" class="pl-count"><b>01</b> / ${pad2(EVENT_DATA.soloDestinations.length)}</span>
+                      <button id="iomu-pl-prev" type="button" class="pl-btn" aria-label="Previous destination">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6"/></svg>
+                      </button>
+                      <button id="iomu-pl-next" type="button" class="pl-btn" aria-label="Next destination">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3377,22 +3635,6 @@ ${arcRowHtml('sem')}
                   <span class="text-[11px] text-ivory/75">event.perdoki.or.id/events</span>
                 </div>
               </div>
-
-              <div class="flex flex-col items-start justify-between gap-3 rounded-2xl border border-kawung-gold/60 bg-white/80 px-5 py-3 text-keraton sm:flex-row sm:items-center">
-                <div><p class="font-display text-xs font-bold text-keraton">${t('regBannerTitle')}</p><p class="mt-0.5 text-[11px] text-emerald">${t('regBannerDesc')}</p></div>
-                <span class="shrink-0 rounded-full border border-kawung-gold bg-ivory px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-dark-gold">${t('regPreviewBadge')}</span>
-              </div>
-              <form id="iomu-reg-form" class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div><label class="block text-xs font-bold uppercase tracking-wider text-dark-gold">${t('regNameLabel')}</label><input type="text" placeholder="e.g., dr. Nama Lengkap, Sp.Ok" class="mt-1 w-full rounded-xl border border-kawung-gold/60 bg-white px-3.5 py-2.5 text-sm text-keraton" /></div>
-                <div><label class="block text-xs font-bold uppercase tracking-wider text-dark-gold">${t('regEmailLabel')}</label><input type="email" placeholder="delegate@institution.org" class="mt-1 w-full rounded-xl border border-kawung-gold/60 bg-white px-3.5 py-2.5 text-sm text-keraton" /></div>
-                <div><label class="block text-xs font-bold uppercase tracking-wider text-dark-gold">${t('regCategoryLabel')}</label><select class="mt-1 w-full rounded-xl border border-kawung-gold/60 bg-white px-3.5 py-2.5 text-sm text-keraton">${EVENT_DATA.participantCategories.map((c) => `<option>${L(c)}</option>`).join('')}</select></div>
-                <div><label class="block text-xs font-bold uppercase tracking-wider text-dark-gold">${t('regWorkshopLabel')}</label><select class="mt-1 w-full rounded-xl border border-kawung-gold/60 bg-white px-3.5 py-2.5 text-sm text-keraton">${EVENT_DATA.workshopTracks.map((w) => `<option>${L(w)}</option>`).join('')}</select></div>
-                <div class="sm:col-span-2 flex flex-col items-center justify-between gap-4 pt-2 sm:flex-row">
-                  <span class="text-xs font-medium text-emerald">${t('regBackendStatus')}</span>
-                  <button type="submit" class="rounded-full bg-keraton px-8 py-3 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald sm:text-sm">${t('regSubmit')}</button>
-                </div>
-                <div id="iomu-reg-notice" class="hidden sm:col-span-2 rounded-2xl border border-kawung-gold bg-white px-4 py-3 text-xs font-medium text-keraton"></div>
-              </form>
             </div>
           </section>
         </div>
@@ -3416,7 +3658,7 @@ ${arcRowHtml('sem')}
           <div class="mx-auto grid max-w-7xl gap-8 px-4 py-8 text-center sm:px-6 md:grid-cols-12 md:text-left">
             <!-- Partner Logos & Event Info -->
             <div class="flex flex-col items-center space-y-3 md:col-span-5 md:items-start">
-              <img src="${ASSETS.logoHeaderCobrand}" alt="PERDOKI · IDI · IOMU 2027" class="h-10 w-auto object-contain rounded-lg bg-white px-2 py-1 border border-kawung-gold/30" />
+              ${renderCobrandPill('light', 'sm')}
               <p class="max-w-sm text-xs leading-relaxed text-emerald">
                 <strong>IOMU 2027</strong> — The 19th Indonesian Occupational Medicine Updates, organized by PERDOKI / IOMA. May 7–9, 2027 at Alila Solo, Surakarta.
               </p>
@@ -3513,6 +3755,7 @@ ${arcRowHtml('sem')}
     renderSpeakersLists();
     renderProgramGrid();
     renderAgendaPanel();
+    initPolaroidCarousel();
     renderDetailDrawer();
     updateHUD();
     refreshScrollFx();
@@ -3682,13 +3925,6 @@ ${arcRowHtml('sem')}
     document.getElementById('iomu-hud-next').onclick = () => {
       const next = EVENT_DATA.chapters.find((c) => c.index === state.activeChapterIndex + 1);
       if (next) navigateToChapter(next.id);
-    };
-
-    document.getElementById('iomu-reg-form').onsubmit = (e) => {
-      e.preventDefault();
-      const notice = document.getElementById('iomu-reg-notice');
-      notice.classList.remove('hidden');
-      notice.textContent = t('regNoticeMsg');
     };
   }
 

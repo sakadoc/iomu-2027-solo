@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="fixed inset-x-0 top-0 z-40 border-b border-kawung-gold/30 bg-keraton/95 backdrop-blur-md iomu-kawung-accent">
       {/* Row 1: Official Co-Branding Pill + Utility Controls */}
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2 sm:px-6">
-        {/* Official Co-Branding Pill: PERDOKI · IDI | IOMU */}
+        {/* Official Co-Branding Pill: PERDOKI · IDI | IOMU (Transparent with Gold Border) */}
         <a
           href="#home"
           onClick={(e) => {
@@ -44,22 +44,30 @@ export const Navbar: React.FC<NavbarProps> = ({
             handleNav('home');
           }}
           aria-label="IOMU 2027 Home — Co-branded PERDOKI, IDI, and IOMU"
-          className="inline-flex shrink-0 items-center overflow-hidden rounded-full bg-white shadow-sm transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-kawung-gold"
+          className="inline-flex shrink-0 items-center transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-kawung-gold"
         >
-          <img
-            src={EVENT_CONFIG.assets.logoHeaderCobrand}
-            alt="PERDOKI · IDI | IOMU Solo 2027"
-            width={220}
-            height={44}
-            onError={(e) => {
-              const img = e.currentTarget;
-              if (!img.dataset.triedFallback) {
-                img.dataset.triedFallback = '1';
-                img.src = './assets/brand/logo-header-cobrand.jpg';
-              }
-            }}
-            className="h-8 w-auto max-w-[46vw] object-contain sm:h-11 sm:max-w-[230px] md:h-12"
-          />
+          <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border-2 border-kawung-gold bg-transparent px-2.5 py-1 sm:px-3.5 sm:py-1">
+            <img
+              src={EVENT_CONFIG.assets.logoPerdoki}
+              alt="PERDOKI"
+              className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 rounded-full object-contain"
+            />
+            <img
+              src={EVENT_CONFIG.assets.logoIdi}
+              alt="IDI"
+              className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 rounded-full object-contain"
+            />
+            <span
+              aria-hidden="true"
+              className="h-5 sm:h-6 shrink-0"
+              style={{ width: '1.5px', backgroundColor: '#C69C54' }}
+            />
+            <img
+              src={EVENT_CONFIG.assets.logoDarkBg}
+              alt="IOMU Solo 2027"
+              className="h-6 sm:h-7 w-auto object-contain"
+            />
+          </span>
         </a>
 
         {/* Action Controls */}
