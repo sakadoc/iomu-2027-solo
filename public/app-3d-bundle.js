@@ -51,15 +51,44 @@
       mode2d: '2D Mode',
       mode3d: 'Silhouette 3D',
       heroTag: '01 / 09 · HOME',
+      heroEyebrow: 'ANNUAL EVENT',
+      heroTitleGold: 'CONFERENCE',
+      heroSubtitleYear: 'IOMU 2027',
+      bookReservation: 'BOOK RESERVATION',
+      buyTicket: 'Buy Ticket',
       skipIntro: 'Skip Intro',
       welcomeScript: 'Welcome to Solo',
       themeBadge: 'Event Theme · DRAFT',
-      datesLabel: '7–9 May 2027 · International Conference & Workshop',
-      venueBadge: 'Venue: Hotel Alila Solo',
+      datesLabel: 'May 7–9, 2027 · International Conference & Workshop',
+      venueBadge: 'Where: Alila Solo (Jl. Slamet Riyadi No. 562, Jajar, Laweyan, Surakarta, Central Java 57144)',
+      whenLabel: 'When: May 7–9, 2027',
       exploreCta: 'EXPLORE IOMU 2027 ↓',
       infoCta: 'VIEW EVENT INFORMATION',
       welcomeMsgBadge: 'Welcome Message',
       photoTba: 'Photo TBA',
+      associatesTitle: 'Organized & Supported In Collaboration With',
+      sponsorsTitle: 'Our Esteemed Sponsors',
+      sponsorsSub: 'Sponsored by — Official sponsor logos & partners coming soon',
+      whyAttendScript: 'Why Join Us',
+      whyAttendTitle: 'Why Attend Our Event?',
+      invitedSpeakersBadge: 'Invited Speakers — Official portraits & confirmations coming soon',
+      galleryScript: 'Past Moments',
+      galleryTag: 'IOMU 2026 Documentation',
+      galleryHeading: 'Gallery — IOMU 2026 Highlights',
+      galleryDesc: 'Relive the spirit, scientific exchange, and camaraderie from the previous Indonesian Occupational Medicine Updates (IOMU 2026) before we gather in Surakarta.',
+      newsScript: 'Latest Updates',
+      newsTag: 'Announcements & Releases',
+      newsHeading: 'News & Updates',
+      newsDesc: 'Official announcements, abstract submission timelines, and scientific committee updates for IOMU 2027.',
+      contactHeading: 'Contact Us',
+      contactSub: 'Have questions regarding registration, scientific program, or sponsorship? Reach out to our committee:',
+      privacyPolicy: 'Privacy Policy',
+      transactionPolicy: 'Transaction Policy',
+      policyPlaceholderTitle: 'Policy Document (Placeholder)',
+      policyPlaceholderBody: 'The official Privacy Policy and Transaction Policy for IOMU 2027 — PERDOKI will be published here prior to live ticket sales.',
+      quickLinks: 'Quick Links',
+      otherPages: 'Other Pages',
+      followUs: 'Follow Us',
       aboutTag: '02 / 09 · Welcome to Surakarta — The Heritage City',
       aboutScript: 'Heritage City',
       aboutHeading: 'Journey Through Solo',
@@ -174,15 +203,44 @@
       mode2d: 'Mode 2D',
       mode3d: 'Siluet 3D',
       heroTag: '01 / 09 · BERANDA',
+      heroEyebrow: 'ACARA TAHUNAN',
+      heroTitleGold: 'KONFERENSI',
+      heroSubtitleYear: 'IOMU 2027',
+      bookReservation: 'BOOK RESERVATION',
+      buyTicket: 'Buy Ticket',
       skipIntro: 'Lewati Intro',
       welcomeScript: 'Selamat Datang',
       themeBadge: 'Tema Acara · DRAF',
       datesLabel: '7–9 Mei 2027 · Konferensi & Workshop Internasional',
-      venueBadge: 'Lokasi Acara: Hotel Alila Solo',
+      venueBadge: 'Lokasi: Alila Solo (Jl. Slamet Riyadi No. 562, Jajar, Laweyan, Surakarta, Jawa Tengah 57144)',
+      whenLabel: 'Waktu: 7–9 Mei 2027',
       exploreCta: 'JELAJAHI IOMU 2027 ↓',
       infoCta: 'LIHAT INFORMASI ACARA',
       welcomeMsgBadge: 'Sambutan Resmi',
       photoTba: 'Foto Segera Hadir',
+      associatesTitle: 'Diselenggarakan & Didukung Dalam Kolaborasi Bersama',
+      sponsorsTitle: 'Sponsor Kami',
+      sponsorsSub: 'Disponsori oleh — Logo sponsor & mitra resmi segera hadir',
+      whyAttendScript: 'Mengapa Bergabung',
+      whyAttendTitle: 'Mengapa Menghadiri Acara Ini?',
+      invitedSpeakersBadge: 'Pembicara Undangan — Foto & konfirmasi resmi segera hadir',
+      galleryScript: 'Kilas Balik',
+      galleryTag: 'Dokumentasi IOMU 2026',
+      galleryHeading: 'Galeri — Sorotan IOMU 2026',
+      galleryDesc: 'Mengenang kembali semangat kebersamaan dan pertukaran ilmiah dari perhelatan Indonesian Occupational Medicine Updates (IOMU 2026) sebelumnya.',
+      newsScript: 'Kabar Terbaru',
+      newsTag: 'Pengumuman & Rilis',
+      newsHeading: 'Berita & Pembaruan',
+      newsDesc: 'Pengumuman resmi, jadwal pengumpulan abstrak, dan informasi terbaru dari Komite Ilmiah IOMU 2027.',
+      contactHeading: 'Hubungi Kami',
+      contactSub: 'Memiliki pertanyaan terkait registrasi, program ilmiah, atau sponsor? Hubungi narahubung panitia kami:',
+      privacyPolicy: 'Kebijakan Privasi',
+      transactionPolicy: 'Kebijakan Transaksi',
+      policyPlaceholderTitle: 'Dokumen Kebijakan (Placeholder)',
+      policyPlaceholderBody: 'Dokumen resmi Kebijakan Privasi dan Kebijakan Transaksi IOMU 2027 — PERDOKI akan dipublikasikan di sini sebelum pembukaan penjualan tiket.',
+      quickLinks: 'Tautan Cepat',
+      otherPages: 'Halaman Lainnya',
+      followUs: 'Ikuti Kami',
       aboutTag: '02 / 09 · Selamat Datang di Surakarta — Kota Pusaka',
       aboutScript: 'Kota Pusaka',
       aboutHeading: 'Menjelajahi Solo',
@@ -396,12 +454,22 @@
     datesDisplay: '7–9 May 2027',
     city: 'Surakarta (Solo), Central Java, Indonesia',
     cityShort: 'Surakarta, Solo',
-    venue: 'Hotel Alila Solo',
+    venue: 'Alila Solo (Jl. Slamet Riyadi No. 562, Jajar, Laweyan, Surakarta, Central Java 57144)',
     theme: 'From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces',
+    email: 'event@iomu.perdoki.or.id',
+    reservationUrl: 'https://event.perdoki.or.id/events',
+    contacts: [
+      { name: 'dr. Puti Dwi Ginanti, Sp.Ok, MARS', phone: '+62 856-9100-0185', wa: 'https://wa.me/6285691000185' },
+      { name: 'dr. Hindiyati Nuriah, Sp.Ok', phone: '+62 821-1113-1413', wa: 'https://wa.me/6282111131413' },
+    ],
+    associates: [
+      { name: 'ILO', full: 'International Labour Organization' },
+      { name: 'ICOH', full: 'International Commission on Occupational Health' },
+      { name: 'IOMSC', full: 'International Occupational Medicine Society Collaborative' },
+    ],
     socials: [
       { platform: 'Instagram', handle: '@iomu.official', url: 'https://instagram.com/iomu.official' },
-      { platform: 'LinkedIn', handle: 'IOMUIndonesia', url: 'https://linkedin.com' },
-      { platform: 'Facebook', handle: 'IOMUPerdoki', url: 'https://facebook.com' },
+      { platform: 'YouTube', handle: 'Perdoki Pusat', url: 'https://www.youtube.com/@perdoki' },
       { platform: 'Website', handle: 'iomu.perdoki.or.id', url: 'https://iomu.perdoki.or.id' },
     ],
     hashtags: ['#IOMU2027', '#IOMUSolo', '#PERDOKI', '#OccupationalMedicine'],
@@ -421,34 +489,42 @@
       {
         id: 'welcome-oc',
         role: { en: 'Chairperson of the Organizing Committee', id: 'Ketua Panitia Pelaksana (Organizing Committee)' },
-        organization: { en: 'IOMU 2027 Organizing Committee · Hotel Alila Solo', id: 'Panitia Pelaksana IOMU 2027 · Hotel Alila Solo' },
-        name: { en: 'Chairperson of the Organizing Committee (To Be Announced)', id: 'Ketua Panitia Pelaksana (Akan Diumumkan)' },
-        greeting: { en: 'Warmest greetings from Surakarta (Solo).', id: 'Salam hangat dari kota budaya Surakarta (Solo).' },
+        organization: { en: 'Indonesian Occupational Medicine Updates (IOMU) XIX · Solo, Indonesia – May 7–9, 2027', id: 'Indonesian Occupational Medicine Updates (IOMU) XIX · Solo, Indonesia – 7–9 Mei 2027' },
+        name: { en: 'dr. Ferdianto, Sp.Ok', id: 'dr. Ferdianto, Sp.Ok' },
+        greeting: { en: 'Welcome Message from the Chairperson of the Organizing Committee', id: 'Kata Sambutan Ketua Panitia Pelaksana' },
         paragraphs: {
           en: [
-            'It is an honor to invite occupational medicine specialists, clinicians, researchers, and workplace health practitioners to the 19th Indonesian Occupational Medicine Updates (IOMU 2027) at Hotel Alila Solo on May 7–9, 2027.',
-            'Inspired by Surakarta’s enduring spirit of hospitality and balance, we are designing an immersive international conference and workshop experience uniting rigorous clinical updates with practical workplace solutions.',
+            'Greetings from the Organizing Committee of the 19th Indonesian Occupational Medicine Updates (IOMU XIX). Together with the Indonesian Occupational Medicine Association (PERDOKI), it is my pleasure to invite occupational medicine specialists, physicians, health and safety professionals, researchers, students, and our international partners to join us at Alila Solo, Surakarta, on May 7–9, 2027.',
+            'Since its first event, IOMU has grown from a national gathering of occupational physicians into a forum where clinicians, academics, industry, and policy makers learn from one another. Every edition leaves something behind: new collaborations, better practice in the workplace, and a stronger professional community. After a successful IOMU XVIII in Surabaya, we now bring this tradition to Solo.',
+            'This year’s theme, “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” asks a practical question: how do we turn what the world already knows into real change for the workers we serve every day? Research, international guidelines, and new technologies only matter when they reach the clinic, the factory floor, the mine site, the farm, and the small enterprise. At IOMU XIX, we aim to close that gap together by sharing evidence, testing it against local conditions, and leaving with solutions that work for Indonesian workplaces.',
+            'Over the course of three days, the scientific program of IOMU XIX will feature workshops, plenary lectures, concurrent and parallel symposium sessions, and oral and poster presentations. Topics will range from occupational health systems, fitness for work, rehabilitation and inclusive employment, leadership and ethics, climate adaptation, metabolic disease, and integrated worker health programs, to psychosocial risks and mental health, fatigue and human performance, occupational disease recognition, ergonomics and musculoskeletal health, and occupational health across construction, transportation, logistics, agriculture, mining, oil and gas, and informal enterprises. Beyond knowledge dissemination, the conference aspires to be a forum for advocacy, policy dialogue, and strategic collaboration that will strengthen occupational health systems in Indonesia and contribute to global goals for safe, healthy, and decent work.',
+            'We wish to extend our highest appreciation to our organizing partners, sponsors, and contributors for their generous support, and to the organizing committees whose dedication and commitment have made this event possible. Most importantly, we recognize the participants whose enthusiasm and intellectual engagement are the very essence of IOMU’s continuing relevance and impact.',
+            'It is our hope that IOMU XIX in Solo will not only enrich our scientific knowledge, but also inspire innovative solutions, foster stronger professional networks, and shape the future of occupational medicine both in Indonesia and internationally. By turning evidence into action and working together across disciplines and borders, we move closer to our shared vision: healthier workers, safer workplaces, and more resilient and sustainable societies. We warmly welcome you to Solo, “the Spirit of Java,” a city where Javanese heritage and hospitality meet modern progress, and we look forward to an engaging, fruitful, and memorable IOMU XIX.',
           ],
           id: [
-            'Merupakan kehormatan bagi kami untuk mengundang para dokter spesialis kedokteran okupasi, klinisi, peneliti, dan praktisi kesehatan kerja dalam pertemuan ilmiah ke-19 Indonesian Occupational Medicine Updates (IOMU 2027) di Hotel Alila Solo pada 7–9 Mei 2027.',
-            'Terinspirasi oleh kehangatan dan keseimbangan budaya Surakarta, kami merancang konferensi serta workshop internasional yang memadukan pembaruan klinis mendalam dengan solusi praktis di tempat kerja.',
+            'Salam hangat dari Panitia Pelaksana Indonesian Occupational Medicine Updates ke-19 (IOMU XIX). Bersama Perhimpunan Dokter Spesialis Kedokteran Okupasi Indonesia (PERDOKI), dengan senang hati kami mengundang para dokter spesialis kedokteran okupasi, dokter, profesional K3, peneliti, mahasiswa, serta mitra internasional untuk bergabung bersama kami di Alila Solo, Surakarta, pada 7–9 Mei 2027.',
+            'Sejak pertama kali digelar, IOMU telah berkembang dari pertemuan nasional dokter okupasi menjadi forum tempat klinisi, akademisi, industri, dan pembuat kebijakan saling belajar. Setiap edisi selalu meninggalkan jejak bermakna: kolaborasi baru, praktik kerja yang lebih baik, serta komunitas profesi yang semakin kuat. Setelah kesuksesan IOMU XVIII di Surabaya, kini tradisi ini kami bawa ke Solo.',
+            'Tema tahun ini, “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” mengajukan pertanyaan praktis: bagaimana kita mengubah pengetahuan global menjadi perubahan nyata bagi para pekerja yang kita layani setiap hari? Riset, pedoman internasional, dan teknologi baru hanya bermakna bila menjangkau klinik, lantai pabrik, tambang, lahan pertanian, dan usaha kecil. Di IOMU XIX, kita menjembatani kesenjangan tersebut dengan berbagi bukti ilmiah, mengujinya sesuai kondisi lokal, dan membawa pulang solusi nyata bagi tempat kerja di Indonesia.',
+            'Selama tiga hari, program ilmiah IOMU XIX akan menghadirkan workshop, kuliah pleno, simposium paralel, serta presentasi oral dan poster. Topiknya mencakup sistem kesehatan kerja, kelaikan kerja, rehabilitasi dan ketenagakerjaan inklusif, kepemimpinan dan etika, adaptasi iklim, penyakit metabolik, program kesehatan pekerja terintegrasi, hingga risiko psikososial, kelelahan kerja, pengenalan penyakit akibat kerja, ergonomi, serta kesehatan kerja di sektor konstruksi, transportasi, logistik, pertanian, pertambangan, migas, dan sektor informal.',
+            'Kami menyampaikan apresiasi setinggi-tingginya kepada mitra penyelenggara, sponsor, kontributor, serta seluruh panitia atas dedikasi dan dukungan penuhnya. Terlebih lagi, kami menghargai seluruh peserta yang antusiasmenya menjadi inti dari keberlanjutan dampak IOMU.',
+            'Kami berharap IOMU XIX di Solo tidak hanya memperkaya khazanah keilmuan, tetapi juga menginspirasi solusi inovatif, mempererat jejaring profesional, dan membentuk masa depan kedokteran okupasi di Indonesia maupun internasional. Selamat datang di Solo, “The Spirit of Java”, tempat warisan budaya Jawa bertemu kemajuan modern.',
           ],
         },
-        closing: { en: 'We look forward to welcoming you to Solo in May 2027.', id: 'Sampai jumpa di Surakarta pada Mei 2027.' },
+        closing: { en: 'With profound respect, dr. Ferdianto, Sp.Ok — Chairperson of the Organizing Committee', id: 'Hormat kami, dr. Ferdianto, Sp.Ok — Ketua Panitia Pelaksana IOMU XIX' },
       },
       {
         id: 'welcome-ioma',
-        role: { en: 'Chairperson of the Indonesian Occupational Medicine Association (IOMA)', id: 'Ketua Perhimpunan Spesialis Kedokteran Okupasi Indonesia (PERDOKI / IOMA)' },
-        organization: { en: 'Indonesian Occupational Medicine Association (IOMA / PERDOKI)', id: 'Perhimpunan Spesialis Kedokteran Okupasi Indonesia (IOMA / PERDOKI)' },
+        role: { en: 'Message from IOMA', id: 'Sambutan Ketua PERDOKI / IOMA' },
+        organization: { en: 'Indonesian Occupational Medicine Association (IOMA / PERDOKI)', id: 'Perhimpunan Dokter Spesialis Kedokteran Okupasi Indonesia (IOMA / PERDOKI)' },
         name: { en: 'Chairperson of IOMA / PERDOKI (To Be Announced)', id: 'Ketua Umum IOMA / PERDOKI (Akan Diumumkan)' },
         greeting: { en: 'Distinguished colleagues and partners in occupational health,', id: 'Rekan sejawat dan mitra kesehatan kerja yang terhormat,' },
         paragraphs: {
           en: [
-            'Guided by our draft theme, "From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces", IOMU 2027 marks an important milestone in translating international scientific standards into practical worker protection.',
+            'Guided by our theme, "From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces", IOMU 2027 marks an important milestone in translating international scientific standards into practical worker protection.',
             'Together with national and global experts across our plenary symposia and specialized workshops at Hotel Alila Solo, let us strengthen collaboration and preventive occupational health leadership.',
           ],
           id: [
-            'Dipandu tema draf "From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces", IOMU 2027 menjadi tonggak penting penerjemahan bukti ilmiah global menjadi perlindungan nyata bagi pekerja Indonesia.',
+            'Dipandu tema "From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces", IOMU 2027 menjadi tonggak penting penerjemahan bukti ilmiah global menjadi perlindungan nyata bagi pekerja Indonesia.',
             'Bersama para pakar nasional dan internasional di Hotel Alila Solo, mari perkuat kolaborasi, keunggulan ilmiah, dan kepemimpinan kedokteran okupasi preventif.',
           ],
         },
@@ -457,48 +533,67 @@
     ],
     grandEventSections: [
       {
-        title: { en: 'What do we do?', id: 'What do we do? · Apa yang Kami Lakukan?' },
-        subtitle: { en: 'Scientific Updates & Clinical Practice', id: 'Pembaruan Ilmiah & Praktik Klinis' },
+        title: { en: 'Introduction', id: 'Pengantar' },
+        subtitle: { en: '19th Scientific Meeting · PERDOKI / IOMA', id: 'Pertemuan Ilmiah ke-19 · PERDOKI / IOMA' },
         description: {
-          en: 'We convene multidisciplinary symposia, evidence-based occupational medicine updates, hands-on practitioner workshops, and peer-reviewed research presentations that equip physicians and OHS teams to safeguard worker health across evolving industries.',
-          id: 'Kami menyelenggarakan simposium multidisiplin, pembaruan kedokteran okupasi berbasis bukti, workshop praktik klinis langsung, serta presentasi riset ilmiah untuk membekali dokter dan tim K3 menjaga kesehatan pekerja di berbagai sektor industri.',
+          en: 'The 19th Indonesian Occupational Medicine Updates 2027 (IOMU 2027) is an upcoming scientific meeting organized by PERDOKI (Perhimpunan Dokter Spesialis Kedokteran Okupasi Indonesia) or Indonesian Occupational Medicine Association (IOMA), held on May 7–9, 2027 at Alila Solo, Surakarta, Central Java.',
+          id: 'Indonesian Occupational Medicine Updates ke-19 tahun 2027 (IOMU 2027) adalah pertemuan ilmiah yang diselenggarakan oleh PERDOKI (Perhimpunan Dokter Spesialis Kedokteran Okupasi Indonesia) / IOMA pada 7–9 Mei 2027 di Alila Solo, Surakarta, Jawa Tengah.',
         },
       },
       {
-        title: { en: 'What are we?', id: 'What are we? · Siapa Kami?' },
-        subtitle: { en: '19th Annual Occupational Medicine Forum', id: 'Forum Kedokteran Okupasi Tahunan ke-19' },
+        title: { en: 'Know More About Our Grand Event', id: 'Kenali Lebih Dekat Acara Kami' },
+        subtitle: { en: 'Global Collaborations · ILO · ICOH · IOMSC', id: 'Kolaborasi Global · ILO · ICOH · IOMSC' },
         description: {
-          en: 'IOMU 2027 is the 19th Indonesian Occupational Medicine Updates — an international conference and workshop organized under the Indonesian Occupational Medicine Association (IOMA / PERDOKI) in collaboration with IDI.',
-          id: 'IOMU 2027 adalah penyelenggaraan ke-19 Indonesian Occupational Medicine Updates — konferensi dan workshop internasional di bawah Perhimpunan Spesialis Kedokteran Okupasi Indonesia (IOMA / PERDOKI) bekerja sama dengan IDI.',
+          en: 'Designed for occupational medicine specialists, other specialists, PPDS residents, MKK/MKKK/MPH students, company & primary care doctors, OH nurses & paramedics, OHS & industrial hygiene practitioners, and HR/HSE personnel, featuring collaborations with ILO, ICOH, and IOMSC.',
+          id: 'Dirancang bagi dokter spesialis okupasi, dokter spesialis lain, PPDS, mahasiswa MKK/MKKK/MPH, dokter perusahaan & layanan primer, perawat/paramedis kerja, praktisi K3, higiene industri, serta HR/HSE dengan kolaborasi internasional bersama ILO, ICOH, dan IOMSC.',
         },
       },
       {
-        title: { en: 'Our aim & mission', id: 'Our aim & mission · Tujuan & Misi Kami' },
-        subtitle: { en: 'From Global Evidence to Local Impact', id: 'Dari Bukti Global Menuju Dampak Lokal' },
+        title: { en: 'Translating Evidence to Action', id: 'Dari Bukti Global ke Aksi Lokal' },
+        subtitle: { en: 'Point A · Resilient Workforces', id: 'Poin A · Tenaga Kerja Tangguh' },
         description: {
-          en: 'Our mission is to bridge international occupational health research with actionable workplace implementation — fostering healthy, resilient, and sustainable workforces through lifelong clinical learning and cross-sector dialogue.',
-          id: 'Misi kami adalah menjembatani riset kesehatan kerja internasional dengan implementasi nyata di tempat kerja — mewujudkan tenaga kerja yang sehat, tangguh, dan berkelanjutan melalui pembelajaran berkelanjutan dan dialog lintas sektor.',
+          en: 'The event focuses on translating global evidence into local action, advancing occupational health practices that keep workers healthy, resilient, and productive amid climate change, the green transition, digitalization and artificial intelligence, and the rising burden of metabolic and mental health conditions.',
+          id: 'Berfokus pada penerjemahan bukti global menjadi aksi lokal guna memajukan praktik kesehatan kerja yang menjaga pekerja tetap sehat, tangguh, dan produktif di tengah perubahan iklim, transisi hijau, digitalisasi & AI, serta meningkatnya beban penyakit metabolik dan kesehatan mental.',
         },
       },
       {
-        title: { en: 'About our event', id: 'About our event · Tentang Acara Kami' },
-        subtitle: { en: 'May 7–9, 2027 · Hotel Alila Solo', id: '7–9 Mei 2027 · Hotel Alila Solo' },
+        title: { en: 'Integrated Worker Health', id: 'Kesehatan Pekerja Terintegrasi' },
+        subtitle: { en: 'Point B · Sustainable Growth', id: 'Poin B · Pertumbuhan Berkelanjutan' },
         description: {
-          en: 'Hosted at Hotel Alila Solo, Surakarta across three dedicated days (May 7–9, 2027), IOMU 2027 brings together ~15 workshop faculty and 40+ conference speakers where modern occupational science meets royal Javanese heritage.',
-          id: 'Diselenggarakan di Hotel Alila Solo, Surakarta selama tiga hari penuh (7–9 Mei 2027), IOMU 2027 menghadirkan ~15 instruktur workshop dan 40+ pembicara konferensi dalam perpaduan ilmu kedokteran okupasi modern dan keanggunan budaya Jawa.',
+          en: 'The event advocates for investing in integrated worker health programs, from medical screening and fitness for work to rehabilitation, fatigue management, and psychosocial support, to reduce absenteeism, enable inclusive employment, and promote sustainable growth for both workers and organizations.',
+          id: 'Mendorong investasi program kesehatan pekerja terintegrasi — mulai dari skrining medis dan kelaikan kerja hingga rehabilitasi, manajemen kelelahan, dan dukungan psikososial — untuk menekan absensi, mendorong inklusivitas kerja, dan menumbuhkan organisasi secara berkelanjutan.',
         },
       },
     ],
+    whyAttendItems: [
+      { badge: { en: 'Global Expertise', id: 'Wawasan Pakar' }, title: { en: 'EXPERT INSIGHTS', id: 'EXPERT INSIGHTS' }, description: { en: 'Gain knowledge from leading experts and international organizations such as the ILO, ICOH, and IOMSC, together with professionals from around the world offering cutting-edge updates in occupational health practice.', id: 'Peroleh wawasan langsung dari pakar terkemuka serta organisasi internasional seperti ILO, ICOH, dan IOMSC mengenai pembaruan terkini praktik kesehatan kerja.' } },
+      { badge: { en: '500–600 Participants', id: '500–600 Peserta' }, title: { en: 'WIDE AUDIENCE APPEAL', id: 'WIDE AUDIENCE APPEAL' }, description: { en: 'Connect with 500–600 participants, including occupational medicine specialists, other specialists, company and primary care doctors, occupational health nurses, OHS and industrial hygiene practitioners, HR and HSE professionals, and students.', id: 'Terhubung dengan 500–600 peserta dari kalangan dokter spesialis okupasi, dokter perusahaan, dokter layanan primer, perawat kerja, praktisi K3, higiene industri, HR/HSE, dan mahasiswa.' } },
+      { badge: { en: 'Local Solutions', id: 'Solusi Lokal' }, title: { en: 'FROM GLOBAL EVIDENCE TO LOCAL IMPACT', id: 'FROM GLOBAL EVIDENCE TO LOCAL IMPACT' }, description: { en: 'Learn how global trends and evidence can be turned into practical solutions for Indonesian workplaces, from climate adaptation and the green transition to digitalization and evolving workforces.', id: 'Pelajari bagaimana tren dan bukti ilmiah global diterapkan menjadi solusi nyata di tempat kerja Indonesia, mulai dari adaptasi iklim, transisi hijau, hingga digitalisasi.' } },
+      { badge: { en: '5 Workshops & Symposia', id: '5 Workshop & Simposium' }, title: { en: 'COMPREHENSIVE TOPICS', id: 'COMPREHENSIVE TOPICS' }, description: { en: 'Join five hands-on workshops on human-in-the-loop AI in occupational medicine, advanced health impact assessment, fatigue risk management, work-related musculoskeletal disorders, and etiologic reasoning (etiognosis), alongside broad symposium sessions.', id: 'Ikuti 5 workshop praktik langsung (AI in Occupational Medicine, HIA Lanjut, Fatigue Risk Management, MSDs, dan Etiognosis) serta simposium lintas sektor industri.' } },
+      { badge: { en: 'Actionable Strategy', id: 'Manfaat Praktis' }, title: { en: 'PRACTICAL BENEFITS', id: 'PRACTICAL BENEFITS' }, description: { en: 'Equip yourself with actionable strategies to build integrated worker health programs, reduce absenteeism, and boost workplace productivity and resilience.', id: 'Bekali diri dengan strategi aplikatif untuk membangun program kesehatan pekerja terintegrasi, menurunkan angka absensi, serta meningkatkan produktivitas dan ketangguhan kerja.' } },
+      { badge: { en: 'Oral & Poster', id: 'Presentasi Ilmiah' }, title: { en: 'SHARE YOUR WORK', id: 'SHARE YOUR WORK' }, description: { en: 'Present your research through oral and poster presentations and exchange ideas with peers and experts.', id: 'Presentasikan hasil penelitian Anda melalui sesi oral maupun poster serta bertukar gagasan dengan sejawat dan pakar.' } },
+      { badge: { en: 'SKP Credits', id: 'Kredit SKP' }, title: { en: 'ACCREDITATION AND GROWTH', id: 'ACCREDITATION AND GROWTH' }, description: { en: 'Earn professional development credits (SKP) while enhancing your skills and understanding in this vital field.', id: 'Peroleh satuan kredit profesi (SKP) sekaligus meningkatkan kompetensi di bidang kedokteran okupasi.' } },
+    ],
+    gallery2026: [
+      { id: 'gal-1', image: ASSETS.delegates2026OverlayPhoto, title: { en: 'IOMU 2026 Community Fellowship', id: 'Kebersamaan Delegasi IOMU 2026' }, caption: { en: 'Occupational medicine specialists and participants gathered in heritage batik attire.', id: 'Para dokter spesialis okupasi dan peserta dalam suasana keakraban berbusana batik.' } },
+      { id: 'gal-2', image: ASSETS.footerDelegatesPhoto, title: { en: 'Plenary & Networking Session', id: 'Sesi Pleno & Jejaring Ilmiah' }, caption: { en: 'Warm collegial moments from the 18th Indonesian Occupational Medicine Updates.', id: 'Momen hangat pertemuan ilmiah Indonesian Occupational Medicine Updates edisi sebelumnya.' } },
+      { id: 'gal-3', image: ASSETS.panggungSanggaBuwanaPhoto, title: { en: 'Road to Surakarta 2027', id: 'Menuju Surakarta 2027' }, caption: { en: 'Continuing the scientific tradition in Solo — The Spirit of Java.', id: 'Melanjutkan tradisi keilmuan di Solo — The Spirit of Java.' } },
+    ],
+    newsItems: [
+      { id: 'news-1', date: 'May 2027 · Upcoming', title: { en: 'Official Venue Confirmed at Hotel Alila Solo', id: 'Lokasi Resmi Ditetapkan di Hotel Alila Solo' }, summary: { en: 'IOMU XIX will be hosted at Alila Solo, Jl. Slamet Riyadi No. 562, Surakarta on May 7–9, 2027.', id: 'IOMU XIX akan diselenggarakan di Alila Solo, Jl. Slamet Riyadi No. 562, Surakarta pada 7–9 Mei 2027.' } },
+      { id: 'news-2', date: 'Coming Soon', title: { en: 'Call for Abstracts: Oral & Poster Presentations', id: 'Panggilan Abstrak: Presentasi Oral & Poster' }, summary: { en: 'Submission guidelines and deadlines for researchers and practitioners will be announced soon.', id: 'Panduan dan tenggat pengumpulan abstrak bagi peneliti dan praktisi akan segera diumumkan.' } },
+      { id: 'news-3', date: 'Coming Soon', title: { en: 'Registration & Workshop Seat Reservation Open via PERDOKI Portal', id: 'Pendaftaran & Reservasi Tiket melalui Portal PERDOKI' }, summary: { en: 'Reserve your conference and workshop seats directly through event.perdoki.or.id.', id: 'Pemesanan tiket konferensi dan workshop tersedia melalui portal event.perdoki.or.id.' } },
+    ],
     chapters: [
       { index: 1, code: '01 / 09', id: 'home', menuLabel: { en: 'Home', id: 'Beranda' }, title: { en: 'Welcome to Solo', id: 'Selamat Datang di Solo' }, subtitle: { en: 'Opening Gunungan & Chairperson Welcomes', id: 'Gerbang Gunungan & Sambutan Pimpinan' }, progressStart: 0.0, progressEnd: 0.11 },
-      { index: 2, code: '02 / 09', id: 'about', menuLabel: { en: 'About', id: 'Tentang' }, title: { en: 'Journey Through Solo', id: 'Menjelajahi Solo' }, subtitle: { en: 'Know More About Our Grand Event', id: 'Kenali Lebih Dekat Acara Kami' }, progressStart: 0.11, progressEnd: 0.22 },
-      { index: 3, code: '03 / 09', id: 'conference', menuLabel: { en: 'Conference', id: 'Konferensi' }, title: { en: 'Discover IOMU 2027', id: 'Mengenal IOMU 2027' }, subtitle: { en: 'Connecting Global Evidence with Local Impact', id: 'Bukti Global untuk Dampak Lokal' }, progressStart: 0.22, progressEnd: 0.33 },
-      { index: 4, code: '04 / 09', id: 'workshops', menuLabel: { en: 'Workshops', id: 'Workshop' }, title: { en: 'Scientific Conference & Workshops', id: 'Konferensi Ilmiah & Workshop' }, subtitle: { en: 'Interactive Knowledge & Skill Pavilions', id: 'Paviliun Pengetahuan & Keterampilan' }, progressStart: 0.33, progressEnd: 0.44 },
-      { index: 5, code: '05 / 09', id: 'speakers', menuLabel: { en: 'Speakers', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '15 Workshop Faculty & 40+ Conference Speakers', id: '15 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.44, progressEnd: 0.56 },
-      { index: 6, code: '06 / 09', id: 'program', menuLabel: { en: 'Program', id: 'Agenda' }, title: { en: 'Conference Agenda', id: 'Agenda Konferensi' }, subtitle: { en: 'Three-Day Golden Scientific Pathway', id: 'Jalur Ilmiah Tiga Hari Acara' }, progressStart: 0.56, progressEnd: 0.67 },
-      { index: 7, code: '07 / 09', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Explore Solo', id: 'Jelajah Solo' }, title: { en: 'Experience Surakarta', id: 'Pesona Surakarta' }, subtitle: { en: 'Heritage Destinations & Cultural Stories', id: 'Destinasi Pusaka & Cerita Budaya' }, progressStart: 0.67, progressEnd: 0.78 },
-      { index: 8, code: '08 / 09', id: 'accommodation', menuLabel: { en: 'Accommodation', id: 'Akomodasi' }, title: { en: 'Venue & Accommodation', id: 'Venue & Akomodasi' }, subtitle: { en: 'Hotel Alila Solo & Partner Alternatives', id: 'Hotel Alila Solo & Pilihan Sekitar' }, progressStart: 0.78, progressEnd: 0.89 },
-      { index: 9, code: '09 / 09', id: 'registration', menuLabel: { en: 'Registration', id: 'Registrasi' }, title: { en: 'Be Part of IOMU 2027', id: 'Jadi Bagian IOMU 2027' }, subtitle: { en: 'Join the Journey at Hotel Alila Solo', id: 'Bergabung di Hotel Alila Solo' }, progressStart: 0.89, progressEnd: 1.01 },
+      { index: 2, code: '02 / 09', id: 'about', menuLabel: { en: 'About Us', id: 'Tentang Kami' }, title: { en: 'About IOMU 2027', id: 'Tentang IOMU 2027' }, subtitle: { en: 'Know More About Our Grand Event', id: 'Kenali Lebih Dekat Acara Kami' }, progressStart: 0.11, progressEnd: 0.22 },
+      { index: 3, code: '03 / 09', id: 'conference', menuLabel: { en: 'Why Attend', id: 'Keunggulan' }, title: { en: 'Why Attend IOMU 2027', id: 'Mengapa Menghadiri IOMU' }, subtitle: { en: 'Connecting Global Evidence with Local Impact', id: 'Bukti Global untuk Dampak Lokal' }, progressStart: 0.22, progressEnd: 0.33 },
+      { index: 4, code: '04 / 09', id: 'workshops', menuLabel: { en: 'Program', id: 'Program' }, title: { en: 'Workshops & Symposia', id: 'Workshop & Simposium' }, subtitle: { en: 'May 7 Workshop · May 8–9 Conference', id: '7 Mei Workshop · 8–9 Mei Konferensi' }, progressStart: 0.33, progressEnd: 0.44 },
+      { index: 5, code: '05 / 09', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '15 Workshop Faculty & 40+ Conference Speakers', id: '15 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.44, progressEnd: 0.56 },
+      { index: 6, code: '06 / 09', id: 'program', menuLabel: { en: 'Schedule', id: 'Jadwal' }, title: { en: 'Conference Agenda', id: 'Agenda Konferensi' }, subtitle: { en: 'Three-Day Golden Scientific Pathway', id: 'Jalur Ilmiah Tiga Hari Acara' }, progressStart: 0.56, progressEnd: 0.67 },
+      { index: 7, code: '07 / 09', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Gallery & Solo', id: 'Galeri & Solo' }, title: { en: 'Gallery & Surakarta', id: 'Galeri & Surakarta' }, subtitle: { en: 'IOMU 2026 Highlights & Heritage Stories', id: 'Sorotan IOMU 2026 & Destinasi Solo' }, progressStart: 0.67, progressEnd: 0.78 },
+      { index: 8, code: '08 / 09', id: 'accommodation', menuLabel: { en: 'Accommodation', id: 'Akomodasi' }, title: { en: 'Venue & Accommodation', id: 'Venue & Akomodasi' }, subtitle: { en: 'Alila Solo & Partner Alternatives', id: 'Alila Solo & Pilihan Sekitar' }, progressStart: 0.78, progressEnd: 0.89 },
+      { index: 9, code: '09 / 09', id: 'registration', menuLabel: { en: 'Contact Us', id: 'Hubungi Kami' }, title: { en: 'Contact & Registration', id: 'Kontak & Registrasi' }, subtitle: { en: 'Join the Journey at Alila Solo', id: 'Bergabung di Alila Solo' }, progressStart: 0.89, progressEnd: 1.01 },
     ],
     landmarks: [
       { id: 'gapura-gladag', name: 'Gapura Gladag', sublabel: 'Gateway', category: { en: 'Royal Ceremonial Gateway', id: 'Gerbang Kehormatan Kota' }, stylizedNote: { en: 'Stylized 3D silhouette interpretation inspired by Surakarta city landmarks.', id: 'Interpretasi siluet 3D bergaya arsitektur landmark Surakarta.' }, description: { en: 'Standing along Slamet Riyadi Boulevard as the historic ceremonial entrance toward the royal quarter, Gapura Gladag welcomes visitors entering the cultural heart of Surakarta.', id: 'Berdiri megah di koridor Jl. Slamet Riyadi sebagai gerbang kehormatan menuju kawasan keraton, Gapura Gladag menyambut setiap tamu yang memasuki jantung budaya Surakarta.' }, culturalHighlight: { en: 'Twin ceremonial pillars crowned with traditional Javanese gable silhouettes.', id: 'Pilar kembar dengan mahkota ornamen klasik Jawa.' }, position: [0, 0, 4], pinOffset: [0, 6.9, 0], cameraFocusPos: [4.8, 3.8, 12.5], cameraLookAt: [0, 2.5, 4], mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gapura+Gladag+Surakarta', photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kraton_Surakarta.jpg?width=900', fallbackPhoto: createHeritageIllustrationDataUri('Gapura Gladag', 'pendopo'), photoCredit: 'Referensi Visual Kawasan Keraton & Gladag Surakarta (Wikimedia Commons)', chapterId: 'about' },
@@ -707,12 +802,12 @@
       { id: 'pavilion-networking', category: 'Professional Networking', shortTitle: { en: 'Professional Networking', id: 'Jejaring Profesional' }, tagline: { en: 'Collaboration & Institutional Exchange', id: 'Kolaborasi & Pertukaran Institusi' }, summary: { en: 'Information hub for colleague meetups, organizational dialogues, and heritage cultural hospitality sessions.', id: 'Pusat informasi temu sejawat, dialog organisasi, dan keramahtamahan budaya Surakarta.' }, position: [9.0, 0, -118], cameraFocusPos: [2.0, 4.0, -109.5], cameraLookAt: [9.0, 2.2, -118], accentStyle: 'pendopo' },
     ],
     programs: [
-      { id: 'prog-sc-1', title: { en: 'Plenary & Main Scientific Symposia', id: 'Simposium Pleno & Ilmiah Utama' }, category: 'Scientific Conference', description: { en: 'Keynote and multidisciplinary symposia addressing global occupational medicine evidence and sustainable workforce resilience.', id: 'Kuliah kunci dan simposium multidisiplin yang membahas bukti ilmiah global serta ketahanan tenaga kerja berkelanjutan.' }, date: { en: 'May 7–9, 2027 (Exact schedule TBA)', id: '7–9 Mei 2027 (Jadwal rinci TBA)' }, time: { en: 'To Be Announced', id: 'Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', registrationAvailability: { en: 'Registration Information Coming Soon', id: 'Informasi Registrasi Segera Hadir' }, status: 'Coming Soon' },
-      { id: 'prog-sc-2', title: { en: 'Emerging Workplace Health Challenges Forum', id: 'Forum Tantangan Kesehatan Kerja Terkini' }, category: 'Scientific Conference', description: { en: 'Draft scientific track examining psychosocial well-being, occupational toxicology, and climate-resilient workplace protection.', id: 'Jalur ilmiah draf yang mengulas kesehatan psikososial, toksikologi okupasi, dan perlindungan pekerja di era perubahan iklim.' }, date: { en: 'May 7–9, 2027 (Exact schedule TBA)', id: '7–9 Mei 2027 (Jadwal rinci TBA)' }, time: { en: 'To Be Announced', id: 'Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', registrationAvailability: { en: 'Registration Information Coming Soon', id: 'Informasi Registrasi Segera Hadir' }, status: 'Draft' },
-      { id: 'prog-ws-1', title: { en: 'Pre-Conference & Clinical Occupational Medicine Workshops', id: 'Workshop Klinis Kedokteran Okupasi' }, category: 'Workshops', description: { en: 'Interactive practitioner workshops designed for hands-on clinical examination, medical surveillance interpretation, and return-to-work decision making.', id: 'Workshop interaktif untuk pemeriksaan klinis langsung, interpretasi surveilans medis, serta pengambilan keputusan kembali bekerja.' }, date: { en: 'May 7–9, 2027 (Exact schedule TBA)', id: '7–9 Mei 2027 (Jadwal rinci TBA)' }, time: { en: 'To Be Announced', id: 'Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', registrationAvailability: { en: 'Registration Information Coming Soon', id: 'Informasi Registrasi Segera Hadir' }, status: 'Coming Soon' },
-      { id: 'prog-ws-2', title: { en: 'Industrial Hygiene & Ergonomics Practical Workshop', id: 'Workshop Praktis Higiene Industri & Ergonomi' }, category: 'Workshops', description: { en: 'Draft interactive module focusing on field exposure assessment and practical ergonomic risk mitigation across diverse industries.', id: 'Modul draf interaktif mengenai penilaian pajanan lapangan serta mitigasi risiko ergonomi di berbagai industri.' }, date: { en: 'May 7–9, 2027 (Exact schedule TBA)', id: '7–9 Mei 2027 (Jadwal rinci TBA)' }, time: { en: 'To Be Announced', id: 'Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', registrationAvailability: { en: 'Registration Information Coming Soon', id: 'Informasi Registrasi Segera Hadir' }, status: 'Draft' },
-      { id: 'prog-sp-1', title: { en: 'Call for Abstracts: Oral & Poster Presentations', id: 'Panggilan Abstrak: Presentasi Oral & Poster' }, category: 'Scientific Presentations', description: { en: 'Dedicated scientific showcase for original research, epidemiological studies, and occupational medicine case reports.', id: 'Wadah ilmiah bagi penelitian orisinal, studi epidemiologi, dan laporan kasus kedokteran okupasi.' }, date: { en: 'May 7–9, 2027 (Exact schedule TBA)', id: '7–9 Mei 2027 (Jadwal rinci TBA)' }, time: { en: 'To Be Announced', id: 'Akan Diumumkan' }, speaker: { en: 'Submitting Authors (TBA)', id: 'Penulis Terpilih (TBA)' }, room: 'Hotel Alila Solo (Room TBA)', registrationAvailability: { en: 'Submission Details Coming Soon', id: 'Panduan Abstrak Segera Hadir' }, status: 'Coming Soon' },
-      { id: 'prog-pn-1', title: { en: 'Delegates Fellowship & Heritage Networking Reception', id: 'Temu Delegasi & Jamuan Jejaring Budaya' }, category: 'Professional Networking', description: { en: 'Collegial networking sessions connecting national and international occupational health professionals amidst Surakarta hospitality.', id: 'Sesi jejaring sejawat yang mempertemukan praktisi kesehatan kerja nasional dan internasional dalam kehangatan budaya Solo.' }, date: { en: 'May 7–9, 2027 (Exact schedule TBA)', id: '7–9 Mei 2027 (Jadwal rinci TBA)' }, time: { en: 'To Be Announced', id: 'Akan Diumumkan' }, speaker: { en: 'Committee & Delegates', id: 'Panitia & Delegasi' }, room: 'Hotel Alila Solo (Room TBA)', registrationAvailability: { en: 'Included Details Coming Soon', id: 'Informasi Keikutsertaan Segera Hadir' }, status: 'Coming Soon' },
+      { id: 'prog-ws-1', title: { en: 'Workshop 1: Human-in-the-Loop AI in Occupational Medicine', id: 'Workshop 1: Human-in-the-Loop AI dalam Kedokteran Okupasi' }, category: 'Workshops', description: { en: 'Hands-on workshop exploring practical AI-assisted clinical decision making, occupational health analytics, and human oversight.', id: 'Workshop praktik langsung mengenai pemanfaatan AI berbasis kendali manusia dalam pengambilan keputusan klinis kedokteran okupasi.' }, date: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, time: { en: 'May 7, 2027 · Workshop Day', id: '7 Mei 2027 · Hari Workshop' }, speaker: { en: 'Workshop Faculty (TBA)', id: 'Instruktur Workshop (TBA)' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Book via event.perdoki.or.id', id: 'Reservasi di event.perdoki.or.id' }, status: 'Confirmed Date' },
+      { id: 'prog-ws-2', title: { en: 'Workshop 2: Advanced Health Impact Assessment (HIA)', id: 'Workshop 2: Penilaian Dampak Kesehatan (HIA) Lanjut' }, category: 'Workshops', description: { en: 'Practical methodologies for assessing industrial and environmental health impacts on workforce and surrounding communities.', id: 'Metodologi praktis penilaian dampak kesehatan industri dan lingkungan terhadap pekerja dan masyarakat.' }, date: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, time: { en: 'May 7, 2027 · Workshop Day', id: '7 Mei 2027 · Hari Workshop' }, speaker: { en: 'Workshop Faculty (TBA)', id: 'Instruktur Workshop (TBA)' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Book via event.perdoki.or.id', id: 'Reservasi di event.perdoki.or.id' }, status: 'Confirmed Date' },
+      { id: 'prog-ws-3', title: { en: 'Workshop 3: Fatigue Risk Management in High-Risk Industries', id: 'Workshop 3: Manajemen Risiko Kelelahan di Industri Berisiko Tinggi' }, category: 'Workshops', description: { en: 'Evidence-based fatigue risk mitigation, shift-work scheduling, and alertness management across mining, oil & gas, and transport.', id: 'Mitigasi risiko kelelahan berbasis bukti, pengaturan kerja shift, serta manajemen kewaspadaan di sektor pertambangan, migas, dan transportasi.' }, date: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, time: { en: 'May 7, 2027 · Workshop Day', id: '7 Mei 2027 · Hari Workshop' }, speaker: { en: 'Workshop Faculty (TBA)', id: 'Instruktur Workshop (TBA)' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Book via event.perdoki.or.id', id: 'Reservasi di event.perdoki.or.id' }, status: 'Confirmed Date' },
+      { id: 'prog-ws-4', title: { en: 'Workshop 4: Work-Related Musculoskeletal Disorders & Etiologic Reasoning (Etiognosis)', id: 'Workshop 4: Gangguan Muskuloskeletal Akibat Kerja & Penalaran Etiologis (Etiognosis)' }, category: 'Workshops', description: { en: 'Two core clinical skill tracks: practical assessment of work-related musculoskeletal disorders and structured etiologic reasoning (etiognosis) for occupational disease recognition.', id: 'Dua jalur keterampilan klinis inti: penilaian gangguan muskuloskeletal akibat kerja serta penalaran etiologis (etiognosis) untuk diagnosis penyakit akibat kerja.' }, date: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, time: { en: 'May 7, 2027 · Workshop Day', id: '7 Mei 2027 · Hari Workshop' }, speaker: { en: 'Workshop Faculty (TBA)', id: 'Instruktur Workshop (TBA)' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Book via event.perdoki.or.id', id: 'Reservasi di event.perdoki.or.id' }, status: 'Confirmed Date' },
+      { id: 'prog-sc-1', title: { en: 'Conference (Symposium): Plenary & Concurrent Symposia', id: 'Konferensi (Simposium): Pleno & Simposium Paralel' }, category: 'Scientific Conference', description: { en: 'Symposium sessions on fitness for work & rehabilitation, metabolic disease, psychosocial risks & mental health, occupational disease recognition, ergonomics, and occupational health across construction, transportation, logistics, agriculture, mining, oil & gas, and informal enterprises.', id: 'Simposium tentang kelaikan kerja & rehabilitasi, penyakit metabolik, risiko psikososial & kesehatan mental, pengenalan penyakit akibat kerja, ergonomi, serta kesehatan kerja sektor konstruksi, transportasi, logistik, pertanian, pertambangan, migas, dan sektor informal.' }, date: { en: 'Saturday–Sunday, May 8–9, 2027', id: 'Sabtu–Minggu, 8–9 Mei 2027' }, time: { en: 'May 8–9, 2027 · Symposium Days', id: '8–9 Mei 2027 · Hari Simposium' }, speaker: { en: 'ILO, ICOH, IOMSC & National Experts', id: 'Pakar ILO, ICOH, IOMSC & Nasional' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Book via event.perdoki.or.id', id: 'Reservasi di event.perdoki.or.id' }, status: 'Confirmed Date' },
+      { id: 'prog-sp-1', title: { en: 'Oral & Poster Presentations + Professional Networking', id: 'Presentasi Oral & Poster + Jejaring Profesional' }, category: 'Scientific Presentations', description: { en: 'Share your research through oral and poster presentations and connect with 500–600 occupational health professionals while earning SKP credits.', id: 'Presentasikan riset Anda melalui sesi oral dan poster, bangun jejaring bersama 500–600 peserta, serta raih satuan kredit profesi (SKP).' }, date: { en: 'May 7–9, 2027', id: '7–9 Mei 2027' }, time: { en: 'Conference Schedule', id: 'Selama Konferensi' }, speaker: { en: 'Submitting Authors & Delegates', id: 'Penulis Terpilih & Delegasi' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Submission Details Coming Soon', id: 'Panduan Abstrak Segera Hadir' }, status: 'Coming Soon' },
     ],
     gallerySpeakers: [
       ...CONFERENCE_SPEAKERS.slice(0, 4),
@@ -726,9 +821,9 @@
     workshopSpeakers: WORKSHOP_SPEAKERS,
     conferenceSpeakers: CONFERENCE_SPEAKERS,
     agendaDays: [
-      { id: 'day-1', label: { en: 'Day 1', id: 'Hari 1' }, fullDate: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, headline: { en: 'Day 1 — Friday, May 7, 2027', id: 'Hari 1 — Jumat, 7 Mei 2027' }, summary: { en: 'Program to Be Announced at Hotel Alila Solo. Official opening, workshop tracks, and session timings are pending committee confirmation.', id: 'Program Akan Diumumkan di Hotel Alila Solo. Pembukaan resmi, jalur workshop, dan jam sesi menunggu konfirmasi Komite Ilmiah.' }, status: 'Coming Soon', worldPosition: [-5.5, 0, -176], session: { id: 'day1-tba-1', timeRange: { en: 'Time Range To Be Announced', id: 'Waktu Akan Diumumkan' }, category: { en: 'Conference & Workshop Track', id: 'Jalur Konferensi & Workshop' }, title: { en: 'Program to Be Announced', id: 'Program Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', description: { en: 'Detailed Day 1 schedule items, workshop allocations, and opening activities for Friday, May 7, 2027 at Hotel Alila Solo will be published once finalized.', id: 'Rincian jadwal Hari 1, pembagian ruang workshop, dan acara pembukaan untuk Jumat, 7 Mei 2027 di Hotel Alila Solo akan dipublikasikan setelah final.' } } },
-      { id: 'day-2', label: { en: 'Day 2', id: 'Hari 2' }, fullDate: { en: 'Saturday, May 8, 2027', id: 'Sabtu, 8 Mei 2027' }, headline: { en: 'Day 2 — Saturday, May 8, 2027', id: 'Hari 2 — Sabtu, 8 Mei 2027' }, summary: { en: 'Program to Be Announced at Hotel Alila Solo. Plenary sessions, scientific symposia, and presentation schedules are pending confirmation.', id: 'Program Akan Diumumkan di Hotel Alila Solo. Sesi pleno, simposium ilmiah, dan jadwal presentasi menunggu konfirmasi resmi.' }, status: 'Coming Soon', worldPosition: [0, 0, -184], session: { id: 'day2-tba-1', timeRange: { en: 'Time Range To Be Announced', id: 'Waktu Akan Diumumkan' }, category: { en: 'Scientific Conference & Presentations', id: 'Konferensi Ilmiah & Presentasi' }, title: { en: 'Program to Be Announced', id: 'Program Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', description: { en: 'Detailed Day 2 plenary lectures, concurrent scientific symposia, and research presentation slots for Saturday, May 8, 2027 at Hotel Alila Solo will be updated here.', id: 'Rincian kuliah pleno Hari 2, simposium paralel, dan presentasi riset untuk Sabtu, 8 Mei 2027 di Hotel Alila Solo akan diperbarui di sini.' } } },
-      { id: 'day-3', label: { en: 'Day 3', id: 'Hari 3' }, fullDate: { en: 'Sunday, May 9, 2027', id: 'Minggu, 9 Mei 2027' }, headline: { en: 'Day 3 — Sunday, May 9, 2027', id: 'Hari 3 — Minggu, 9 Mei 2027' }, summary: { en: 'Program to Be Announced at Hotel Alila Solo. Final scientific sessions and closing proceedings are pending committee confirmation.', id: 'Program Akan Diumumkan di Hotel Alila Solo. Sesi ilmiah penutup dan rangkaian akhir acara menunggu konfirmasi panitia.' }, status: 'Coming Soon', worldPosition: [5.5, 0, -192], session: { id: 'day3-tba-1', timeRange: { en: 'Time Range To Be Announced', id: 'Waktu Akan Diumumkan' }, category: { en: 'Scientific Symposium & Closing', id: 'Simposium Ilmiah & Penutupan' }, title: { en: 'Program to Be Announced', id: 'Program Akan Diumumkan' }, speaker: { en: 'To Be Announced', id: 'Akan Diumumkan' }, room: 'Hotel Alila Solo (Room TBA)', description: { en: 'Detailed Day 3 schedule items, wrap-up panels, and closing remarks for Sunday, May 9, 2027 at Hotel Alila Solo will be announced upon finalization.', id: 'Rincian jadwal Hari 3, diskusi panel penutup, dan penutupan acara untuk Minggu, 9 Mei 2027 di Hotel Alila Solo akan diumumkan segera.' } } },
+      { id: 'day-1', label: { en: 'Day 1 · Workshop', id: 'Hari 1 · Workshop' }, fullDate: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, headline: { en: 'Day 1 — Friday, May 7, 2027: Five Hands-On Workshops', id: 'Hari 1 — Jumat, 7 Mei 2027: Lima Workshop Praktik Langsung' }, summary: { en: 'Five hands-on workshops at Alila Solo: (1) Human-in-the-loop AI in occupational medicine, (2) Advanced health impact assessment, (3) Fatigue risk management in high-risk industries, (4) Work-related musculoskeletal disorders, and (5) Etiologic reasoning (etiognosis).', id: 'Lima workshop praktik langsung di Alila Solo: (1) Human-in-the-loop AI dalam kedokteran okupasi, (2) Health Impact Assessment lanjut, (3) Manajemen risiko kelelahan di industri berisiko tinggi, (4) Gangguan muskuloskeletal akibat kerja, dan (5) Penalaran etiologis (etiognosis).' }, status: 'Workshop Day', worldPosition: [-5.5, 0, -176], session: { id: 'day1-tba-1', timeRange: { en: 'May 7, 2027 · Workshop Tracks', id: '7 Mei 2027 · Jalur Workshop' }, category: { en: 'Hands-On Workshops', id: 'Workshop Praktik' }, title: { en: '5 Concurrent Occupational Medicine Workshops', id: '5 Workshop Kedokteran Okupasi' }, speaker: { en: '15 Workshop Faculty', id: '15 Instruktur Workshop' }, room: 'Hotel Alila Solo', description: { en: '1. Human-in-the-loop AI in occupational medicine · 2. Advanced health impact assessment · 3. Fatigue risk management in high-risk industries · 4. Work-related musculoskeletal disorders · 5. Etiologic reasoning (etiognosis). Detailed room & hour schedule to follow.', id: '1. Human-in-the-loop AI dalam kedokteran okupasi · 2. Penilaian dampak kesehatan (HIA) lanjut · 3. Manajemen risiko kelelahan di industri berisiko tinggi · 4. Gangguan muskuloskeletal akibat kerja · 5. Penalaran etiologis (etiognosis). Jadwal jam dan ruang rinci menyusul.' } } },
+      { id: 'day-2', label: { en: 'Day 2 · Conference', id: 'Hari 2 · Konferensi' }, fullDate: { en: 'Saturday, May 8, 2027', id: 'Sabtu, 8 Mei 2027' }, headline: { en: 'Day 2 — Saturday, May 8, 2027: Conference & Symposium', id: 'Hari 2 — Sabtu, 8 Mei 2027: Konferensi & Simposium' }, summary: { en: 'Opening ceremony, plenary lectures with ILO, ICOH, and IOMSC experts, concurrent symposium sessions, and oral/poster presentations at Hotel Alila Solo.', id: 'Upacara pembukaan, kuliah pleno bersama pakar ILO, ICOH, dan IOMSC, simposium paralel, serta presentasi oral/poster di Hotel Alila Solo.' }, status: 'Conference Day 1', worldPosition: [0, 0, -184], session: { id: 'day2-tba-1', timeRange: { en: 'May 8, 2027 · Symposium Day 1', id: '8 Mei 2027 · Hari Simposium 1' }, category: { en: 'Plenary & Symposium', id: 'Pleno & Simposium' }, title: { en: 'Plenary Lectures, Symposia & Oral/Poster Presentations', id: 'Kuliah Pleno, Simposium & Presentasi Ilmiah' }, speaker: { en: 'International & National Faculty', id: 'Pakar Internasional & Nasional' }, room: 'Grand Ballroom, Hotel Alila Solo', description: { en: 'Topics cover occupational health systems, fitness for work & rehabilitation, metabolic disease, psychosocial risks & mental health, and occupational disease recognition across diverse industries.', id: 'Topik meliputi sistem kesehatan kerja, kelaikan kerja & rehabilitasi, penyakit metabolik, risiko psikososial & kesehatan mental, serta pengenalan penyakit akibat kerja.' } } },
+      { id: 'day-3', label: { en: 'Day 3 · Conference', id: 'Hari 3 · Konferensi' }, fullDate: { en: 'Sunday, May 9, 2027', id: 'Minggu, 9 Mei 2027' }, headline: { en: 'Day 3 — Sunday, May 9, 2027: Conference & Closing', id: 'Hari 3 — Minggu, 9 Mei 2027: Konferensi & Penutupan' }, summary: { en: 'Parallel symposia across construction, transportation, logistics, agriculture, mining, oil & gas, and informal enterprises, policy dialogue, and closing ceremony.', id: 'Simposium paralel sektor konstruksi, transportasi, logistik, pertanian, pertambangan, migas, dan sektor informal, dialog kebijakan, serta penutupan acara.' }, status: 'Conference Day 2', worldPosition: [5.5, 0, -192], session: { id: 'day3-tba-1', timeRange: { en: 'May 9, 2027 · Symposium Day 2', id: '9 Mei 2027 · Hari Simposium 2' }, category: { en: 'Symposium & Closing', id: 'Simposium & Penutupan' }, title: { en: 'Industry-Specific Symposia, Awards & Closing', id: 'Simposium Lintas Sektor, Penghargaan & Penutupan' }, speaker: { en: 'Symposium Faculty & Organizing Committee', id: 'Pembicara Simposium & Panitia' }, room: 'Grand Ballroom, Hotel Alila Solo', description: { en: 'Industry-focused sessions, scientific presentation awards, and closing remarks for IOMU XIX at Hotel Alila Solo.', id: 'Sesi khusus sektor industri, penghargaan presentasi ilmiah, dan penutupan resmi IOMU XIX di Hotel Alila Solo.' } } },
     ],
   };
 
@@ -2442,6 +2537,8 @@
     { sel: '#speakers .iomu-sp-head', fx: 'rise', noScale: true },
     { sel: '#speakers .iomu-sp-row', fx: 'rise', noScale: true, stagger: 140 },
     { sel: '#program > .pointer-events-auto', fx: 'tilt' },
+    { sel: '#gallery > .pointer-events-auto', fx: 'rise' },
+    { sel: '#news > .pointer-events-auto', fx: 'rise' },
     { sel: '#explore-solo > .pointer-events-auto', fx: 'clip' },
     { sel: '#accommodation > .pointer-events-auto', fx: 'zoom', minScale: 0.88 },
     { sel: '#registration > .pointer-events-auto', fx: 'rise' },
@@ -2688,10 +2785,36 @@
 
     uiRoot.innerHTML = `
       <header class="fixed inset-x-0 top-0 z-40 border-b border-kawung-gold/30 bg-keraton/95 backdrop-blur-md iomu-kawung-accent">
-        <!-- Row 1: Official Co-Branding Pill + Utility Controls -->
+        <!-- Top Bar: Email, Social Icons (YouTube, Instagram), Search -->
+        <div class="border-b border-kawung-gold/20 bg-keraton/95 px-3 py-1 text-[11px] text-ivory/85 sm:px-6">
+          <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <a href="mailto:${EVENT_DATA.email}" class="inline-flex items-center gap-1.5 font-medium text-light-gold hover:text-ivory">
+                <span>✉</span>
+                <span>${EVENT_DATA.email}</span>
+              </a>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="https://www.youtube.com/@perdoki" target="_blank" rel="noreferrer" aria-label="YouTube Perdoki Pusat" class="inline-flex items-center gap-1 text-ivory/80 hover:text-kawung-gold transition">
+                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+                <span class="hidden sm:inline">YouTube</span>
+              </a>
+              <a href="https://instagram.com/iomu.official" target="_blank" rel="noreferrer" aria-label="Instagram @iomu.official" class="inline-flex items-center gap-1 text-ivory/80 hover:text-kawung-gold transition">
+                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+                <span class="hidden sm:inline">Instagram</span>
+              </a>
+              <button id="iomu-top-search-btn" type="button" aria-label="Search Speakers & Topics" class="inline-flex items-center gap-1 text-ivory/80 hover:text-kawung-gold transition">
+                <span>🔍</span>
+                <span class="hidden sm:inline">Search</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 1: Official Co-Branding Pill + Utility Controls + Buy Ticket CTA -->
         <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2 sm:px-6">
           <a href="#home" data-scroll-target="home" aria-label="IOMU 2027 Home — Co-branded PERDOKI, IDI, and IOMU" class="inline-flex shrink-0 items-center overflow-hidden rounded-full bg-white shadow-sm transition hover:opacity-95">
-            <img src="${ASSETS.logoHeaderCobrand || `${assetBase}/logo-header-cobrand.jpg`}" alt="PERDOKI · IDI | IOMU Solo 2027" width="220" height="44" style="max-width:min(235px,46vw);display:block;" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='./assets/brand/logo-header-cobrand.jpg';}else{this.onerror=null;this.src='./public/assets/brand/logo-header-cobrand.jpg';}" class="h-8 sm:h-11 md:h-12 w-auto object-contain" />
+            <img src="${ASSETS.logoHeaderCobrand || `${assetBase}/logo-header-cobrand.jpg`}" alt="PERDOKI · IDI | IOMU Solo 2027" width="220" height="44" style="max-width:min(235px,40vw);display:block;" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='./assets/brand/logo-header-cobrand.jpg';}else{this.onerror=null;this.src='./public/assets/brand/logo-header-cobrand.jpg';}" class="h-8 sm:h-10 md:h-11 w-auto object-contain" />
           </a>
 
           <div class="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -2701,15 +2824,18 @@
               <button type="button" data-set-lang="id" class="rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 transition ${state.lang === 'id' ? 'bg-kawung-gold text-keraton' : 'text-ivory/80 hover:text-light-gold'}">ID</button>
             </div>
             <button id="iomu-btn-map" type="button" class="inline-flex items-center rounded-full border border-kawung-gold/70 bg-emerald/70 px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald"><span>${t('journeyMap')}</span></button>
-            <button id="iomu-btn-lite" type="button" class="inline-flex items-center gap-1 rounded-full border border-kawung-gold/50 bg-keraton/80 px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-medium text-light-gold hover:bg-emerald"><span class="sm:hidden">${state.liteMode ? '3D' : '2D'}</span><span class="hidden sm:inline">${state.liteMode ? t('mode3d') : t('mode2d')}</span></button>
+            <button id="iomu-btn-lite" type="button" class="hidden sm:inline-flex items-center gap-1 rounded-full border border-kawung-gold/50 bg-keraton/80 px-2.5 py-1.5 sm:px-3 text-[11px] sm:text-xs font-medium text-light-gold hover:bg-emerald"><span>${state.liteMode ? t('mode3d') : t('mode2d')}</span></button>
+            <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center rounded-full bg-kawung-gold px-3 py-1.5 sm:px-4 font-display text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('buyTicket')}</a>
             <button id="iomu-btn-mobile-menu" type="button" aria-expanded="${state.mobileMenuOpen}" class="inline-flex lg:hidden items-center gap-1 rounded-full border border-kawung-gold/70 bg-emerald/80 px-2.5 py-1.5 text-[11px] font-bold text-ivory hover:bg-emerald">☰ <span class="hidden sm:inline">${t('menuBtn')}</span></button>
           </div>
         </div>
 
-        <!-- Row 2: Full-Width Unclipped Chapter Ribbon (Wrapped/Centered Desktop, Smooth Scroll Strip Mobile/Tablet) -->
+        <!-- Row 2: Full-Width Unclipped Chapter Ribbon -->
         <div class="border-t border-kawung-gold/25 bg-keraton/35">
           <nav id="iomu-chapter-ribbon" aria-label="Main navigation" class="no-scrollbar mx-auto flex max-w-[1440px] items-center justify-start gap-1 overflow-x-auto px-3 py-1.5 sm:px-6 lg:flex-wrap lg:justify-center">
             ${EVENT_DATA.chapters.map((c) => `<button type="button" data-nav-chapter="${c.index}" data-scroll-target="${c.id}" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] sm:text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">${L(c.menuLabelObj || c.menuLabel)}</button>`).join('')}
+            <button type="button" data-scroll-target="gallery" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] sm:text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">Gallery</button>
+            <button type="button" data-scroll-target="news" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-[11px] sm:text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">News</button>
           </nav>
         </div>
 
@@ -2717,6 +2843,8 @@
         <div id="iomu-mobile-menu-drawer" class="${state.mobileMenuOpen ? '' : 'hidden '}border-t border-kawung-gold/30 bg-keraton/95 px-4 py-3 lg:hidden max-h-[70vh] overflow-y-auto">
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
             ${EVENT_DATA.chapters.map((c) => `<button type="button" data-scroll-target="${c.id}" class="rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${state.activeChapterIndex === c.index ? 'border-ivory bg-kawung-gold text-keraton' : 'border-kawung-gold/35 bg-emerald/45 text-ivory hover:border-kawung-gold'}"><span class="block text-[10px] opacity-75">${c.code}</span><span>${L(c.menuLabelObj || c.menuLabel)}</span></button>`).join('')}
+            <button type="button" data-scroll-target="gallery" class="rounded-xl border border-kawung-gold/35 bg-emerald/45 px-3 py-2 text-left text-xs font-semibold text-ivory hover:border-kawung-gold"><span class="block text-[10px] opacity-75">2026</span><span>Gallery</span></button>
+            <button type="button" data-scroll-target="news" class="rounded-xl border border-kawung-gold/35 bg-emerald/45 px-3 py-2 text-left text-xs font-semibold text-ivory hover:border-kawung-gold"><span class="block text-[10px] opacity-75">Info</span><span>News</span></button>
           </div>
         </div>
       </header>
@@ -2724,36 +2852,50 @@
       <main id="iomu-scroll-main" class="relative">
         <div id="iomu-chapters-wrapper" class="relative z-10 pointer-events-none transition-opacity duration-300 ${state.selectedItem ? 'opacity-10' : ''}">
 
-          <!-- SCENE 01 — HOME (ENLARGED LOGO ONLY + TWO WELCOME MESSAGES) -->
-          <section id="home" class="relative flex min-h-[140vh] flex-col justify-center px-3 sm:px-8 pb-20 sm:pb-24 pt-32 sm:pt-36">
+          <!-- SCENE 01 — HOME (HERO WITH IOMU 2026 BG + ASSOCIATES + TWO WELCOME MESSAGES) -->
+          <section id="home" class="relative flex min-h-[140vh] flex-col justify-center px-3 sm:px-8 pb-20 sm:pb-24 pt-36 sm:pt-40">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl space-y-8 sm:space-y-10">
               <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                 <span class="inline-flex items-center gap-2 rounded-full border border-kawung-gold/70 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-light-gold backdrop-blur-md">${t('heroTag')}</span>
                 <button type="button" data-scroll-target="conference" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
               </div>
-              <div class="iomu-diagonal-band mx-auto max-w-4xl rounded-3xl bg-ivory/95 px-4 py-6 text-keraton shadow-keraton sm:px-10 sm:py-10">
-                <div class="iomu-diagonal-band-inner space-y-5 text-center">
+              <div class="iomu-diagonal-band relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-keraton text-ivory shadow-keraton">
+                <!-- Background Photo (IOMU 2026) with #14302B Transparent Overlay -->
+                <img src="${ASSETS.delegates2026OverlayPhoto}" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35" />
+                <div class="pointer-events-none absolute inset-0 bg-keraton/80"></div>
+                <div class="iomu-diagonal-band-inner relative z-10 space-y-5 px-4 py-6 text-center sm:px-10 sm:py-10">
                   <div class="flex flex-col items-center">
-                    <span class="font-script text-3xl text-dark-gold sm:text-4xl">${t('welcomeScript')}</span>
-                    <!-- Enlarged Official IOMU 2027 Logo replacing redundant text headings -->
-                    <img src="${ASSETS.logoLightBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="my-3 w-72 sm:w-96 md:w-[440px] max-w-full object-contain" />
+                    <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="mb-2 w-56 sm:w-72 md:w-80 max-w-full object-contain" />
+                    <span class="font-display text-xs font-bold uppercase tracking-[0.28em] text-light-gold sm:text-sm">${t('heroEyebrow')}</span>
+                    <h1 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-wider text-kawung-gold sm:text-5xl">${t('heroTitleGold')}</h1>
+                    <p class="mt-0.5 font-display text-xl font-extrabold tracking-widest text-ivory sm:text-2xl">${t('heroSubtitleYear')}</p>
                   </div>
-                  <!-- Theme quote outside inner box, without Event Theme · DRAFT label -->
-                  <p class="mx-auto max-w-3xl font-display text-sm font-bold italic leading-relaxed text-emerald sm:text-base md:text-lg">
+                  <p class="mx-auto max-w-3xl font-display text-sm font-semibold italic leading-relaxed text-ivory/95 sm:text-base md:text-lg">
                     &ldquo;${EVENT_DATA.theme}&rdquo;
                   </p>
                   <!-- Combined Event Details without Ellipse Box, centered -->
-                  <div class="mx-auto max-w-2xl space-y-1.5 py-1 text-center">
-                    <p class="font-display text-sm font-extrabold tracking-wide text-keraton sm:text-base">
-                      Surakarta, Indonesia &middot; ${t('datesLabel')}
+                  <div class="mx-auto max-w-2xl space-y-1 py-1 text-center">
+                    <p class="font-display text-sm font-extrabold tracking-wide text-light-gold sm:text-base">
+                      ${t('whenLabel')} &middot; Surakarta, Indonesia
                     </p>
-                    <p class="text-xs font-semibold tracking-wide text-emerald sm:text-sm">
+                    <p class="text-xs font-medium tracking-wide text-ivory/85 sm:text-sm">
                       ${t('venueBadge')}
                     </p>
                   </div>
-                  <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                    <button type="button" data-scroll-target="about" class="rounded-full bg-keraton px-7 py-3 font-display text-xs font-bold tracking-wider text-ivory hover:bg-emerald sm:text-sm">${t('exploreCta')}</button>
-                    <button type="button" data-scroll-target="conference" class="rounded-full border-2 border-kawung-gold bg-white px-6 py-3 font-display text-xs font-bold tracking-wider text-keraton hover:bg-ivory sm:text-sm">${t('infoCta')}</button>
+                  <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/80 bg-emerald px-7 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-kawung-gold hover:text-keraton sm:text-sm">${t('bookReservation')}</a>
+                    <button type="button" data-scroll-target="about" class="rounded-full bg-kawung-gold px-7 py-3 font-display text-xs font-extrabold tracking-wider text-keraton transition hover:bg-light-gold sm:text-sm">${t('exploreCta')}</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Co-Branding & Associate Collaborators Bar (IOMU - IDI - PERDOKI + ILO, ICOH, IOMSC) -->
+              <div class="rounded-3xl border border-kawung-gold/60 bg-ivory/95 p-5 text-center text-keraton shadow-keraton backdrop-blur-md">
+                <p class="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-dark-gold">${t('associatesTitle')}</p>
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+                  <img src="${ASSETS.logoHeaderCobrand}" alt="PERDOKI · IDI · IOMU 2027" class="h-10 sm:h-12 w-auto object-contain rounded-lg bg-white px-2 py-1 border border-kawung-gold/30" />
+                  <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    ${EVENT_DATA.associates.map((a) => `<span title="${a.full}" class="rounded-full border border-kawung-gold/70 bg-white px-4 py-1.5 font-display text-xs font-extrabold tracking-wider text-keraton shadow-sm">${a.name} <span class="text-[10px] font-medium text-dark-gold">(Partner)</span></span>`).join('')}
                   </div>
                 </div>
               </div>
@@ -2822,24 +2964,33 @@
             </div>
           </section>
 
-          <!-- SCENE 03 — CONFERENCE GLASS -->
+          <!-- SCENE 03 — WHY ATTEND OUR EVENT & ESTEEMED SPONSORS -->
           <section id="conference" class="flex min-h-[120vh] items-center px-4 py-24 sm:px-8">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold/70 bg-keraton/92 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
-              <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
-                <div class="space-y-4 lg:col-span-7">
-                  <span class="font-script text-3xl text-light-gold">${t('confScript')}</span>
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl space-y-8 rounded-3xl border-2 border-kawung-gold/70 bg-keraton/92 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
+              <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+                <div class="space-y-4 lg:col-span-8">
+                  <span class="font-script text-3xl text-light-gold">${t('whyAttendScript')}</span>
                   <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('confTag')}</p>
-                  <h2 class="font-display text-2xl font-extrabold text-ivory sm:text-4xl">${t('confHeading')}</h2>
+                  <h2 class="font-display text-2xl font-extrabold text-ivory sm:text-4xl">${t('whyAttendTitle')}</h2>
                   <p class="text-sm leading-relaxed text-ivory/90">${t('confBody')}</p>
                   <div class="grid gap-3 pt-2 sm:grid-cols-2">
-                    ${EVENT_DATA.conferencePillars.map((p) => `<div class="rounded-2xl border border-kawung-gold/40 bg-emerald/55 backdrop-blur-sm iomu-kawung-accent p-4"><span class="inline-block rounded-full bg-keraton/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-light-gold">${L(p.badge)}</span><h3 class="mt-1.5 font-display text-sm font-bold text-ivory">${L(p.title)}</h3><p class="mt-1 text-xs leading-relaxed text-ivory/85">${L(p.description)}</p></div>`).join('')}
+                    ${EVENT_DATA.whyAttendItems.map((p) => `<div class="rounded-2xl border border-kawung-gold/40 bg-emerald/55 backdrop-blur-sm iomu-kawung-accent p-4"><span class="inline-block rounded-full bg-keraton/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-light-gold">${L(p.badge)}</span><h3 class="mt-1.5 font-display text-xs sm:text-sm font-extrabold text-kawung-gold tracking-wide">${L(p.title)}</h3><p class="mt-1 text-xs leading-relaxed text-ivory/85">${L(p.description)}</p></div>`).join('')}
                   </div>
                 </div>
-                <div class="lg:col-span-5">
+                <div class="space-y-5 lg:col-span-4">
                   <figure class="overflow-hidden rounded-3xl border-2 border-kawung-gold bg-keraton shadow-gold">
-                    <div class="relative"><img src="${ASSETS.delegates2026OverlayPhoto}" alt="Occupational medicine delegates" class="h-72 w-full object-cover sm:h-80" /><div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5"><span class="inline-block w-fit rounded-full border border-kawung-gold bg-keraton/85 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-light-gold">${t('confPhotoBadge')}</span><p class="mt-2 font-display text-base font-bold text-ivory">${EVENT_DATA.fullName}</p><p class="mt-1 text-xs text-ivory/90">${t('confPhotoNote')}</p></div></div>
+                    <div class="relative"><img src="${ASSETS.delegates2026OverlayPhoto}" alt="Occupational medicine delegates" class="h-64 w-full object-cover sm:h-72" /><div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5"><span class="inline-block w-fit rounded-full border border-kawung-gold bg-keraton/85 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-light-gold">${t('confPhotoBadge')}</span><p class="mt-2 font-display text-base font-bold text-ivory">${EVENT_DATA.fullName}</p><p class="mt-1 text-xs text-ivory/90">${t('confPhotoNote')}</p></div></div>
                     <figcaption class="bg-ivory px-4 py-2.5 text-[11px] font-medium text-keraton">${t('confPhotoCaption')}</figcaption>
                   </figure>
+                  <!-- Our Esteemed Sponsors Placeholder -->
+                  <div class="rounded-3xl border border-kawung-gold/60 bg-ivory/95 p-5 text-center text-keraton shadow-md">
+                    <h3 class="font-display text-sm font-extrabold uppercase tracking-wider text-keraton">${t('sponsorsTitle')}</h3>
+                    <p class="mt-1 text-xs text-dark-gold">${t('sponsorsSub')}</p>
+                    <div class="mt-3 grid grid-cols-2 gap-2">
+                      <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-white/80 py-4 text-[11px] font-bold text-emerald">Sponsor Slot 01</div>
+                      <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-white/80 py-4 text-[11px] font-bold text-emerald">Sponsor Slot 02</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2891,6 +3042,52 @@ ${arcRowHtml('sem')}
               <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('agScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('agTag')}</p><h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('agHeading')}</h2></div>
               <div class="mt-6 grid gap-3 sm:grid-cols-3">${EVENT_DATA.agendaDays.map((d) => `<button type="button" data-day-tab="${d.id}" class="rounded-2xl border-2 p-4 text-left transition"><span class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${L(d.label)}</span><p class="mt-1 font-display text-sm font-bold">${L(d.fullDate)}</p></button>`).join('')}</div>
               <div id="iomu-agenda-content" class="mt-6 space-y-3"></div>
+            </div>
+          </section>
+
+          <!-- SCENE 06B — GALLERY (IOMU 2026 PREVIOUS EVENT) -->
+          <section id="gallery" class="flex min-h-[85vh] items-center px-4 py-20 sm:px-8">
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
+              <div class="border-b border-kawung-gold/30 pb-5">
+                <span class="font-script text-3xl text-light-gold">${t('galleryScript')}</span>
+                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('galleryTag')}</p>
+                <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-3xl">${t('galleryHeading')}</h2>
+                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('galleryDesc')}</p>
+              </div>
+              <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                ${EVENT_DATA.gallery2026.map((g) => `
+                  <figure class="overflow-hidden rounded-3xl border border-kawung-gold/55 bg-emerald/45 shadow-md transition hover:-translate-y-1 hover:border-kawung-gold">
+                    <img src="${g.image}" alt="${L(g.title)}" loading="lazy" class="h-52 w-full object-cover" />
+                    <figcaption class="p-4">
+                      <h3 class="font-display text-sm font-extrabold text-light-gold">${L(g.title)}</h3>
+                      <p class="mt-1 text-xs leading-relaxed text-ivory/85">${L(g.caption)}</p>
+                    </figcaption>
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- SCENE 06C — NEWS & UPDATES -->
+          <section id="news" class="flex min-h-[75vh] items-center px-4 py-20 sm:px-8">
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
+              <div class="border-b border-kawung-gold/40 pb-5">
+                <span class="font-script text-3xl text-dark-gold">${t('newsScript')}</span>
+                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('newsTag')}</p>
+                <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('newsHeading')}</h2>
+                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-emerald sm:text-sm">${t('newsDesc')}</p>
+              </div>
+              <div class="mt-6 grid gap-4 md:grid-cols-3">
+                ${EVENT_DATA.newsItems.map((n) => `
+                  <article class="flex flex-col justify-between rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm">
+                    <div>
+                      <span class="inline-block rounded-full border border-kawung-gold/60 bg-ivory px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">${n.date}</span>
+                      <h3 class="mt-2 font-display text-sm font-extrabold text-keraton">${L(n.title)}</h3>
+                      <p class="mt-1.5 text-xs leading-relaxed text-emerald">${L(n.summary)}</p>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
             </div>
           </section>
 
@@ -2990,13 +3187,30 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 09 — REGISTRATION -->
+          <!-- SCENE 09 — CONTACT US & REGISTRATION -->
           <section id="registration" class="flex min-h-[115vh] items-center px-4 pb-32 pt-24 sm:px-8">
-            <div class="pointer-events-auto mx-auto w-full max-w-5xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
+            <div class="pointer-events-auto mx-auto w-full max-w-5xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('regScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('regTag')}</p><h2 class="mt-1 font-display text-3xl font-extrabold text-keraton sm:text-4xl">${t('regHeading')}</h2><p class="mt-1 font-display text-sm font-bold tracking-[0.16em] text-emerald">${t('regSub')}</p></div>
-              <div class="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border-2 border-kawung-gold bg-keraton/95 px-5 py-4 text-ivory backdrop-blur-sm iomu-kawung-accent sm:flex-row sm:items-center">
-                <div><p class="font-display text-sm font-bold text-light-gold">${t('regBannerTitle')}</p><p class="mt-0.5 text-xs text-ivory/85">${t('regBannerDesc')}</p></div>
-                <span class="shrink-0 rounded-full border border-kawung-gold bg-emerald px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-light-gold">${t('regPreviewBadge')}</span>
+
+              <!-- Contact Us Card + Official Reservation Portal -->
+              <div class="grid gap-4 rounded-2xl border-2 border-kawung-gold bg-keraton/95 p-5 text-ivory backdrop-blur-sm iomu-kawung-accent sm:grid-cols-12 sm:items-center">
+                <div class="space-y-2 sm:col-span-7">
+                  <h3 class="font-display text-base font-extrabold uppercase tracking-wider text-kawung-gold">${t('contactHeading')}</h3>
+                  <p class="text-xs text-ivory/85">${t('contactSub')}</p>
+                  <div class="space-y-1.5 pt-1 text-xs">
+                    ${EVENT_DATA.contacts.map((c) => `<p class="font-semibold text-light-gold">📞 ${c.name}: <a href="${c.wa}" target="_blank" rel="noreferrer" class="underline hover:text-ivory">${c.phone}</a></p>`).join('')}
+                    <p class="font-semibold text-ivory/90">✉ <a href="mailto:${EVENT_DATA.email}" class="underline hover:text-kawung-gold">${EVENT_DATA.email}</a></p>
+                  </div>
+                </div>
+                <div class="flex flex-col items-start sm:items-end gap-2 sm:col-span-5">
+                  <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-kawung-gold px-6 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-md transition hover:bg-light-gold">${t('bookReservation')} ↗</a>
+                  <span class="text-[11px] text-ivory/75">event.perdoki.or.id/events</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-start justify-between gap-3 rounded-2xl border border-kawung-gold/60 bg-white/80 px-5 py-3 text-keraton sm:flex-row sm:items-center">
+                <div><p class="font-display text-xs font-bold text-keraton">${t('regBannerTitle')}</p><p class="mt-0.5 text-[11px] text-emerald">${t('regBannerDesc')}</p></div>
+                <span class="shrink-0 rounded-full border border-kawung-gold bg-ivory px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-dark-gold">${t('regPreviewBadge')}</span>
               </div>
               <form id="iomu-reg-form" class="mt-6 grid gap-4 sm:grid-cols-2">
                 <div><label class="block text-xs font-bold uppercase tracking-wider text-dark-gold">${t('regNameLabel')}</label><input type="text" placeholder="e.g., dr. Nama Lengkap, Sp.Ok" class="mt-1 w-full rounded-xl border border-kawung-gold/60 bg-white px-3.5 py-2.5 text-sm text-keraton" /></div>
@@ -3029,13 +3243,69 @@ ${arcRowHtml('sem')}
           </div>
         </div>
         <div class="relative border-t-2 border-kawung-gold bg-ivory text-keraton">
-          <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:flex-row">
-            <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold">${EVENT_DATA.socials.map((s) => `<a href="${s.url}" target="_blank" rel="noreferrer" class="hover:text-dark-gold">${s.handle} ↗</a>`).join('')}</div>
-            <div class="flex flex-wrap items-center justify-center gap-2">${EVENT_DATA.hashtags.map((tag) => `<span class="rounded-full border border-kawung-gold/60 bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-dark-gold">${tag}</span>`).join('')}</div>
+          <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-12">
+            <!-- Partner Logos & Event Info -->
+            <div class="space-y-3 md:col-span-5">
+              <img src="${ASSETS.logoHeaderCobrand}" alt="PERDOKI · IDI · IOMU 2027" class="h-10 w-auto object-contain rounded-lg bg-white px-2 py-1 border border-kawung-gold/30" />
+              <p class="text-xs leading-relaxed text-emerald">
+                <strong>IOMU 2027</strong> — The 19th Indonesian Occupational Medicine Updates, organized by PERDOKI / IOMA. May 7–9, 2027 at Alila Solo, Surakarta.
+              </p>
+              <div class="flex flex-wrap gap-1.5">${EVENT_DATA.hashtags.map((tag) => `<span class="rounded-full border border-kawung-gold/60 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-dark-gold">${tag}</span>`).join('')}</div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-2 md:col-span-2">
+              <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('quickLinks')}</h4>
+              <ul class="space-y-1.5 text-xs font-semibold text-keraton">
+                <li><button type="button" data-scroll-target="about" class="hover:text-dark-gold">About Us</button></li>
+                <li><button type="button" data-scroll-target="accommodation" class="hover:text-dark-gold">Accommodation</button></li>
+                <li><button type="button" data-scroll-target="explore-solo" class="hover:text-dark-gold">Explore Solo</button></li>
+              </ul>
+            </div>
+
+            <!-- Other Pages -->
+            <div class="space-y-2 md:col-span-2">
+              <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('otherPages')}</h4>
+              <ul class="space-y-1.5 text-xs font-semibold text-keraton">
+                <li><button type="button" data-scroll-target="registration" class="hover:text-dark-gold">Contact Us</button></li>
+                <li><button type="button" data-scroll-target="workshops" class="hover:text-dark-gold">Program</button></li>
+                <li><button type="button" data-scroll-target="gallery" class="hover:text-dark-gold">Gallery</button></li>
+                <li><button type="button" data-scroll-target="news" class="hover:text-dark-gold">News</button></li>
+              </ul>
+            </div>
+
+            <!-- Social Media & Website -->
+            <div class="space-y-2 md:col-span-3">
+              <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('followUs')}</h4>
+              <div class="space-y-1.5 text-xs font-semibold text-keraton">
+                <p><a href="https://instagram.com/iomu.official" target="_blank" rel="noreferrer" class="hover:text-dark-gold">Instagram: @iomu.official ↗</a></p>
+                <p><a href="https://www.youtube.com/@perdoki" target="_blank" rel="noreferrer" class="hover:text-dark-gold">YouTube: Perdoki Pusat ↗</a></p>
+                <p><a href="https://iomu.perdoki.or.id" target="_blank" rel="noreferrer" class="hover:text-dark-gold">Website: iomu.perdoki.or.id ↗</a></p>
+              </div>
+            </div>
           </div>
-          <div class="border-t border-kawung-gold/30 bg-white/60 px-4 py-3 text-[11px] text-emerald text-center">${EVENT_DATA.fullName} · ${EVENT_DATA.dates} · ${EVENT_DATA.city} · <strong>${t('footerVenue')}</strong> · Photo Credit: Herusutimbul (CC BY-SA 4.0)</div>
+          <div class="border-t border-kawung-gold/30 bg-white/60 px-4 py-3 text-[11px] text-emerald">
+            <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
+              <span>© 2027 IOMU – PERDOKI · ${t('footerVenue')} · Photo Credit: Herusutimbul (CC BY-SA 4.0)</span>
+              <div class="flex items-center gap-3 font-semibold text-dark-gold">
+                <button type="button" data-open-policy="privacy" class="hover:underline">${t('privacyPolicy')}</button>
+                <span>&middot;</span>
+                <button type="button" data-open-policy="transaction" class="hover:underline">${t('transactionPolicy')}</button>
+              </div>
+            </div>
+          </div>
         </div>
       </footer>
+
+      <div id="iomu-policy-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-3xl border-2 border-kawung-gold bg-ivory p-6 text-keraton shadow-keraton">
+          <div class="flex items-center justify-between border-b border-kawung-gold/40 pb-3">
+            <h3 id="iomu-policy-title" class="font-display text-base font-extrabold text-keraton">${t('policyPlaceholderTitle')}</h3>
+            <button id="iomu-close-policy" type="button" class="rounded-full border border-dark-gold/40 bg-white px-2.5 py-1 text-xs font-bold hover:bg-kawung-gold">✕</button>
+          </div>
+          <p class="mt-4 text-xs leading-relaxed text-emerald">${t('policyPlaceholderBody')}</p>
+        </div>
+      </div>
 
       <div id="iomu-detail-drawer" role="dialog" aria-modal="true" class="hidden fixed inset-x-3 bottom-16 top-28 sm:inset-x-auto sm:bottom-20 sm:right-4 sm:top-28 z-40 flex w-auto sm:w-[calc(100%-2rem)] max-w-md flex-col overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-kawung-gold bg-ivory text-keraton shadow-keraton"></div>
 
@@ -3171,6 +3441,31 @@ ${arcRowHtml('sem')}
         renderAgendaPanel();
       });
     });
+
+    const topSearchBtn = document.getElementById('iomu-top-search-btn');
+    if (topSearchBtn) {
+      topSearchBtn.onclick = () => {
+        navigateToChapter('speakers');
+        setTimeout(() => {
+          const inp = document.getElementById('iomu-speaker-search');
+          if (inp) inp.focus();
+        }, 450);
+      };
+    }
+
+    const policyModal = document.getElementById('iomu-policy-modal');
+    const policyTitle = document.getElementById('iomu-policy-title');
+    const closePolicy = document.getElementById('iomu-close-policy');
+    if (policyModal && closePolicy) {
+      document.querySelectorAll('[data-open-policy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = btn.getAttribute('data-open-policy');
+          if (policyTitle) policyTitle.textContent = kind === 'transaction' ? t('transactionPolicy') : t('privacyPolicy');
+          policyModal.classList.remove('hidden');
+        });
+      });
+      closePolicy.onclick = () => policyModal.classList.add('hidden');
+    }
 
     document.getElementById('iomu-btn-map').onclick = () => document.getElementById('iomu-map-modal').classList.remove('hidden');
     document.getElementById('iomu-close-map').onclick = () => document.getElementById('iomu-map-modal').classList.add('hidden');

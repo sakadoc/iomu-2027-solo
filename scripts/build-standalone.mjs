@@ -116,6 +116,7 @@ function buildStaticTailwindCss() {
     'light-gold': [221, 190, 130],
     'dark-gold': [138, 102, 44],
     ivory: [244, 233, 215],
+    arang: [43, 43, 43],
     white: [255, 255, 255],
     transparent: null,
   };
@@ -148,6 +149,7 @@ function buildStaticTailwindCss() {
     '40': '10rem',
     '44': '11rem',
     '48': '12rem',
+    '52': '13rem',
     '56': '14rem',
     '64': '16rem',
     '72': '18rem',
@@ -182,6 +184,7 @@ function buildStaticTailwindCss() {
     '2xl': ['1.5rem', '2rem'],
     '3xl': ['1.875rem', '2.25rem'],
     '4xl': ['2.25rem', '2.5rem'],
+    '5xl': ['3rem', '1'],
   };
 
   function resolveColor(rawColor) {
@@ -353,6 +356,8 @@ function buildStaticTailwindCss() {
           decls:
             'overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;',
         };
+      case 'rounded-lg':
+        return { decls: 'border-radius: 0.5rem;' };
       case 'rounded-xl':
         return { decls: 'border-radius: 0.75rem;' };
       case 'rounded-2xl':
@@ -365,6 +370,10 @@ function buildStaticTailwindCss() {
         return { decls: 'border-width: 1px; border-style: solid;' };
       case 'border-2':
         return { decls: 'border-width: 2px; border-style: solid;' };
+      case 'border-dashed':
+        return { decls: 'border-style: dashed;' };
+      case 'fill-current':
+        return { decls: 'fill: currentColor;' };
       case 'border-t':
         return { decls: 'border-top-width: 1px; border-top-style: solid;' };
       case 'border-t-2':
@@ -542,6 +551,10 @@ function buildStaticTailwindCss() {
     if (u.startsWith('mt-')) {
       const len = resolveLength(u.slice(3));
       if (len) return { decls: `margin-top: ${len};` };
+    }
+    if (u.startsWith('mb-')) {
+      const len = resolveLength(u.slice(3));
+      if (len) return { decls: `margin-bottom: ${len};` };
     }
     if (u.startsWith('w-')) {
       const len = resolveLength(u.slice(2));

@@ -440,3 +440,37 @@ img { height: auto; }
   .lg\:items-center { align-items: center; }
   .lg\:justify-center { justify-content: center; }
 }
+
+/* Copywriting 2027 Additions */
+.pt-36 { padding-top: 9rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.h-52 { height: 13rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.border-dashed { border-style: dashed; }
+.fill-current { fill: currentColor; }
+.bg-keraton\/80 { background-color: rgba(20, 48, 43, 0.8); }
+.bg-keraton\/95 { background-color: rgba(20, 48, 43, 0.95); }
+.tracking-\[0\.28em\] { letter-spacing: 0.28em; }
+.min-h-\[85vh\] { min-height: 85vh; }
+.min-h-\[75vh\] { min-height: 75vh; }
+@media (min-width: 640px) {
+  .sm\:pt-40 { padding-top: 10rem; }
+  .sm\:h-10 { height: 2.5rem; }
+  .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+  .sm\:col-span-5 { grid-column: span 5 / span 5; }
+  .sm\:col-span-7 { grid-column: span 7 / span 7; }
+  .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .sm\:items-end { align-items: flex-end; }
+}
+@media (min-width: 768px) {
+  .md\:h-11 { height: 2.75rem; }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:col-span-3 { grid-column: span 3 / span 3; }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+}
+@media (min-width: 1024px) {
+  .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lg\:col-span-8 { grid-column: span 8 / span 8; }
+}
