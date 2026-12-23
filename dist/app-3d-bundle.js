@@ -1837,12 +1837,12 @@
   // ===================================================================
   const ARC_ROWS = ['ws', 'sem'];
   const ARC_GEO = {
-    ws: { W: 200, gap: 28 },
-    sem: { W: 168, gap: 22 },
+    ws: { W: 230, gap: 12 },
+    sem: { W: 200, gap: 10 },
   };
-  const ARC_HIDE_RAD = 1.22; // cards beyond ~70° are hidden (off-screen anyway)
-  const ARC_FADE_RAD = 1.04; // start fading at ~60°
-  const ARC_SEC_PER_CARD = 4; // auto-drift speed
+  const ARC_HIDE_STEP = 5.5;
+  const ARC_FADE_STEP = 4.2;
+  const ARC_SEC_PER_CARD = 4.2; // auto-drift speed
   const ARC_ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="width:16px;height:16px"><rect x="7" y="5.5" width="3.5" height="13" rx="1"></rect><rect x="13.5" y="5.5" width="3.5" height="13" rx="1"></rect></svg>';
   const ARC_ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="width:16px;height:16px"><path d="M8 5.5v13l10-6.5z"></path></svg>';
   const ARC_ICON_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>';
@@ -1883,34 +1883,37 @@
 .iomu-sp-nav svg{width:18px;height:18px}
 .iomu-arc-stage{position:relative;width:100%;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .iomu-arc-stage[hidden]{display:none}
-.iomu-arc-stage--ws{height:480px}
-.iomu-arc-stage--sem{height:420px}
+.iomu-arc-stage--ws{height:300px}
+.iomu-arc-stage--sem{height:270px}
 .iomu-arc-stage.is-dragging{cursor:grabbing}
 .iomu-arc-stage.is-dragging .iomu-arc-card{pointer-events:none}
-.iomu-arc-ring{position:absolute;left:50%;top:50%;width:0;height:0;perspective:1400px}
-.iomu-arc-card{position:absolute;display:flex;flex-direction:column;padding:0;border:0;background:transparent;color:#F4E9D7;font:inherit;text-align:left;cursor:pointer;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%}
-.iomu-arc-card--ws{left:-100px;top:-176px;width:200px;gap:12px}
-.iomu-arc-card--sem{left:-84px;top:-152px;width:168px;gap:10px}
-.iomu-arc-card:focus-visible{outline:none}
-.iomu-arc-photo{position:relative;display:block;overflow:hidden;background:#14302B;box-shadow:0 22px 40px -22px rgba(0,0,0,.85);transition:box-shadow .3s ease}
-.iomu-arc-card--ws .iomu-arc-photo{width:200px;height:267px;border-radius:16px}
-.iomu-arc-card--sem .iomu-arc-photo{width:168px;height:224px;border-radius:14px}
-.iomu-arc-photo::after{content:"";position:absolute;inset:0;background-image:var(--iomu-kawung-accent-url);background-size:180px auto;opacity:.07;pointer-events:none}
-.iomu-arc-card:hover .iomu-arc-photo,.iomu-arc-card:focus-visible .iomu-arc-photo{box-shadow:0 0 0 2px #DDBE82,0 26px 44px -22px rgba(0,0,0,.9)}
+.iomu-arc-ring{position:relative;width:100%;height:100%;perspective:680px;transform-style:preserve-3d}
+.iomu-arc-card{position:absolute;left:50%;top:18px;display:flex;flex-direction:column;padding:0;border:1.5px solid rgba(198,156,84,.55);border-radius:18px;overflow:hidden;background:#14302B;color:#F4E9D7;font:inherit;text-align:left;cursor:pointer;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%;box-shadow:0 22px 44px -18px rgba(0,0,0,.85)}
+.iomu-arc-card--ws{width:230px;height:230px}
+.iomu-arc-card--sem{width:200px;height:200px}
+.iomu-arc-card:focus-visible{outline:2px solid #DDBE82;outline-offset:3px}
+.iomu-arc-photo{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#14302B}
+.iomu-arc-photo::after{content:"";position:absolute;inset:0;background-image:var(--iomu-kawung-accent-url);background-size:180px auto;opacity:.08;pointer-events:none}
+.iomu-arc-card:hover,.iomu-arc-card:focus-visible{border-color:#DDBE82}
 .iomu-arc-photo img,.iomu-arc-photo svg{transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .iomu-arc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.iomu-arc-photo svg{position:absolute;left:11%;top:16%;width:78%;height:auto}
+.iomu-arc-photo svg{position:absolute;left:14%;top:14%;width:72%;height:auto}
 .iomu-arc-card:hover .iomu-arc-photo img,.iomu-arc-card:hover .iomu-arc-photo svg{transform:scale(1.05)}
 .iomu-arc-tone-a{background:linear-gradient(180deg,#2A5C52 0%,#1F4A42 48%,#14302B 100%)}
 .iomu-arc-tone-b{background:linear-gradient(180deg,#3A5E48 0%,#22463B 50%,#132B26 100%)}
 .iomu-arc-tone-c{background:linear-gradient(180deg,#2E5560 0%,#1D3F45 50%,#122B2A 100%)}
-.iomu-arc-caption{display:flex;flex-direction:column;gap:4px;padding:0 2px}
-.iomu-arc-label{font-family:Montserrat,sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#C69C54}
-.iomu-arc-name{font-family:Montserrat,sans-serif;font-size:15px;font-weight:800;line-height:1.25;color:#F4E9D7;transition:color .2s ease}
-.iomu-arc-card--sem .iomu-arc-name{font-size:14px}
-.iomu-arc-card:hover .iomu-arc-name,.iomu-arc-card:focus-visible .iomu-arc-name{color:#DDBE82}
-.iomu-arc-role{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.45;color:rgba(244,233,215,.8)}
-.iomu-arc-card--sem .iomu-arc-role{font-size:11px}
+.iomu-arc-badge{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;border-radius:10px;background:rgba(20,48,43,.86);border:1px solid rgba(198,156,84,.45);padding:6px 10px;backdrop-filter:blur(6px)}
+.iomu-arc-label{display:block;font-family:Montserrat,sans-serif;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C69C54}
+.iomu-arc-name{display:block;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;line-height:1.25;color:#F4E9D7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iomu-cf-caption{width:100%;max-width:520px;margin:4px auto 10px;padding:14px 20px;border-radius:18px;border:1px solid rgba(198,156,84,.45);background:rgba(20,48,43,.88);backdrop-filter:blur(8px);text-align:center}
+.iomu-cf-caption h4{margin:0;font-family:Montserrat,sans-serif;font-size:16px;font-weight:800;color:#F4E9D7}
+.iomu-cf-caption p{margin:4px 0 0;font-size:12px;font-weight:600;color:#DDBE82}
+.iomu-cf-meta{margin:10px auto 0;max-width:420px;font-size:11px;border-top:1px solid rgba(198,156,84,.25);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.iomu-cf-meta-row{display:flex;justify-content:space-between;gap:12px;text-align:left}
+.iomu-cf-meta-row dt{color:rgba(244,233,215,.68);white-space:nowrap}
+.iomu-cf-meta-row dd{margin:0;color:#F4E9D7;font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iomu-cf-cta{margin-top:10px;display:inline-flex;align-items:center;gap:6px;border:1px solid #C69C54;border-radius:999px;background:#C69C54;color:#14302B;padding:5px 14px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;cursor:pointer;transition:background-color .2s ease}
+.iomu-cf-cta:hover{background:#DDBE82}
 .iomu-sp-empty{width:calc(100% - 40px);max-width:1240px;margin:0 auto;box-sizing:border-box;padding:32px 16px;border:1px dashed rgba(198,156,84,.4);border-radius:18px;text-align:center;font-size:13px;color:rgba(244,233,215,.75)}
 .iomu-sp-empty[hidden]{display:none}
 .iomu-sp-progress{display:flex;align-items:center;gap:16px}
@@ -1966,40 +1969,41 @@
     document.head.appendChild(style);
   }
 
-  function arcIsLoop(rowKey, n, R) {
-    const g = ARC_GEO[rowKey];
-    const stepRad = (g.W + g.gap) / R;
-    // Only wrap around when the strip is long enough that the seam stays off-screen.
-    return n * stepRad > 2 * ARC_HIDE_RAD + stepRad;
+  function arcIsLoop(rowKey, n) {
+    return n > 5;
   }
 
   function arcInitialPos(loop, n) {
-    return loop ? 0 : (n - 1) / 2;
+    return loop ? 0 : Math.floor((n - 1) / 2);
   }
 
+  // Coverflow 3D Carousel placement (rotate=44, depth=0.6, falloff=0.56, fade=0.1)
   function arcPlace(rowKey, n, pos, R) {
     const g = ARC_GEO[rowKey];
-    const stepRad = (g.W + g.gap) / R;
-    const loop = arcIsLoop(rowKey, n, R);
+    const width = g.W;
+    const pitch = width + g.gap;
+    const loop = arcIsLoop(rowKey, n);
     const list = [];
     for (let i = 0; i < n; i++) {
-      let d = i - pos;
+      let offset = i - pos;
       if (loop) {
-        d = ((d % n) + n) % n;
-        if (d >= n / 2) d -= n;
+        offset = ((offset % n) + n) % n;
+        if (offset > n / 2) offset -= n;
       }
-      const th = d * stepRad;
-      const a = Math.abs(th);
-      if (a > ARC_HIDE_RAD) {
+      const distance = Math.abs(offset);
+      if (distance > ARC_HIDE_STEP) {
         list.push(null);
         continue;
       }
-      const x = R * Math.sin(th);
-      const z = R * (1 - Math.cos(th));
+      const ramp = Math.pow(distance, 0.56);
+      const tilt = Math.min(44 * ramp, 82) * Math.sign(offset);
+      const edge = loop ? Math.min(1, Math.max(0, n / 2 - distance)) : 1;
+      const fadeOpacity = Math.max(0, 1 - 0.1 * distance) * edge;
+      const fadeEdge = distance > ARC_FADE_STEP ? Math.max(0, (ARC_HIDE_STEP - distance) / (ARC_HIDE_STEP - ARC_FADE_STEP)) : 1;
       list.push({
-        transform: `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${(-th * 57.29578).toFixed(3)}deg)`,
-        opacity: a > ARC_FADE_RAD ? ((ARC_HIDE_RAD - a) / (ARC_HIDE_RAD - ARC_FADE_RAD)).toFixed(3) : '1',
-        zIndex: String(500 + Math.round(z)),
+        transform: `translateX(calc(-50% + ${(offset * pitch).toFixed(2)}px)) translateZ(${(-0.6 * width * ramp).toFixed(2)}px) rotateY(${(-tilt).toFixed(3)}deg)`,
+        opacity: (fadeOpacity * fadeEdge).toFixed(3),
+        zIndex: String(100 - Math.round(distance)),
       });
     }
     return { list, loop };
@@ -2060,6 +2064,25 @@
       const barEl = document.getElementById(`iomu-arc-bar-${rowKey}`);
       if (rangeEl) rangeEl.textContent = `${pad2(center + 1)} / ${pad2(n)}`;
       if (barEl) barEl.style.transform = `scaleX(${((center + 1) / n).toFixed(4)})`;
+      const capEl = document.getElementById(`iomu-arc-caption-${rowKey}`);
+      const activeCard = cards[center];
+      if (capEl && activeCard) {
+        const sp = findSpeakerById(activeCard.getAttribute('data-select-speaker'));
+        if (sp) {
+          capEl.hidden = false;
+          capEl.innerHTML = `
+            <h4>${escapeHtml(L(sp.fullName))}</h4>
+            <p>${escapeHtml(L(sp.positionTitle))}</p>
+            <dl class="iomu-cf-meta">
+              <div class="iomu-cf-meta-row"><dt>${t('institutionLabel')}</dt><dd>${escapeHtml(L(sp.institution))}</dd></div>
+              <div class="iomu-cf-meta-row"><dt>${t('spTopicLabel')}</dt><dd>${escapeHtml(L(sp.presentationTitle))}</dd></div>
+            </dl>
+            <button type="button" data-select-speaker="${sp.id}" class="iomu-cf-cta">${t('spViewProfile')} &rarr;</button>
+          `;
+          const cta = capEl.querySelector('[data-select-speaker]');
+          if (cta) cta.onclick = () => selectItem({ kind: 'speaker', data: sp });
+        }
+      }
     }
   }
 
@@ -2337,10 +2360,9 @@
       : 'opacity:0;visibility:hidden';
     return `<button type="button" class="iomu-arc-card iomu-arc-card--${rowKey}" data-select-speaker="${sp.id}" data-arc-index="${i}" aria-label="${escapeHtml(`${t('spViewProfile')}: ${name}, ${role}`)}" style="${style}">
         <span class="iomu-arc-photo iomu-arc-tone-${tone}">${photo}</span>
-        <span class="iomu-arc-caption">
-          <span class="iomu-arc-label">${rowKey === 'ws' ? 'Workshop' : 'Seminar'} · ${escapeHtml(num)}</span>
+        <span class="iomu-arc-badge">
+          <span class="iomu-arc-label">${rowKey === 'ws' ? 'Workshop' : 'Conference'} · ${escapeHtml(num)}</span>
           <span class="iomu-arc-name">${escapeHtml(name)}</span>
-          <span class="iomu-arc-role">${escapeHtml(role)}</span>
         </span>
       </button>`;
   }
@@ -2368,6 +2390,7 @@
                 <div id="iomu-arc-stage-${rowKey}" class="iomu-arc-stage iomu-arc-stage--${rowKey}" role="group" aria-roledescription="carousel" aria-label="${escapeHtml(title)}">
                   <div id="iomu-arc-ring-${rowKey}" class="iomu-arc-ring"></div>
                 </div>
+                <div id="iomu-arc-caption-${rowKey}" class="iomu-cf-caption" hidden></div>
                 <p id="iomu-arc-empty-${rowKey}" class="iomu-sp-empty" hidden></p>
                 <div class="iomu-sp-progress">
                   <div class="iomu-sp-track"><span id="iomu-arc-bar-${rowKey}" class="iomu-sp-bar"></span></div>
@@ -2432,9 +2455,11 @@
 
       const rangeEl = document.getElementById(`iomu-arc-range-${rowKey}`);
       const barEl = document.getElementById(`iomu-arc-bar-${rowKey}`);
+      const capEl = document.getElementById(`iomu-arc-caption-${rowKey}`);
       if (!list.length) {
         if (rangeEl) rangeEl.textContent = '00 / 00';
         if (barEl) barEl.style.transform = 'scaleX(0)';
+        if (capEl) capEl.hidden = true;
       }
       arcSyncToggle(rowKey);
     });
