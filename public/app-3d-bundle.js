@@ -2873,6 +2873,10 @@
       root.innerHTML = `
         <canvas id="iomu-webgl-canvas" class="fixed inset-0 z-0 h-full w-full"></canvas>
         <div id="iomu-hotspots-layer" class="pointer-events-none fixed inset-0 z-[5] overflow-hidden"></div>
+        <div id="iomu-home-photo-bg" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index:6;transition:opacity 0.25s ease-out;">
+          <img src="${ASSETS.delegates2026OverlayPhoto}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+          <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(180deg, rgba(20,48,43,0.32) 0%, rgba(20,48,43,0.14) 55%, rgba(244,233,215,0.85) 100%);"></div>
+        </div>
         <div id="iomu-fallback-backdrop" class="hidden fixed inset-0 z-0 overflow-hidden bg-ivory">
           <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image:url('${ASSETS.kawungGold}');background-size:360px auto;background-repeat:repeat;"></div>
           <div class="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/65 to-ivory"></div>
@@ -3271,10 +3275,7 @@
                 <span class="inline-flex items-center gap-2 rounded-full border border-kawung-gold/70 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-light-gold backdrop-blur-md">${t('heroTag')}</span>
                 <button type="button" data-scroll-target="conference" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
               </div>
-              <div class="iomu-diagonal-band relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-keraton text-ivory shadow-keraton">
-                <!-- Background Photo (IOMU 2026) with #14302B Transparent Overlay -->
-                <img src="${ASSETS.delegates2026OverlayPhoto}" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35" />
-                <div class="pointer-events-none absolute inset-0 bg-keraton/80"></div>
+              <div class="iomu-diagonal-band relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-keraton/92 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
                 <div class="iomu-diagonal-band-inner relative z-10 space-y-4 sm:space-y-5 px-5 py-7 text-center sm:px-10 sm:py-10">
                   <div class="flex flex-col items-center">
                     <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="mb-2 w-48 sm:w-72 md:w-80 max-w-full object-contain" />
@@ -3935,7 +3936,19 @@ ${arcRowHtml('sem')}
   let activeFooterTrigger = null;
   let lastScrollY = typeof window !== 'undefined' ? (window.scrollY || 0) : 0;
 
+  function updateHomePhotoOnScroll() {
+    const bg = document.getElementById('iomu-home-photo-bg');
+    if (!bg) return;
+    const sy = window.scrollY || window.pageYOffset || 0;
+    const vh = Math.max(1, window.innerHeight || 800);
+    const fadeDist = vh * 0.75;
+    const op = Math.max(0, Math.min(1, 1 - sy / fadeDist));
+    bg.style.opacity = op.toFixed(3);
+    bg.style.visibility = op <= 0.01 ? 'hidden' : 'visible';
+  }
+
   function updateFooterSwipeOnScroll() {
+    updateHomePhotoOnScroll();
     const banner = document.getElementById('iomu-footer-banner');
     if (!banner) return;
     const currentY = window.scrollY || window.pageYOffset || 0;
@@ -4021,6 +4034,7 @@ ${arcRowHtml('sem')}
 
     window.removeEventListener('scroll', updateFooterSwipeOnScroll);
     window.addEventListener('scroll', updateFooterSwipeOnScroll, { passive: true });
+    updateHomePhotoOnScroll();
   }
 
   window.addEventListener('keydown', (e) => {
