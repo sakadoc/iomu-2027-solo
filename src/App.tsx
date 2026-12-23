@@ -18,7 +18,7 @@ export const App: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
 
-  const [lang, setLang] = useState<Language>('id');
+  const [lang, setLang] = useState<Language>('en');
   const [progressPercent, setProgressPercent] = useState(0);
   const [activeChapterIndex, setActiveChapterIndex] = useState(1);
   const [selectedItem, setSelectedItem] = useState<SelectedFocusItem>(null);

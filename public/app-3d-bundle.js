@@ -828,7 +828,7 @@
   };
 
   const state = {
-    lang: 'id',
+    lang: 'en',
     scrollProgress: 0,
     activeChapterIndex: 1,
     activeDayId: 'day-1',
@@ -3214,11 +3214,11 @@ ${arcRowHtml('sem')}
                 </div>
               </div>
 
-              <!-- 3-Column Sticky Scroll Gallery -->
+              <!-- 3-Column Sticky Scroll Gallery (8 unique destinations, zero duplicates) -->
               <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
                 <!-- Left Scrolling Column (4 cols) -->
                 <div class="grid gap-4 lg:col-span-4">
-                  ${[0, 2, 4, 6]
+                  ${[2, 4, 6]
                     .map((i) => EVENT_DATA.soloDestinations[i])
                     .filter(Boolean)
                     .map(
@@ -3240,26 +3240,31 @@ ${arcRowHtml('sem')}
                 </div>
 
                 <!-- Center Sticky Column (4 cols, sticks while scrolling left & right) -->
-                <div class="grid grid-rows-3 gap-3 lg:sticky lg:top-28 lg:col-span-4 lg:h-[calc(100vh-8rem)]">
-                  ${[0, 3, 1]
+                <div class="grid grid-rows-2 gap-4 lg:sticky lg:top-28 lg:col-span-4 lg:h-[calc(100vh-8rem)]">
+                  ${[0, 3]
                     .map((i) => EVENT_DATA.soloDestinations[i])
                     .filter(Boolean)
                     .map(
                       (dest) => `
-                    <button type="button" data-select-destination="${dest.id}" class="group relative h-44 lg:h-full w-full overflow-hidden rounded-2xl border-2 border-kawung-gold bg-keraton text-left shadow-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-kawung-gold">
+                    <article class="group relative h-64 lg:h-full w-full overflow-hidden rounded-2xl border-2 border-kawung-gold bg-keraton text-left shadow-gold">
                       <img src="${dest.image}" alt="${dest.name}" loading="lazy" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-4">
-                        <span class="text-[9px] font-bold uppercase tracking-widest text-light-gold">${L(dest.category)}</span>
-                        <h3 class="font-display text-sm font-extrabold text-ivory">${dest.name}</h3>
+                      <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-light-gold">${L(dest.category)}</span>
+                        <h3 class="mt-0.5 font-display text-base font-extrabold text-ivory">${dest.name}</h3>
+                        <p class="mt-1 line-clamp-2 text-xs text-ivory/85">${L(dest.narrativeTitle)}</p>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                          <button type="button" data-select-destination="${dest.id}" class="rounded-full bg-kawung-gold px-3 py-1 text-[11px] font-bold text-keraton hover:bg-light-gold">${t('readStory')}</button>
+                          <a href="${dest.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-keraton/75 px-2.5 py-1 text-[11px] font-semibold text-ivory hover:bg-emerald">${t('openMap')} ↗</a>
+                        </div>
                       </div>
-                    </button>`
+                    </article>`
                     )
                     .join('')}
                 </div>
 
                 <!-- Right Scrolling Column (4 cols) -->
                 <div class="grid gap-4 lg:col-span-4">
-                  ${[1, 3, 5, 7]
+                  ${[1, 5, 7]
                     .map((i) => EVENT_DATA.soloDestinations[i])
                     .filter(Boolean)
                     .map(
@@ -3429,13 +3434,19 @@ ${arcRowHtml('sem')}
               </ul>
             </div>
 
-            <!-- Social Media & Website -->
-            <div class="space-y-2 md:col-span-3">
+            <!-- Social Media & Website (Icons Only) -->
+            <div class="space-y-2.5 md:col-span-3">
               <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('followUs')}</h4>
-              <div class="space-y-1.5 text-xs font-semibold text-keraton">
-                <p><a href="https://instagram.com/iomu.official" target="_blank" rel="noreferrer" class="hover:text-dark-gold">Instagram: @iomu.official ↗</a></p>
-                <p><a href="https://www.youtube.com/@perdoki" target="_blank" rel="noreferrer" class="hover:text-dark-gold">YouTube: Perdoki Pusat ↗</a></p>
-                <p><a href="https://iomu.perdoki.or.id" target="_blank" rel="noreferrer" class="hover:text-dark-gold">Website: iomu.perdoki.or.id ↗</a></p>
+              <div class="flex items-center gap-3 pt-1">
+                <a href="https://instagram.com/iomu.official" target="_blank" rel="noreferrer" aria-label="Instagram @iomu.official" title="Instagram: @iomu.official" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@perdoki" target="_blank" rel="noreferrer" aria-label="YouTube Perdoki Pusat" title="YouTube: Perdoki Pusat" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
+                  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+                </a>
+                <a href="https://iomu.perdoki.or.id" target="_blank" rel="noreferrer" aria-label="Website iomu.perdoki.or.id" title="Website: iomu.perdoki.or.id" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </a>
               </div>
             </div>
           </div>

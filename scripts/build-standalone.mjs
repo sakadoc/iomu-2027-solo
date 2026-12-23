@@ -778,6 +778,7 @@ if (fs.existsSync(rootLauncher)) {
     .replaceAll('./public/assets/brand/brand-assets.js', './assets/brand/brand-assets.js')
     .replaceAll('./public/assets/brand/pola-kawung-emas.png', './assets/brand/pola-kawung-emas.png')
     .replaceAll('./public/assets/brand/pola-kawung-accent.png', './assets/brand/pola-kawung-accent.png')
+    .replaceAll('./public/assets/brand/favicon.png', './assets/brand/favicon.png')
     .replaceAll('./public/app-3d-bundle.js', './app-3d-bundle.js');
   fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
 }
