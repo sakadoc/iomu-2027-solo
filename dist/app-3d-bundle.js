@@ -88,17 +88,35 @@
       quickLinks: 'Quick Links',
       otherPages: 'Other Pages',
       followUs: 'Follow Us',
-      aboutTag: '02 / 08 · About IOMU 2027 — Surakarta',
+      aboutTag: '02 / 08 · About IOMU 2027 & More Details',
       aboutScript: 'About Us',
-      aboutHeading: 'About IOMU 2027 — Know More About Our Grand Event',
-      aboutBody: 'Hosted at Hotel Alila Solo on May 7–9, 2027, the 19th Indonesian Occupational Medicine Updates (IOMU 2027) is organized by PERDOKI / IOMA to translate global occupational medicine evidence into local workplace impact.',
-      aboutSoloTitle: 'Surakarta Heritage & Interactive 3D Landmarks',
+      aboutHeading: 'ABOUT IOMU 2027',
+      aboutDesc: 'Discover the mission, scientific collaborations, Surakarta heritage setting, and target disciplines behind the 19th Indonesian Occupational Medicine Updates.',
+      aboutEventTitle: 'The 19th Indonesian Occupational Medicine Updates (IOMU XIX)',
+      aboutEventOrg: 'Organized by PERDOKI (Indonesian Occupational Medicine Association / IOMA)',
+      aboutEventDateLoc: 'May 7–9, 2027 · Hotel Alila Solo, Surakarta, Central Java',
+      aboutIntroPara: 'The 19th Indonesian Occupational Medicine Updates 2027 (IOMU 2027) is an upcoming scientific meeting organized by PERDOKI (Perhimpunan Dokter Spesialis Kedokteran Okupasi Indonesia) or IOMA. Hosted at Hotel Alila Solo on May 7–9, 2027, IOMU brings together clinicians, researchers, and workplace health leaders.',
+      aboutCollabLead: 'Guided by the theme “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” our key organizational pillars cover:',
+      aboutBullets: [
+        'Translating global occupational health evidence into practical local workplace action',
+        'Addressing climate change, the green transition, digitalization, AI, metabolic & mental health',
+        'Integrated worker health programs: medical screening, fitness for work, rehabilitation & fatigue management',
+        'International scientific collaborations with the ILO, ICOH, and IOMSC',
+        'Warm Javanese cultural hospitality in Surakarta — “The Spirit of Java”',
+      ],
+      aboutPointerPara: 'Click the button on the right to register or explore each category under More Details to open the detailed information popup.',
+      aboutCtaHero: 'Register Here',
+      aboutMoreGrand: 'Know More About Our Grand Event',
+      aboutMoreGrandSub: 'Introduction, Point A & Point B Objectives',
+      aboutMoreAudience: 'Target Participants & Partners',
+      aboutMoreAudienceSub: 'Disciplines, ILO, ICOH & IOMSC Collaborations',
+      aboutMoreSolo: 'Surakarta Heritage & 3D Landmarks',
+      aboutMoreSoloSub: 'Host City Story & Interactive 3D Landmarks',
+      aboutMoreSponsors: 'Our Esteemed Sponsors & Contacts',
+      aboutMoreSponsorsSub: 'Sponsorship Slots & Committee Contact Info',
+      aboutSoloTitle: 'Explore Solo Interactive 3D Landmarks',
       aboutSoloBody: 'Travel along a stylized 3D silhouette corridor inspired by Surakarta (Solo) — a Javanese royal city renowned for living batik heritage, timeless pendopo architecture, and warm scholarly hospitality.',
-      aboutSidebarPhotoBadge: 'May 7–9, 2027 · Hotel Alila Solo',
-      aboutSidebarProgramCta: 'Explore Program & Workshops',
-      aboutMenuSolo: 'Explore Solo',
-      aboutMenuContact: 'Contact & Registration',
-      aboutLandmarksTitle: 'Interactive Solo Landmarks (Stylized 3D Interpretations)',
+      aboutLandmarksTitle: 'Explore Interactive Solo 3D Landmarks',
       grandEventScript: 'Grand Event',
       grandEventHeading: 'KNOW MORE ABOUT OUR GRAND EVENT',
       confPhotoBadge: 'Community in Heritage Attire',
@@ -277,17 +295,35 @@
       quickLinks: 'Tautan Cepat',
       otherPages: 'Halaman Lainnya',
       followUs: 'Ikuti Kami',
-      aboutTag: '02 / 08 · Tentang IOMU 2027 — Surakarta',
+      aboutTag: '02 / 08 · Tentang IOMU 2027 & Detail Lengkap',
       aboutScript: 'Tentang Kami',
-      aboutHeading: 'Tentang IOMU 2027 — Kenali Acara Akbar Kami',
-      aboutBody: 'Bertempat di Hotel Alila Solo pada 7–9 Mei 2027, Indonesian Occupational Medicine Updates ke-19 (IOMU 2027) diselenggarakan oleh PERDOKI / IOMA untuk menerjemahkan bukti ilmiah global menjadi dampak nyata di tempat kerja Indonesia.',
-      aboutSoloTitle: 'Warisan Budaya Surakarta & Landmark 3D Interaktif',
-      aboutSoloBody: 'Telusuri koridor siluet 3D bergaya arsitektur Surakarta (Solo) — kota budaya Jawa yang terkenal dengan warisan batik, pendopo anggun, dan keramahtamahan ilmiah.',
-      aboutSidebarPhotoBadge: '7–9 Mei 2027 · Hotel Alila Solo',
-      aboutSidebarProgramCta: 'Jelajahi Program & Workshop',
-      aboutMenuSolo: 'Jelajah Solo',
-      aboutMenuContact: 'Kontak & Registrasi',
-      aboutLandmarksTitle: 'Landmark Solo Interaktif (Interpretasi Siluet 3D)',
+      aboutHeading: 'ABOUT IOMU 2027',
+      aboutDesc: 'Pelajari misi, kolaborasi ilmiah internasional, nuansa kota pusaka Surakarta, serta cakupan peserta IOMU ke-19.',
+      aboutEventTitle: 'Indonesian Occupational Medicine Updates ke-19 (IOMU XIX)',
+      aboutEventOrg: 'Diselenggarakan oleh PERDOKI (Perhimpunan Dokter Spesialis Kedokteran Okupasi Indonesia / IOMA)',
+      aboutEventDateLoc: '7–9 Mei 2027 · Hotel Alila Solo, Surakarta, Jawa Tengah',
+      aboutIntroPara: 'The 19th Indonesian Occupational Medicine Updates 2027 (IOMU 2027) adalah pertemuan ilmiah yang diselenggarakan oleh PERDOKI (IOMA) di Hotel Alila Solo pada 7–9 Mei 2027, mempertemukan dokter spesialis okupasi, akademisi, dan praktisi kesehatan kerja.',
+      aboutCollabLead: 'Mengusung tema “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” fokus utama acara ini meliputi:',
+      aboutBullets: [
+        'Menerjemahkan bukti ilmiah kedokteran okupasi global menjadi aksi nyata di tempat kerja lokal',
+        'Adaptasi perubahan iklim, transisi hijau, digitalisasi & AI, serta tantangan kesehatan metabolik dan mental',
+        'Program kesehatan pekerja terintegrasi: skrining medis, kelaikan kerja, rehabilitasi & manajemen kelelahan',
+        'Kolaborasi ilmiah internasional bersama organisasi terkemuka seperti ILO, ICOH, dan IOMSC',
+        'Keramahtamahan budaya Jawa di Surakarta — “The Spirit of Java”',
+      ],
+      aboutPointerPara: 'Klik tombol pendaftaran di samping atau pilih setiap menu di kotak More Details untuk membuka popup informasi lengkap.',
+      aboutCtaHero: 'Daftar Sekarang',
+      aboutMoreGrand: 'Know More About Our Grand Event',
+      aboutMoreGrandSub: 'Pengantar, Poin A & Poin B Fokus Acara',
+      aboutMoreAudience: 'Target Participants & Partners',
+      aboutMoreAudienceSub: 'Sasaran Profesi, ILO, ICOH & Mitra IOMSC',
+      aboutMoreSolo: 'Surakarta Heritage & 3D Landmarks',
+      aboutMoreSoloSub: 'Cerita Kota Solo & Landmark 3D Interaktif',
+      aboutMoreSponsors: 'Our Esteemed Sponsors & Contacts',
+      aboutMoreSponsorsSub: 'Slot Sponsor & Narahubung Panitia',
+      aboutSoloTitle: 'Jelajahi Landmark 3D Interaktif Solo',
+      aboutSoloBody: 'Telusuri koridor siluet 3D bertema Surakarta (Solo) — kota budaya Jawa yang terkenal dengan warisan batik, pendopo anggun, dan keramahtamahan ilmiah.',
+      aboutLandmarksTitle: 'Jelajahi Landmark 3D Interaktif Solo',
       grandEventScript: 'Acara Utama',
       grandEventHeading: 'KNOW MORE ABOUT OUR GRAND EVENT',
       confPhotoBadge: 'Komunitas dalam Busana Adat',
@@ -3137,6 +3173,171 @@
     });
   }
 
+  function openAboutDetailModal(tabKey = 'grand-event') {
+    ensureWorkshopStyles();
+    const modal = document.getElementById('iomu-about-detail-modal');
+    if (!modal) return;
+    const isId = state.lang === 'id';
+    const soloIntroLandmarks = EVENT_DATA.landmarks.filter((l) => l.chapterId === 'about');
+    const tabs = [
+      { id: 'grand-event', label: t('aboutMoreGrand') },
+      { id: 'audience', label: t('aboutMoreAudience') },
+      { id: 'solo', label: t('aboutMoreSolo') },
+      { id: 'sponsors', label: t('aboutMoreSponsors') },
+    ];
+    const current = tabs.some((tb) => tb.id === tabKey) ? tabKey : 'grand-event';
+
+    let bodyHtml = '';
+    if (current === 'grand-event') {
+      bodyHtml = `
+        <div class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            ${EVENT_DATA.grandEventSections
+              .map(
+                (item) => `
+              <article class="rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">${L(item.subtitle)}</span>
+                <h3 class="mt-1 font-display text-base font-extrabold text-keraton">${L(item.title)}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-emerald">${L(item.description)}</p>
+              </article>`
+              )
+              .join('')}
+          </div>
+        </div>`;
+    } else if (current === 'audience') {
+      const targetGroups = isId
+        ? [
+            'Dokter Spesialis Kedokteran Okupasi (Sp.Ok) & Spesialis Terkait',
+            'Peserta Program Pendidikan Dokter Spesialis Okupasi (PPDS)',
+            'Mahasiswa Magister Kedokteran Kerja (MKK), K3 (MKKK) & IKM (MPH)',
+            'Dokter Perusahaan & Dokter Layanan Primer',
+            'Perawat & Paramedis Kesehatan Kerja',
+            'Praktisi K3, Higiene Industri, HR & HSE dari Berbagai Industri',
+          ]
+        : [
+            'Occupational Medicine Specialists (Sp.Ok) & Allied Medical Specialists',
+            'Residents of the Occupational Medicine Specialist Program (PPDS)',
+            'Graduate Students in MKK, MKKK (OHS), and Public Health (MPH)',
+            'Company Physicians & Primary Care Doctors',
+            'Occupational Health Nurses & Workplace Paramedics',
+            'OHS, Industrial Hygiene, HR & HSE Professionals across Industries',
+          ];
+      bodyHtml = `
+        <div class="space-y-5">
+          <div>
+            <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
+              ${isId ? 'Peserta & Mitra Internasional' : 'Target Disciplines & International Partners'}
+            </span>
+            <h3 class="mt-2 font-display text-xl font-extrabold text-keraton">
+              ${isId ? 'Siapa yang Dirancang Mengikuti IOMU 2027?' : 'Who Should Attend & Global Collaborations'}
+            </h3>
+          </div>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            ${targetGroups.map((g, idx) => `<div class="rounded-xl border border-kawung-gold/45 bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-keraton"><span class="mr-2 font-bold text-dark-gold">${pad2(idx + 1)}.</span>${g}</div>`).join('')}
+          </div>
+          <div class="rounded-2xl border border-kawung-gold/60 bg-keraton p-5 text-ivory">
+            <p class="font-display text-xs font-extrabold uppercase tracking-wider text-kawung-gold">${t('associatesTitle')}</p>
+            <div class="mt-3 flex flex-wrap gap-2.5">
+              ${EVENT_DATA.associates.map((a) => `<span class="rounded-full border border-kawung-gold/65 bg-emerald/80 px-4 py-1.5 text-xs font-bold text-ivory">${a.name} — <span class="font-normal text-light-gold">${a.full}</span></span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    } else if (current === 'solo') {
+      bodyHtml = `
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-kawung-gold/65 bg-keraton p-5 text-ivory iomu-kawung-accent">
+            <h3 class="font-display text-lg font-extrabold text-kawung-gold">${t('aboutSoloTitle')}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-ivory/90 sm:text-sm">${t('aboutSoloBody')}</p>
+          </div>
+          <div>
+            <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('aboutLandmarksTitle')}</h4>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              ${soloIntroLandmarks
+                .map(
+                  (lm) => `
+                <button type="button" data-modal-select-landmark="${lm.id}" class="rounded-2xl border border-kawung-gold/60 bg-white/90 p-4 text-left text-keraton shadow-sm transition hover:border-keraton hover:bg-white">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-dark-gold">📍 ${L(lm.category)}</span>
+                  <h5 class="mt-1 font-display text-sm font-extrabold text-keraton">${lm.name}</h5>
+                  <p class="mt-1 text-xs leading-relaxed text-emerald">${L(lm.culturalHighlight)}</p>
+                </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>`;
+    } else {
+      bodyHtml = `
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-kawung-gold/60 bg-white/90 p-5 text-center text-keraton shadow-sm">
+            <h3 class="font-display text-base font-extrabold uppercase tracking-wider text-keraton">${t('sponsorsTitle')}</h3>
+            <p class="mt-1 text-xs text-dark-gold">${t('sponsorsSub')}</p>
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-5 text-xs font-bold text-emerald">Sponsor Slot 01</div>
+              <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-5 text-xs font-bold text-emerald">Sponsor Slot 02</div>
+              <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-5 text-xs font-bold text-emerald">Sponsor Slot 03</div>
+              <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-5 text-xs font-bold text-emerald">Sponsor Slot 04</div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-kawung-gold/60 bg-keraton p-5 text-ivory">
+            <h4 class="font-display text-sm font-extrabold uppercase tracking-wider text-kawung-gold">${t('contactHeading')}</h4>
+            <p class="mt-1 text-xs text-ivory/85">${t('contactSub')}</p>
+            <div class="mt-3 space-y-1.5 text-xs">
+              ${EVENT_DATA.contacts.map((c) => `<p class="font-semibold text-light-gold">📞 ${c.name}: <a href="${c.wa}" target="_blank" rel="noreferrer" class="underline hover:text-ivory">${c.phone}</a></p>`).join('')}
+              <p class="font-semibold text-ivory/90">✉ <a href="mailto:${EVENT_DATA.email}" class="underline hover:text-kawung-gold">${EVENT_DATA.email}</a></p>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    modal.innerHTML = `
+      <div class="iomu-modal-zoom relative flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-2 border-kawung-gold bg-ivory text-keraton shadow-keraton" style="max-height:88vh;">
+        <div class="shrink-0 bg-keraton px-5 py-4 text-ivory sm:px-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-kawung-gold">ABOUT IOMU 2027 · MORE DETAILS</span>
+              <h2 class="mt-0.5 font-display text-base font-extrabold text-ivory sm:text-xl">${tabs.find((tb) => tb.id === current).label}</h2>
+            </div>
+            <button id="iomu-about-modal-close" type="button" class="rounded-full border border-kawung-gold/60 bg-emerald/80 px-3 py-1 text-xs font-bold text-ivory transition hover:bg-kawung-gold hover:text-keraton">✕</button>
+          </div>
+          <div class="iomu-prog-modal-tabs">
+            ${tabs.map((tb) => `<button type="button" data-about-modal-tab="${tb.id}" class="iomu-prog-tab${tb.id === current ? ' is-active' : ''}">${tb.label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="overflow-y-auto p-5 sm:p-7">${bodyHtml}</div>
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
+          <button id="iomu-about-modal-prog" type="button" class="rounded-full border border-keraton/40 bg-white px-4 py-2 font-display text-xs font-bold text-keraton hover:border-keraton hover:bg-ivory">${t('wsScript')} ↓</button>
+          <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
+        </div>
+      </div>`;
+
+    modal.classList.remove('hidden');
+    const closeBtn = document.getElementById('iomu-about-modal-close');
+    if (closeBtn) closeBtn.onclick = () => modal.classList.add('hidden');
+    modal.onclick = (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    };
+    const progBtn = document.getElementById('iomu-about-modal-prog');
+    if (progBtn) {
+      progBtn.onclick = () => {
+        modal.classList.add('hidden');
+        navigateToChapter('workshops');
+      };
+    }
+    modal.querySelectorAll('[data-about-modal-tab]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => openAboutDetailModal(tabBtn.getAttribute('data-about-modal-tab')));
+    });
+    modal.querySelectorAll('[data-modal-select-landmark]').forEach((lmBtn) => {
+      lmBtn.addEventListener('click', () => {
+        const id = lmBtn.getAttribute('data-modal-select-landmark');
+        const found = EVENT_DATA.landmarks.find((l) => l.id === id);
+        if (found) {
+          modal.classList.add('hidden');
+          selectWorldItem({ type: 'landmark', data: found });
+        }
+      });
+    });
+  }
+
   function openProgramDetailModal(tabKey = 'conference') {
     ensureWorkshopStyles();
     const modal = document.getElementById('iomu-program-detail-modal');
@@ -3921,92 +4122,95 @@
             </div>
           </section>
 
-          <!-- SCENE 02 — ABOUT US (2-COLUMN LAYOUT MATCHING PROGRAM) -->
+          <!-- SCENE 02 — ABOUT US (MATCHING iomu.perdoki.or.id/program/ LAYOUT + MORE DETAILS POPUP) -->
           <section id="about" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
-              <div class="border-b border-kawung-gold/40 pb-6">
+              <!-- Centered Title Strip matching reference layout -->
+              <div class="border-b border-kawung-gold/40 pb-6 text-center">
                 <span class="iomu-fly-up block font-script text-3xl text-dark-gold" style="--fly-i:0">${t('aboutScript')}</span>
                 <p class="iomu-fly-up font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold" style="--fly-i:1">${t('aboutTag')}</p>
-                <h2 class="iomu-fly-up mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl" style="--fly-i:2">${t('aboutHeading')}</h2>
-                <p class="iomu-fly-up mt-2 max-w-3xl text-xs leading-relaxed text-emerald sm:text-sm" style="--fly-i:3">${t('aboutBody')}</p>
+                <h2 class="iomu-fly-up mt-1 font-display text-2xl font-extrabold uppercase tracking-wide text-keraton sm:text-4xl" style="--fly-i:2">${t('aboutHeading')}</h2>
+                <p class="iomu-fly-up mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-emerald sm:text-sm" style="--fly-i:3">${t('aboutDesc')}</p>
               </div>
 
-              <div class="mt-8 grid gap-8 lg:grid-cols-12">
-                <!-- Left 8 Columns: About IOMU 2027 Grand Event + Solo 3D Landmarks + Sponsors -->
-                <div class="lg:col-span-8 space-y-6">
-                  <div class="grid gap-4 sm:grid-cols-2">
-                    ${EVENT_DATA.grandEventSections
+              <!-- 2-Column Layout: Left Introduction & Community Photo, Right Floating Register + More Details Card -->
+              <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="iomu-fly-left space-y-0.5 text-sm font-extrabold text-keraton sm:text-base" style="--fly-i:1">
+                    <p>${t('aboutEventTitle')}</p>
+                    <p class="text-emerald">${t('aboutEventOrg')}</p>
+                    <p class="text-dark-gold">${t('aboutEventDateLoc')}</p>
+                  </div>
+
+                  <p class="iomu-fly-left text-xs leading-relaxed text-keraton sm:text-sm" style="--fly-i:2">
+                    ${t('aboutIntroPara')}
+                  </p>
+
+                  <p class="iomu-fly-left text-xs font-semibold leading-relaxed text-emerald sm:text-sm" style="--fly-i:3">
+                    ${t('aboutCollabLead')}
+                  </p>
+
+                  <ul class="space-y-1.5 pl-5 text-xs font-semibold text-keraton list-disc sm:text-sm">
+                    ${t('aboutBullets')
                       .map(
-                        (item, idx) => `
-                      <article class="iomu-fly-left rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm" style="--fly-i:${idx + 2}">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">${L(item.subtitle)}</span>
-                        <h3 class="mt-1 font-display text-base font-extrabold text-keraton">${L(item.title)}</h3>
-                        <p class="mt-2 text-xs leading-relaxed text-emerald">${L(item.description)}</p>
-                      </article>`
+                        (item, idx) => `<li class="iomu-fly-left" style="--fly-i:${Math.min(idx + 4, 10)}">${item}</li>`
                       )
                       .join('')}
-                  </div>
+                  </ul>
 
-                  <!-- Heritage City & Interactive Solo 3D Landmarks -->
-                  <div class="iomu-fly-up rounded-2xl border border-kawung-gold/65 bg-keraton p-5 text-ivory shadow-sm iomu-kawung-accent sm:p-6" style="--fly-i:6">
-                    <h3 class="font-display text-base font-extrabold text-kawung-gold sm:text-lg">${t('aboutSoloTitle')}</h3>
-                    <p class="mt-1.5 text-xs leading-relaxed text-ivory/90 sm:text-sm">${t('aboutSoloBody')}</p>
-                    <p class="mt-4 font-display text-[11px] font-bold uppercase tracking-wider text-light-gold">${t('aboutLandmarksTitle')}</p>
-                    <div class="mt-2.5 flex flex-wrap gap-2">
-                      ${soloIntroLandmarks.map((lm) => `<button type="button" data-select-landmark="${lm.id}" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-emerald/75 px-3.5 py-1.5 text-xs font-semibold text-ivory transition hover:bg-kawung-gold hover:text-keraton">📍 ${lm.name}</button>`).join('')}
-                    </div>
-                  </div>
+                  <p class="iomu-fly-left text-xs leading-relaxed text-emerald sm:text-sm" style="--fly-i:9">
+                    ${t('aboutPointerPara')}
+                  </p>
 
-                  <!-- Our Esteemed Sponsors -->
-                  <div class="rounded-2xl border border-kawung-gold/60 bg-white/85 p-5 text-center text-keraton shadow-sm">
-                    <h3 class="font-display text-sm font-extrabold uppercase tracking-wider text-keraton">${t('sponsorsTitle')}</h3>
-                    <p class="mt-1 text-xs text-dark-gold">${t('sponsorsSub')}</p>
-                    <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-4 text-[11px] font-bold text-emerald">Sponsor Slot 01</div>
-                      <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-4 text-[11px] font-bold text-emerald">Sponsor Slot 02</div>
-                      <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-4 text-[11px] font-bold text-emerald">Sponsor Slot 03</div>
-                      <div class="rounded-xl border border-dashed border-kawung-gold/70 bg-ivory/60 py-4 text-[11px] font-bold text-emerald">Sponsor Slot 04</div>
-                    </div>
+                  <div class="iomu-fly-up pt-2" style="--fly-i:10">
+                    <figure class="overflow-hidden rounded-2xl border-2 border-kawung-gold/65 bg-keraton shadow-md">
+                      <img src="${ASSETS.delegates2026OverlayPhoto}" alt="Occupational medicine delegates at IOMU" class="h-56 w-full object-cover sm:h-64" />
+                    </figure>
                   </div>
                 </div>
 
-                <!-- Right 4 Columns: Community Preview, Registration CTAs & MENU -->
-                <aside class="lg:col-span-4 space-y-5 iomu-fly-right" style="--fly-i:3">
-                  <div class="iomu-ws-side-card">
-                    <div class="iomu-ws-photo-wrap">
-                      <img src="${ASSETS.delegates2026OverlayPhoto}" alt="Occupational medicine delegates at IOMU" />
-                      <span class="iomu-ws-photo-badge">${t('aboutSidebarPhotoBadge')}</span>
-                    </div>
-                    <p class="mt-3 font-display text-xs font-extrabold text-keraton">${EVENT_DATA.fullName}</p>
-                    <p class="mt-1 text-[11px] leading-relaxed text-emerald">${t('confPhotoNote')}</p>
+                <!-- Right Column: Vertically Centered White Floating Card (CTA + MORE DETAILS list) -->
+                <aside class="lg:col-span-5">
+                  <div class="iomu-ws-side-card iomu-fly-right" style="--fly-i:3">
                     <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-side-btn-primary">
-                      ${t('wsSidebarRegister')} ↗
+                      ${t('aboutCtaHero')} ↗
                     </a>
-                    <button type="button" data-scroll-target="workshops" class="iomu-ws-side-btn-secondary">
-                      ${t('aboutSidebarProgramCta')}
-                    </button>
-                  </div>
 
-                  <div class="iomu-ws-menu-box">
-                    <div class="iomu-ws-menu-head">${t('wsSidebarMenuTitle')}</div>
-                    <nav class="iomu-ws-menu-list" aria-label="About Us Navigation">
+                    <p class="iomu-prog-more-title">${t('wsMoreDetailsTitle')}</p>
+                    <div class="iomu-prog-more-list">
                       ${[
-                        { id: 'home', label: t('wsMenuBackHome') },
-                        { id: 'workshops', label: t('aboutSidebarProgramCta') },
-                        { id: 'speakers', label: t('wsMenuSpeakers') },
-                        { id: 'program', label: t('wsMenuSchedule') },
-                        { id: 'gallery', label: t('wsMenuGallery') },
-                        { id: 'explore-solo', label: t('aboutMenuSolo') },
-                        { id: 'accommodation', label: t('wsMenuAccommodation') },
-                        { id: 'registration', label: t('aboutMenuContact') },
+                        { key: 'grand-event', title: t('aboutMoreGrand'), sub: t('aboutMoreGrandSub') },
+                        { key: 'audience', title: t('aboutMoreAudience'), sub: t('aboutMoreAudienceSub') },
+                        { key: 'solo', title: t('aboutMoreSolo'), sub: t('aboutMoreSoloSub') },
+                        { key: 'sponsors', title: t('aboutMoreSponsors'), sub: t('aboutMoreSponsorsSub') },
                       ]
                         .map(
-                          (item) => `<button type="button" data-ws-menu-nav="${item.id}" class="iomu-ws-menu-link"><span>${item.label}</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+                          (item, idx) => `
+                        <button type="button" data-open-about-detail="${item.key}" class="iomu-prog-more-btn iomu-fly-right" style="--fly-i:${idx + 4}">
+                          <span class="iomu-prog-more-left">
+                            <span class="iomu-prog-more-icon" aria-hidden="true">
+                              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span>
+                              <span class="iomu-prog-more-name">${item.title}</span>
+                              <span class="iomu-prog-more-sub">${item.sub}</span>
+                            </span>
+                          </span>
+                          <span class="iomu-prog-more-pill">${t('wsClickInspect')}</span>
+                        </button>`
                         )
                         .join('')}
-                    </nav>
+                    </div>
                   </div>
                 </aside>
+              </div>
+
+              <!-- Compact Interactive Solo 3D Landmarks Strip -->
+              <div class="mt-8 border-t border-kawung-gold/35 pt-3">
+                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('aboutLandmarksTitle')}</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  ${soloIntroLandmarks.map((lm) => `<button type="button" data-select-landmark="${lm.id}" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/65 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-keraton shadow-sm transition hover:border-keraton hover:bg-kawung-gold">📍 ${lm.name}</button>`).join('')}
+                </div>
               </div>
             </div>
           </section>
@@ -4404,6 +4608,8 @@ ${arcRowHtml('sem')}
 
       <div id="iomu-gallery-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/85 p-3 sm:p-6 backdrop-blur-sm"></div>
 
+      <div id="iomu-about-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-3 sm:p-6 backdrop-blur-sm"></div>
+
       <div id="iomu-program-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-3 sm:p-6 backdrop-blur-sm"></div>
 
       <div id="iomu-policy-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm">
@@ -4550,6 +4756,12 @@ ${arcRowHtml('sem')}
     if (wsRundownBtn) {
       wsRundownBtn.addEventListener('click', () => navigateToChapter('program'));
     }
+
+    document.querySelectorAll('[data-open-about-detail]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openAboutDetailModal(btn.getAttribute('data-open-about-detail') || 'grand-event');
+      });
+    });
 
     document.querySelectorAll('[data-open-program-detail]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4785,6 +4997,8 @@ ${arcRowHtml('sem')}
       if (pol) pol.classList.add('hidden');
       const gal = document.getElementById('iomu-gallery-modal');
       if (gal) gal.classList.add('hidden');
+      const aboutModal = document.getElementById('iomu-about-detail-modal');
+      if (aboutModal) aboutModal.classList.add('hidden');
       const progModal = document.getElementById('iomu-program-detail-modal');
       if (progModal) progModal.classList.add('hidden');
     }
