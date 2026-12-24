@@ -4514,13 +4514,13 @@ ${arcRowHtml('sem')}
 
                     <div class="iomu-cf-divider"></div>
                     <div class="flex items-center gap-3">
-                      <a href="${EVENT_DATA.socials.instagram}" target="_blank" rel="noreferrer" aria-label="Instagram" class="iomu-cf-social">
+                      <a href="https://instagram.com/iomu.official" target="_blank" rel="noreferrer" aria-label="Instagram @iomu.official" title="Instagram: @iomu.official" class="iomu-cf-social">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                       </a>
-                      <a href="https://id.linkedin.com/in/iomuperdoki" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="iomu-cf-social">
+                      <a href="https://id.linkedin.com/in/iomuperdoki" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn: IOMU PERDOKI" class="iomu-cf-social">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                       </a>
-                      <a href="${EVENT_DATA.socials.youtube}" target="_blank" rel="noreferrer" aria-label="YouTube" class="iomu-cf-social">
+                      <a href="https://www.youtube.com/@perdoki" target="_blank" rel="noreferrer" aria-label="YouTube Perdoki Pusat" title="YouTube: Perdoki Pusat" class="iomu-cf-social">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
                       </a>
                     </div>
@@ -4587,7 +4587,7 @@ ${arcRowHtml('sem')}
                 <a href="https://www.youtube.com/@perdoki" target="_blank" rel="noreferrer" aria-label="YouTube Perdoki Pusat" title="YouTube: Perdoki Pusat" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
                   <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
                 </a>
-                <a href="https://iomu.perdoki.or.id" target="_blank" rel="noreferrer" aria-label="Website iomu.perdoki.or.id" title="Website: iomu.perdoki.or.id" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
+                <a href="#home" data-scroll-target="home" aria-label="IOMU 2027 Website Home" title="IOMU 2027 — Home" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-kawung-gold/70 bg-white text-keraton shadow-sm transition hover:bg-keraton hover:text-kawung-gold">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 </a>
               </div>
