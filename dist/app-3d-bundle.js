@@ -1013,7 +1013,8 @@
           'Akses langsung boulevard utama (±15–20 menit dari Bandara Adi Soemarmo)',
         ],
       },
-      bookingStatus: { en: 'Official Conference Venue · Delegate Room Block Rates Coming Soon', id: 'Venue Resmi Acara · Tarif Khusus Delegasi Segera Diumumkan' },
+      bookingStatus: { en: 'Official Conference Venue · Delegate Room Block Rates Available', id: 'Venue Resmi Acara · Reservasi Kamar Delegasi Tersedia' },
+      bookingUrl: 'https://event.perdoki.or.id/events/show/a3897522-8a63-47dc-bd5d-abf0a75e5cf7',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Alila+Solo',
       position: [-8.5, 0, -236],
       cameraFocusPos: [-1.5, 5.2, -225],
@@ -1073,6 +1074,7 @@
             'Memperkuat proses pengambilan keputusan yang memadukan efisiensi teknologi dengan keahlian medis manusia',
           ],
         },
+        registerUrl: 'https://event.perdoki.or.id/events/show/a388a715-d7c6-40bc-8418-f45ab444d3b3',
         ctaLabel: { en: 'Register Conference + Workshop 1', id: 'Daftar Konferensi + Workshop 1' },
       },
       {
@@ -1099,6 +1101,7 @@
             'Memperkuat peran dalam memberikan saran kepada pembuat kebijakan dan pimpinan perusahaan terkait pembangunan berkelanjutan',
           ],
         },
+        registerUrl: 'https://event.perdoki.or.id/events/show/a38917cd-7155-4bc8-9916-9668d224d5dc',
         ctaLabel: { en: 'Register Conference + Workshop 2', id: 'Daftar Konferensi + Workshop 2' },
       },
       {
@@ -1125,6 +1128,7 @@
             'Mengembangkan intervensi administratif dan rekayasa praktis untuk mengoptimalkan pemulihan dan keselamatan kerja',
           ],
         },
+        registerUrl: 'https://event.perdoki.or.id/events/show/a3892099-b7bd-43fe-ba1f-205cfc478195',
         ctaLabel: { en: 'Register Conference + Workshop 3', id: 'Daftar Konferensi + Workshop 3' },
       },
       {
@@ -1151,6 +1155,7 @@
             'Menyusun rencana kelaikan kerja (fitness-for-work) dan kembali bekerja (return-to-work) yang efektif bagi pekerja dalam pemulihan WRMSDs',
           ],
         },
+        registerUrl: 'https://event.perdoki.or.id/events/show/a38922b7-2cbf-4d21-b511-17bf1ebe86d5',
         ctaLabel: { en: 'Register Conference + Workshop 4', id: 'Daftar Konferensi + Workshop 4' },
       },
       {
@@ -1177,6 +1182,7 @@
             'Memperkuat konsistensi, kekuatan argumen, dan ketepatan ilmiah dalam evaluasi serta laporan penyakit akibat kerja',
           ],
         },
+        registerUrl: 'https://event.perdoki.or.id/events/show/a3893356-2acc-49e4-bbf2-42da34e8b09d',
         ctaLabel: { en: 'Register Conference + Workshop 5 (Sp.Ok Only)', id: 'Daftar Konferensi + Workshop 5 (Khusus Sp.Ok)' },
       },
     ],
@@ -1765,7 +1771,10 @@
         <div class="rounded-2xl border border-kawung-gold/50 bg-keraton/88 backdrop-blur-sm iomu-kawung-accent p-4 text-ivory"><p class="font-display text-xs font-bold uppercase tracking-wider text-light-gold">${L(data.distanceFromAlila)}</p><p class="mt-2 text-xs leading-relaxed text-ivory/90">${data.address}</p></div>
         <p class="leading-relaxed text-keraton">${L(data.summary)}</p>
         <div class="rounded-2xl border border-kawung-gold/45 bg-white/85 p-4"><p class="font-display text-xs font-bold uppercase tracking-wider text-dark-gold">${t('highlightsTitle')}</p><ul class="mt-2 space-y-1.5 text-xs text-emerald list-disc list-inside">${L(data.highlights).map((h) => `<li>${h}</li>`).join('')}</ul><p class="mt-3 border-t border-kawung-gold/30 pt-2 text-[11px] font-semibold text-dark-gold">${L(data.bookingStatus)}</p></div>
-        <a href="${data.mapUrl}" target="_blank" rel="noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-keraton px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald">${t('viewGoogleMaps')} ↗</a>
+        <div class="grid gap-2 sm:grid-cols-2">
+          ${data.bookingUrl ? `<a href="${data.bookingUrl}" target="_blank" rel="noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-kawung-gold px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-keraton hover:bg-light-gold">${state.lang === 'id' ? 'Reservasi Kamar' : 'Book Room'} ↗</a>` : ''}
+          <a href="${data.mapUrl}" target="_blank" rel="noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-keraton px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald">${t('viewGoogleMaps')} ↗</a>
+        </div>
       `;
     } else if (kind === 'pavilion') {
       badge = L(data.tagline);
@@ -2863,7 +2872,7 @@
                     ${L(ws.participantsWill).map((pt) => `<li>${pt}</li>`).join('')}
                   </ul>
                   <hr class="iomu-ws-divider" />
-                  <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-cta">${L(ws.ctaLabel)} ↗</a>
+                  <a href="${ws.registerUrl || EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-cta">${L(ws.ctaLabel)} ↗</a>
                 </div>`
               : ''
           }
@@ -3013,7 +3022,7 @@
         <div class="overflow-y-auto p-5 sm:p-7">${bodyHtml}</div>
         <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
           <button id="iomu-about-modal-prog" type="button" class="rounded-full border border-keraton/40 bg-white px-4 py-2 font-display text-xs font-bold text-keraton hover:border-keraton hover:bg-ivory">${t('wsScript')} ↓</button>
-          <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
+          <a href="${current === 'conference' ? conferenceRegisterUrl : EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
         </div>
       </div>`;
 
@@ -3059,34 +3068,37 @@
     ];
     const current = tabs.some((tb) => tb.id === tabKey) ? tabKey : 'conference';
 
+    const conferenceRegisterUrl = 'https://event.perdoki.or.id/events/show/a388a572-c85b-490f-a9ec-0504ad713c00';
     const symposiumTopics = isId
       ? [
-          'Sistem Kesehatan Kerja & Kebijakan Nasional',
-          'Kelaikan Kerja (Fitness for Work) & Kembali Bekerja',
-          'Adaptasi Iklim, Tekanan Panas & Transisi Hijau',
-          'Penyakit Metabolik & Kesehatan Kardiometabolik Pekerja',
-          'Risiko Psikososial, Burnout & Kesehatan Mental',
-          'Digitalisasi, Analitik & AI dalam Kedokteran Okupasi',
-          'Manajemen Kelelahan & Performa Manusia',
-          'Penegakan Diagnosis Penyakit Akibat Kerja (PAK)',
-          'Ergonomi Klinis & Gangguan Muskuloskeletal',
-          'Kesehatan Kerja Sektor Konstruksi, Transportasi & Logistik',
-          'Kesehatan Kerja Pertambangan, Migas & Energi',
-          'Sektor Pertanian & Pekerja Sektor Informal',
+          'Menjembatani Standar Kesehatan Kerja Global dengan Regulasi dan Praktik Tempat Kerja Lokal',
+          'Human-in-the-Loop AI: Mengintegrasikan Teknologi dan Penilaian Klinis secara Aman',
+          'Penilaian Dampak Kesehatan (HIA) Lanjut untuk Keberlanjutan Industri dan Masyarakat',
+          'Sistem Manajemen Risiko Kelelahan (FRMS) untuk Industri Berisiko Tinggi dan Kerja Shift',
+          'Pencegahan, Pengendalian Ergonomi, dan Strategi Return-to-Work untuk Gangguan Muskuloskeletal Akibat Kerja (WRMSDs)',
+          'Penalaran Etiologis: Meminimalkan Bias Kognitif dan Noise dalam Diagnosis Penyakit Akibat Kerja',
+          'Bahaya Kimia, Fisik, dan Biologis Baru pada Proses Industri Modern',
+          'Manajemen Risiko Psikososial, Pencegahan Burnout, dan Ketahanan Kesehatan Mental',
+          'Inovasi dalam Surveilans Kesehatan Kerja, Biomarker, dan Deteksi Dini',
+          'Kelaikan Kerja (Fitness-for-Work) dan Manajemen Disabilitas pada Tenaga Kerja yang Menua dan Beragam',
+          'Adaptasi Perubahan Iklim dan Manajemen Tekanan Panas bagi Pekerja Luar Ruang dan Industri',
+          'Memperkuat Kolaborasi antara Dokter Kesehatan Kerja, Tim K3 (HSE), dan Manajemen',
+          'Dan berbagai topik lainnya',
         ]
       : [
-          'Occupational Health Systems & National Policy',
-          'Fitness for Work, Rehabilitation & Inclusive Employment',
-          'Climate Adaptation, Heat Stress & the Green Transition',
-          'Metabolic & Cardiometabolic Health in the Workforce',
-          'Psychosocial Risks, Burnout & Workplace Mental Health',
-          'Digitalization, Analytics & AI in Occupational Medicine',
-          'Fatigue Risk Management & Human Performance',
-          'Occupational Disease Recognition & Etiologic Reasoning',
-          'Clinical Ergonomics & Musculoskeletal Health',
-          'Construction, Transportation & Logistics Health',
-          'Mining, Oil & Gas & High-Risk Operations',
-          'Agriculture & Informal Enterprise Worker Protection',
+          'Bridging Global Occupational Health Standards with Local Workplace Regulations and Practice',
+          'Human-in-the-Loop AI: Integrating Technology and Clinical Judgment Safely',
+          'Advanced Health Impact Assessment (HIA) for Industrial and Community Sustainability',
+          'Fatigue Risk Management Systems (FRMS) for High-Risk and Shift-Work Industries',
+          'Prevention, Ergonomic Control, and Return-to-Work Strategies for Work-Related Musculoskeletal Disorders (WRMSDs)',
+          'Etiologic Reasoning: Minimizing Cognitive Bias and Noise in Occupational Disease Diagnosis',
+          'Emerging Chemical, Physical, and Biological Hazards in Modern Industrial Processes',
+          'Psychosocial Risk Management, Burnout Prevention, and Mental Health Resilience',
+          'Innovations in Occupational Health Surveillance, Biomarkers, and Early Detection',
+          'Fitness-for-Work and Disability Management in an Aging and Diverse Workforce',
+          'Climate Change Adaptation and Heat Stress Management for Outdoor and Industrial Workers',
+          'Strengthening Collaboration Between Occupational Health Physicians, HSE Teams, and Management',
+          'And many other topics',
         ];
 
     let bodyHtml = '';
@@ -3096,16 +3108,20 @@
           <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
             <div class="lg:col-span-7 space-y-3">
               <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
-                ${isId ? 'Simposium Ilmiah · 8–9 Mei 2027' : 'Scientific Conference · May 8–9, 2027'}
+                ${isId ? 'Simposium · 8–9 Mei 2027' : 'Symposium · May 8–9, 2027'}
               </span>
-              <h3 class="font-display text-xl font-extrabold text-keraton sm:text-2xl">
-                ${isId ? 'Konferensi & Simposium Internasional IOMU XIX' : 'IOMU XIX International Conference & Symposia'}
+              <h3 class="font-display text-lg font-extrabold leading-snug text-keraton sm:text-xl">
+                ${
+                  isId
+                    ? 'Symposium: From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces'
+                    : 'Symposium: From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces'
+                }
               </h3>
               <p class="text-xs leading-relaxed text-emerald sm:text-sm">
                 ${
                   isId
-                    ? 'Diselenggarakan di Grand Ballroom Hotel Alila Solo bersama pakar organisasi internasional (ILO, ICOH, IOMSC) dan pakar nasional terkemuka. Membahas bukti ilmiah terbaru guna mewujudkan tenaga kerja yang sehat, tangguh, dan berkelanjutan.'
-                    : 'Hosted at the Grand Ballroom of Hotel Alila Solo alongside experts from the ILO, ICOH, and IOMSC. Two full days of keynote lectures, plenary dialogues, and parallel symposia bridging global occupational health research and local clinical practice.'
+                    ? 'Konferensi ini mempertemukan dokter spesialis kedokteran okupasi, dokter layanan primer, praktisi K3, profesional sumber daya manusia, pembuat kebijakan, dan peneliti dengan tujuan bersama — menerjemahkan bukti ilmiah global menjadi dampak nyata di tingkat lokal.'
+                    : 'This conference unites occupational medicine specialists, primary care doctors, safety practitioners, human resource professionals, policymakers, and researchers who share a common goal — translating global scientific evidence into tangible local impact.'
                 }
               </p>
             </div>
@@ -3115,13 +3131,34 @@
               </div>
             </div>
           </div>
+          <div class="space-y-2.5 text-xs leading-relaxed text-keraton sm:text-sm">
+            <p>
+              ${
+                isId
+                  ? 'Dengan tema “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” IOMU tahun ini menyoroti jembatan penting antara praktik terbaik internasional, riset mutakhir, dan realitas harian dunia kerja yang terus berkembang. Mulai dari kecerdasan buatan dan penilaian dampak lanjut hingga manajemen kelelahan serta kesehatan muskuloskeletal, simposium ini mendorong solusi berbasis bukti yang aplikatif sesuai kebutuhan tenaga kerja dan regulasi lokal.'
+                  : 'With the theme “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” this year’s IOMU highlights the critical bridge between international best practices, cutting-edge research, and the day-to-day realities of evolving workplaces. From artificial intelligence and advanced impact assessments to fatigue management and musculoskeletal health, the symposium encourages actionable, evidence-based solutions tailored to local workforce needs and regulatory contexts.'
+              }
+            </p>
+            <p>
+              ${
+                isId
+                  ? 'Acara ini berfokus pada pemberdayaan praktisi untuk mengadaptasi standar global ke dalam program kesehatan kerja praktis, memperkuat ketajaman diagnostik dan medikolegal, serta membangun kolaborasi lintas sektor yang inklusif guna melindungi dan meningkatkan kesehatan pekerja di berbagai industri.'
+                  : 'The event focuses on empowering practitioners to adapt global standards into practical occupational health programs, strengthening diagnostic and medicolegal rigor, and fostering inclusive cross-sector collaboration to protect and promote worker health across industries.'
+              }
+            </p>
+          </div>
           <div>
             <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
-              ${isId ? 'Fokus Topik Simposium Utama' : 'Featured Symposium Focus Topics'}
+              ${isId ? 'Kuliah dan sesi ilmiah akan membahas pembaruan utama dalam kedokteran okupasi, meliputi:' : 'Lectures and scientific sessions will cover key updates in occupational medicine, including:'}
             </h4>
-            <div class="mt-2.5 grid gap-2 sm:grid-cols-2">
-              ${symposiumTopics.map((topic, idx) => `<div class="rounded-xl border border-kawung-gold/45 bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-keraton"><span class="mr-2 font-bold text-dark-gold">${pad2(idx + 1)}.</span>${topic}</div>`).join('')}
-            </div>
+            <ul class="mt-2.5 grid gap-2 sm:grid-cols-2">
+              ${symposiumTopics.map((topic, idx) => `<li class="rounded-xl border border-kawung-gold/45 bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-keraton"><span class="mr-2 font-bold text-dark-gold">${pad2(idx + 1)}.</span>${topic}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="pt-1">
+            <a href="${conferenceRegisterUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-kawung-gold px-6 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">
+              ${isId ? 'Daftar Conference / Symposium' : 'Register Conference / Symposium'} ↗
+            </a>
           </div>
         </div>`;
     } else if (current === 'workshop') {
@@ -3289,7 +3326,7 @@
         <div class="overflow-y-auto p-5 sm:p-7">${bodyHtml}</div>
         <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
           <button id="iomu-prog-modal-rundown" type="button" class="rounded-full border border-keraton/40 bg-white px-4 py-2 font-display text-xs font-bold text-keraton hover:border-keraton hover:bg-ivory">${t('wsAccessRundownHero')}</button>
-          <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
+          <a href="${current === 'conference' ? conferenceRegisterUrl : EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
         </div>
       </div>`;
 
@@ -4128,7 +4165,8 @@ ${arcRowHtml('sem')}
                       <p class="mt-3 border-t border-kawung-gold/30 pt-2.5 text-[11px] font-semibold text-kawung-gold">${L(EVENT_DATA.mainHotel.bookingStatus)}</p>
                     </div>
                     <div class="flex flex-wrap gap-3 pt-1">
-                      <button type="button" data-select-hotel="alila-solo" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-keraton hover:bg-light-gold">${t('inspectDetails')}</button>
+                      <a href="${EVENT_DATA.mainHotel.bookingUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton hover:bg-light-gold">${state.lang === 'id' ? 'Reservasi Alila Solo' : 'Book Alila Solo'} ↗</a>
+                      <button type="button" data-select-hotel="alila-solo" class="rounded-full border border-kawung-gold/70 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald">${t('inspectDetails')}</button>
                       <a href="${EVENT_DATA.mainHotel.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 px-5 py-2 text-xs font-semibold text-ivory hover:bg-emerald">${t('viewGoogleMaps')} ↗</a>
                     </div>
                   </div>
