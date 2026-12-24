@@ -1475,19 +1475,27 @@
       // Hide 2D canvas so browser composites decoded video frames directly on GPU
       canvas.style.display = 'none';
       fallbackVideo.style.display = 'block';
-      fallbackVideo.addEventListener('loadedmetadata', () => {
+      if (fallbackVideo.readyState >= 1) {
         fallbackVideo.pause();
         state.videoReady = true;
         showFallbackBackdrop(false);
         const initT = Math.max(0, Math.min(1, state.scrollProgress || 0)) * Math.max(0.01, fallbackVideo.duration - 0.04);
-        fallbackVideo.currentTime = initT;
-      }, { once: true });
-      fallbackVideo.addEventListener('error', () => {
-        console.warn('Video scrub fallback unavailable; showing 2D Kawung backdrop.');
-        fallbackVideo.style.display = 'none';
-        state.videoReady = false;
-        showFallbackBackdrop(true);
-      }, { once: true });
+        if (!fallbackVideo.seeking) fallbackVideo.currentTime = initT;
+      } else {
+        fallbackVideo.addEventListener('loadedmetadata', () => {
+          fallbackVideo.pause();
+          state.videoReady = true;
+          showFallbackBackdrop(false);
+          const initT = Math.max(0, Math.min(1, state.scrollProgress || 0)) * Math.max(0.01, fallbackVideo.duration - 0.04);
+          fallbackVideo.currentTime = initT;
+        }, { once: true });
+        fallbackVideo.addEventListener('error', () => {
+          console.warn('Video scrub fallback unavailable; showing 2D Kawung backdrop.');
+          fallbackVideo.style.display = 'none';
+          state.videoReady = false;
+          showFallbackBackdrop(true);
+        }, { once: true });
+      }
     }
 
     const onPointerMove = (e) => {
@@ -3354,13 +3362,14 @@
         <canvas id="iomu-video-scrub-canvas" class="fixed inset-0 z-0 h-full w-full" style="will-change:transform;transform-origin:center;"></canvas>
         <div id="iomu-video-vignette" class="pointer-events-none fixed inset-0 z-[1]" style="background:radial-gradient(circle at 50% 42%, rgba(20,48,43,0.12) 0%, rgba(12,30,27,0.44) 72%, rgba(12,30,27,0.68) 100%), linear-gradient(180deg, rgba(20,48,43,0.28) 0%, rgba(20,48,43,0.08) 50%, rgba(138,102,44,0.18) 100%);"></div>
         <div id="iomu-hotspots-layer" class="pointer-events-none fixed inset-0 z-[5] overflow-hidden"></div>
-        <div id="iomu-home-photo-bg" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index:6;transition:opacity 0.2s linear;">
-          <video id="iomu-home-hero-video" src="${ASSETS.homeHeroVideo}" poster="${ASSETS.delegates2026OverlayPhoto}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(0.88) contrast(1.06);"></video>
+        <div id="iomu-home-photo-bg" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index:6;transition:opacity 0.2s linear;background:#14302B;">
+          <video id="iomu-home-hero-video" src="${ASSETS.homeHeroVideo}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#14302B;filter:brightness(0.88) contrast(1.06);"></video>
           <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(circle at 50% 35%, rgba(20,48,43,0.14) 0%, rgba(12,30,27,0.5) 72%, rgba(20,48,43,0.7) 100%), linear-gradient(180deg, rgba(12,30,27,0.38) 0%, rgba(20,48,43,0.14) 58%, rgba(20,48,43,0.42) 100%);"></div>
         </div>
-        <div id="iomu-fallback-backdrop" class="hidden fixed inset-0 z-0 overflow-hidden bg-ivory">
+        <div id="iomu-fallback-backdrop" class="hidden fixed inset-0 z-0 overflow-hidden bg-keraton">
+          <img src="${ASSETS.delegates2026OverlayPhoto}" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center" style="width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.45;" />
           <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image:url('${ASSETS.kawungGold}');background-size:360px auto;background-repeat:repeat;"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-ivory/85 via-ivory/65 to-ivory"></div>
+          <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(180deg, rgba(20,48,43,0.55) 0%, rgba(20,48,43,0.38) 50%, rgba(244,233,215,0.88) 100%);"></div>
           <img src="${ASSETS.gununganGold}" alt="" class="pointer-events-none absolute right-[-6%] top-20 h-[70vh] opacity-15 object-contain" />
           <img src="${ASSETS.skylineCream}" alt="" class="pointer-events-none absolute bottom-0 left-0 w-full opacity-20 object-cover" />
         </div>
@@ -4194,7 +4203,7 @@ ${arcRowHtml('sem')}
         <div class="relative w-full">
           <div id="iomu-footer-banner" class="iomu-swipe-banner is-out relative w-full overflow-hidden bg-keraton" style="height:clamp(280px,42vw,520px);">
             <!-- Looping Video Background -->
-            <video src="${ASSETS.footerBannerVideo}" poster="${ASSETS.footerDelegatesPhoto}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></video>
+            <video src="${ASSETS.footerBannerVideo}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#14302B;"></video>
             <!-- Soft Left Gradient Vignette for optimal white logo contrast -->
             <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg, rgba(12,30,27,0.72) 0%, rgba(12,30,27,0.34) 40%, rgba(12,30,27,0.04) 75%, rgba(12,30,27,0) 100%);"></div>
             <!-- White IOMU 2027 Logo positioned on the left (open area) -->
