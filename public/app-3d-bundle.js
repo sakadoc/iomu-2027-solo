@@ -1461,16 +1461,30 @@
         fallbackVideo.muted = true;
         fallbackVideo.playsInline = true;
         fallbackVideo.preload = 'auto';
-        fallbackVideo.style.display = 'none';
-        document.body.appendChild(fallbackVideo);
+        fallbackVideo.setAttribute('playsinline', '');
+        fallbackVideo.setAttribute('muted', '');
+        fallbackVideo.style.cssText = 'position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;will-change:transform;transform-origin:center;background:#14302B;';
+        // Insert directly before the vignette layer for hardware-accelerated compositing
+        const vignette = document.getElementById('iomu-video-vignette');
+        if (vignette && vignette.parentElement) {
+          vignette.parentElement.insertBefore(fallbackVideo, vignette);
+        } else {
+          document.body.appendChild(fallbackVideo);
+        }
       }
-      fallbackVideo.addEventListener('loadeddata', () => {
+      // Hide 2D canvas so browser composites decoded video frames directly on GPU
+      canvas.style.display = 'none';
+      fallbackVideo.style.display = 'block';
+      fallbackVideo.addEventListener('loadedmetadata', () => {
+        fallbackVideo.pause();
         state.videoReady = true;
         showFallbackBackdrop(false);
-        drawCoverMedia(ctx, fallbackVideo, cssW, cssH);
+        const initT = Math.max(0, Math.min(1, state.scrollProgress || 0)) * Math.max(0.01, fallbackVideo.duration - 0.04);
+        fallbackVideo.currentTime = initT;
       }, { once: true });
       fallbackVideo.addEventListener('error', () => {
         console.warn('Video scrub fallback unavailable; showing 2D Kawung backdrop.');
+        fallbackVideo.style.display = 'none';
         state.videoReady = false;
         showFallbackBackdrop(true);
       }, { once: true });
@@ -1499,36 +1513,40 @@
     state.videoReady = true;
     showFallbackBackdrop(false);
 
+    let smoothProgress = Math.max(0, Math.min(1, state.scrollProgress || 0));
+
     function animate() {
       if (!videoScrubRuntime.running) return;
       videoScrubRuntime.rafId = requestAnimationFrame(animate);
 
-      const p = Math.max(0, Math.min(1, state.scrollProgress || 0));
+      // Read scroll position directly each frame for zero-lag response
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const rawP = Math.max(0, Math.min(1, (window.scrollY || window.pageYOffset || 0) / maxScroll));
+      state.scrollProgress = rawP;
+      smoothProgress += (rawP - smoothProgress) * 0.1;
 
       // Crossfade #iomu-home-photo-bg cleanly over scrollProgress 0..crossfadeEnd
       if (heroBg) {
-        const fade = Math.max(0, Math.min(1, 1 - p / VIDEO_SCRUB_CONFIG.crossfadeEnd));
+        const fade = Math.max(0, Math.min(1, 1 - rawP / VIDEO_SCRUB_CONFIG.crossfadeEnd));
         heroBg.style.opacity = fade.toFixed(3);
         heroBg.style.visibility = fade <= 0.01 ? 'hidden' : 'visible';
       }
 
-      // Smooth cursor parallax transform on canvas
+      // Smooth cursor parallax transform on active visual layer
+      const activeVisual = mode === 'mp4-fallback' && fallbackVideo ? fallbackVideo : canvas;
       if (!state.prefersReducedMotion) {
         smoothPx += (pointerX - smoothPx) * 0.08;
         smoothPy += (pointerY - smoothPy) * 0.08;
         const tx = (-smoothPx * 14).toFixed(2);
         const ty = (-smoothPy * 10).toFixed(2);
-        canvas.style.transform = `scale(1.06) translate3d(${tx}px, ${ty}px, 0)`;
+        activeVisual.style.transform = `scale(1.06) translate3d(${tx}px, ${ty}px, 0)`;
       } else {
-        canvas.style.transform = 'none';
+        activeVisual.style.transform = 'none';
       }
 
-      // Inertia-smoothed frame interpolation
-      const targetFrame = p * (frameCount - 1);
-      currentFrame += (targetFrame - currentFrame) * VIDEO_SCRUB_CONFIG.smoothing;
-      const targetIdx = Math.max(0, Math.min(frameCount - 1, Math.round(currentFrame)));
-
       if (mode === 'frames') {
+        const targetFrame = smoothProgress * (frameCount - 1);
+        const targetIdx = Math.max(0, Math.min(frameCount - 1, Math.round(targetFrame)));
         const nearest = getNearestLoadedFrame(targetIdx);
         if (nearest && nearest.idx !== lastDrawnIndex) {
           if (drawCoverMedia(ctx, nearest.img, cssW, cssH)) {
@@ -1536,17 +1554,33 @@
           }
         }
       } else if (mode === 'mp4-fallback' && fallbackVideo && fallbackVideo.duration > 0) {
-        const targetTime = p * Math.max(0.01, fallbackVideo.duration - 0.04);
-        if (Math.abs(targetTime - lastMp4Seek) > 0.03 && !fallbackVideo.seeking) {
-          fallbackVideo.currentTime = targetTime;
-          lastMp4Seek = targetTime;
-        }
-        if (fallbackVideo.readyState >= 2) {
-          drawCoverMedia(ctx, fallbackVideo, cssW, cssH);
+        const dur = Math.max(0.01, fallbackVideo.duration - 0.04);
+        const targetTime = smoothProgress * dur;
+        const diff = targetTime - fallbackVideo.currentTime;
+
+        if (diff > 0.03 && diff < 2.2) {
+          // Sequential forward playback matches H.264 decoder smoothly (no seek stutter)
+          const rate = Math.max(0.35, Math.min(4.0, diff * 4.5));
+          if (Math.abs(fallbackVideo.playbackRate - rate) > 0.08) {
+            fallbackVideo.playbackRate = rate;
+          }
+          if (fallbackVideo.paused) {
+            const playP = fallbackVideo.play();
+            if (playP && typeof playP.catch === 'function') playP.catch(() => {});
+          }
+        } else if (Math.abs(diff) <= 0.03) {
+          if (!fallbackVideo.paused) fallbackVideo.pause();
+        } else {
+          // Backward scroll or large jump: pause & single in-flight seek
+          if (!fallbackVideo.paused) fallbackVideo.pause();
+          if (!fallbackVideo.seeking && Math.abs(targetTime - lastMp4Seek) > 0.04) {
+            fallbackVideo.currentTime = targetTime;
+            lastMp4Seek = targetTime;
+          }
         }
       }
 
-      updateVideoHotspots(p);
+      updateVideoHotspots(rawP);
     }
 
     animate();
@@ -1564,11 +1598,13 @@
   function showFallbackBackdrop(visible) {
     const fb = document.getElementById('iomu-fallback-backdrop');
     const canvas = document.getElementById('iomu-video-scrub-canvas');
+    const fbVideo = document.getElementById('iomu-scrub-fallback-video');
     const heroBg = document.getElementById('iomu-home-photo-bg');
     const hsLayer = document.getElementById('iomu-hotspots-layer');
     const vignette = document.getElementById('iomu-video-vignette');
     if (fb) fb.classList.toggle('hidden', !visible);
     if (canvas) canvas.classList.toggle('hidden', visible);
+    if (fbVideo) fbVideo.style.display = visible ? 'none' : (canvas && canvas.style.display === 'none' ? 'block' : 'none');
     if (heroBg) heroBg.classList.toggle('hidden', visible);
     if (vignette) vignette.classList.toggle('hidden', visible);
     if (hsLayer) hsLayer.classList.toggle('hidden', visible);
