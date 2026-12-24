@@ -104,10 +104,35 @@
       confPhotoBadge: 'Community in Heritage Attire',
       confPhotoNote: 'Official Venue: Hotel Alila Solo · Accreditation details remain To Be Announced until official release.',
       confPhotoCaption: 'Official IOMU Community Documentation · May 7–9, 2027 · Hotel Alila Solo, Surakarta',
-      wsScript: 'Workshop Program',
-      wsTag: '03 / 08 · Program & Five Hands-On Workshops',
-      wsHeading: 'Workshop Program — IOMU XIX Solo 2027',
-      wsDesc: 'May 7, 2027: Workshop Day  ·  May 8–9, 2027: Conference (Symposium). Expand each workshop track below to explore key learning objectives and register directly.',
+      wsScript: 'Scientific Program',
+      wsTag: '03 / 08 · Program & More Details',
+      wsHeading: 'PROGRAM AT A GLANCE',
+      wsDesc: 'Explore the 3-day scientific architecture of IOMU XIX in Surakarta and click any card under More Details for full modal specifications.',
+      wsEventTitle: 'The 19th Indonesian Occupational Medicine Updates (IOMU XIX)',
+      wsEventVenue: 'Hotel Alila Solo, Surakarta, Indonesia',
+      wsEventDate: 'May 7–9, 2027',
+      wsOverviewPara: 'IOMU XIX is a three-day international scientific meeting organized by PERDOKI / IOMA to promote knowledge exchange, clinical skill development, and cross-sector collaboration in Occupational Medicine.',
+      wsThemeLead: 'Aligned with the theme “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” the program will include:',
+      wsBullets: [
+        'Keynote Lectures',
+        'Plenary Sessions',
+        'Symposia and Panel Discussions',
+        'Workshops (5 Hands-On Workshops · May 7, 2027)',
+        'Scientific Paper and Poster Presentations (Oral & E-Poster)',
+        'Networking Sessions',
+      ],
+      wsSchedulePointer: 'The detailed three-day conference and workshop rundown is accessible via the Event Schedule section or by exploring each detail popup on the right.',
+      wsAccessRundownHero: 'Access Event Rundown Here',
+      wsMoreDetailsTitle: 'MORE DETAILS',
+      wsMoreConf: 'Conference',
+      wsMoreConfSub: 'Symposium Days · May 8–9, 2027',
+      wsMoreWorkshop: 'Workshop',
+      wsMoreWorkshopSub: '5 Hands-On Tracks · May 7, 2027',
+      wsMorePricing: 'Pricing',
+      wsMorePricingSub: 'Package Tiers & Fees (TBA)',
+      wsMoreOralPoster: 'Oral and Poster Presentation',
+      wsMoreOralPosterSub: 'Call for Abstracts & Scientific Sessions',
+      wsClickInspect: 'View details',
       wsPavilionHint: '3D Pavilion · Focus Camera',
       wsParticipantsWill: 'Participants will:',
       wsSidebarPhotoBadge: 'May 7, 2027 · Hotel Alila Solo',
@@ -268,10 +293,35 @@
       confPhotoBadge: 'Komunitas dalam Busana Adat',
       confPhotoNote: 'Lokasi Resmi: Hotel Alila Solo · Detail akreditasi/SKP akan diumumkan resmi kemudian.',
       confPhotoCaption: 'Dokumentasi Resmi Komunitas IOMU · 7–9 Mei 2027 · Hotel Alila Solo, Surakarta',
-      wsScript: 'Program Workshop',
-      wsTag: '03 / 08 · Program & Lima Workshop Praktik',
-      wsHeading: 'Program Workshop — IOMU XIX Solo 2027',
-      wsDesc: '7 Mei 2027: Hari Workshop  ·  8–9 Mei 2027: Konferensi (Simposium). Buka setiap akordeon workshop di bawah ini untuk melihat tujuan pembelajaran dan mendaftar.',
+      wsScript: 'Program Ilmiah',
+      wsTag: '03 / 08 · Program & Detail Lengkap',
+      wsHeading: 'PROGRAM AT A GLANCE',
+      wsDesc: 'Jelajahi struktur ilmiah 3 hari IOMU XIX di Surakarta dan klik setiap menu di kotak More Details untuk membuka popup detail lengkap.',
+      wsEventTitle: 'Indonesian Occupational Medicine Updates ke-19 (IOMU XIX)',
+      wsEventVenue: 'Hotel Alila Solo, Surakarta, Indonesia',
+      wsEventDate: '7–9 Mei 2027',
+      wsOverviewPara: 'IOMU XIX adalah pertemuan ilmiah internasional tiga hari yang diselenggarakan oleh PERDOKI / IOMA untuk mendorong pertukaran ilmu, peningkatan keterampilan klinis, serta kolaborasi lintas sektor di bidang Kedokteran Okupasi.',
+      wsThemeLead: 'Selaras dengan tema “From Global Evidence to Local Impact: Advancing Occupational Medicine for Healthy, Resilient, and Sustainable Workforces,” rangkaian program akan mencakup:',
+      wsBullets: [
+        'Kuliah Kunci (Keynote Lectures)',
+        'Sidang Pleno (Plenary Sessions)',
+        'Simposium dan Diskusi Panel',
+        'Workshop (5 Workshop Praktik · 7 Mei 2027)',
+        'Presentasi Makalah Ilmiah & Poster (Oral & E-Poster)',
+        'Sesi Jejaring Profesional (Networking Sessions)',
+      ],
+      wsSchedulePointer: 'Rundown lengkap acara tiga hari dapat diakses melalui tombol Jadwal Acara di samping atau dengan mengklik setiap menu detail di kotak More Details.',
+      wsAccessRundownHero: 'Akses Rundown Acara di Sini',
+      wsMoreDetailsTitle: 'MORE DETAILS',
+      wsMoreConf: 'Conference',
+      wsMoreConfSub: 'Hari Simposium · 8–9 Mei 2027',
+      wsMoreWorkshop: 'Workshop',
+      wsMoreWorkshopSub: '5 Jalur Praktik · 7 Mei 2027',
+      wsMorePricing: 'Pricing',
+      wsMorePricingSub: 'Kategori & Biaya Registrasi (TBA)',
+      wsMoreOralPoster: 'Oral and Poster Presentation',
+      wsMoreOralPosterSub: 'Panggilan Abstrak & Presentasi Ilmiah',
+      wsClickInspect: 'Lihat detail',
       wsPavilionHint: 'Paviliun 3D · Fokus Kamera',
       wsParticipantsWill: 'Peserta akan mempelajari:',
       wsSidebarPhotoBadge: '7 Mei 2027 · Hotel Alila Solo',
@@ -2995,23 +3045,43 @@
     '.iomu-ws-divider{margin:16px 0;border:0;border-top:1px solid rgba(198,156,84,.35)}',
     '.iomu-ws-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:9999px;background:#C69C54;color:#14302B;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;text-decoration:none;box-shadow:0 6px 16px rgba(198,156,84,.28);transition:background-color .2s ease,transform .2s ease}',
     '.iomu-ws-cta:hover{background:#DDBE82;transform:translateY(-1px)}',
-    '.iomu-ws-side-card{border:1px solid rgba(198,156,84,.5);border-radius:20px;background:rgba(255,255,255,.88);padding:18px;box-shadow:0 10px 28px rgba(20,48,43,.08)}',
+    '.iomu-ws-side-card{border:1px solid rgba(198,156,84,.55);border-radius:20px;background:#fff;padding:22px;box-shadow:0 16px 36px rgba(20,48,43,.11);transition:box-shadow .25s ease}',
+    '.iomu-ws-side-card:hover{box-shadow:0 22px 44px rgba(20,48,43,.16)}',
     '.iomu-ws-photo-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(198,156,84,.45);background:#14302B;aspect-ratio:16/10}',
     '.iomu-ws-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}',
     '.iomu-ws-photo-wrap:hover img{transform:scale(1.04)}',
     '.iomu-ws-photo-badge{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:9999px;background:rgba(20,48,43,.88);border:1px solid rgba(198,156,84,.65);color:#F4E9D7;font-size:10px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(4px)}',
-    '.iomu-ws-side-btn-primary{margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:#C69C54;color:#14302B;font-family:Montserrat,sans-serif;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 16px rgba(198,156,84,.28);transition:background-color .2s ease}',
-    '.iomu-ws-side-btn-primary:hover{background:#DDBE82}',
+    '.iomu-ws-side-btn-primary{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:12px;background:#C69C54;color:#14302B;font-family:Montserrat,sans-serif;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(198,156,84,.28);transition:background-color .2s ease,transform .2s ease}',
+    '.iomu-ws-side-btn-primary:hover{background:#DDBE82;transform:translateY(-1px)}',
     '.iomu-ws-side-btn-secondary{margin-top:10px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;background:#14302B;border:1px solid rgba(198,156,84,.55);color:#F4E9D7;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background-color .2s ease}',
     '.iomu-ws-side-btn-secondary:hover{background:#1F4A42}',
-    '.iomu-ws-menu-box{border:1px solid rgba(198,156,84,.5);border-radius:20px;background:rgba(255,255,255,.9);overflow:hidden;box-shadow:0 10px 28px rgba(20,48,43,.08)}',
+    '.iomu-ws-menu-box{border:1px solid rgba(198,156,84,.5);border-radius:20px;background:rgba(255,255,255,.92);overflow:hidden;box-shadow:0 10px 28px rgba(20,48,43,.08)}',
     '.iomu-ws-menu-head{padding:14px 18px;background:#14302B;color:#C69C54;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;border-bottom:2px solid #C69C54}',
     '.iomu-ws-menu-list{display:flex;flex-direction:column}',
     '.iomu-ws-menu-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border:0;border-bottom:1px solid rgba(198,156,84,.28);background:transparent;color:#14302B;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background-color .18s ease,color .18s ease,padding-left .18s ease}',
     '.iomu-ws-menu-link:last-child{border-bottom:0}',
     '.iomu-ws-menu-link:hover{background:rgba(244,233,215,.72);color:#8A662C;padding-left:22px}',
     '.iomu-ws-menu-link svg{width:14px;height:14px;flex-shrink:0;color:#8A662C}',
-    '@media (max-width:640px){.iomu-ws-trigger{padding:14px 15px}.iomu-ws-panel{padding:16px 15px 18px}}'
+    '.iomu-prog-more-title{margin-top:20px;padding-bottom:8px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8A662C;border-bottom:2px solid rgba(198,156,84,.45)}',
+    '.iomu-prog-more-list{display:flex;flex-direction:column}',
+    '.iomu-prog-more-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 6px;border:0;border-bottom:1px solid rgba(198,156,84,.32);background:transparent;color:#14302B;text-align:left;cursor:pointer;transition:background-color .18s ease,padding-left .2s ease,color .18s ease}',
+    '.iomu-prog-more-btn:last-child{border-bottom:0}',
+    '.iomu-prog-more-btn:hover{background:rgba(244,233,215,.55);padding-left:12px;color:#8A662C}',
+    '.iomu-prog-more-left{display:flex;align-items:center;gap:10px;min-width:0}',
+    '.iomu-prog-more-icon{flex-shrink:0;width:24px;height:24px;border-radius:9999px;background:rgba(20,48,43,.08);color:#14302B;display:grid;place-items:center;transition:background-color .18s ease,color .18s ease,transform .18s ease}',
+    '.iomu-prog-more-btn:hover .iomu-prog-more-icon{background:#14302B;color:#C69C54;transform:translateX(2px)}',
+    '.iomu-prog-more-name{font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;color:inherit;display:block}',
+    '.iomu-prog-more-sub{font-size:11px;color:#1F4A42;opacity:.85;display:block;margin-top:1px}',
+    '.iomu-prog-more-pill{flex-shrink:0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#8A662C;background:rgba(244,233,215,.8);border:1px solid rgba(198,156,84,.5);padding:3px 9px;border-radius:9999px}',
+    '.iomu-prog-modal-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}',
+    '.iomu-prog-tab{padding:6px 13px;border-radius:9999px;border:1px solid rgba(198,156,84,.55);background:rgba(255,255,255,.12);color:#F4E9D7;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s ease}',
+    '.iomu-prog-tab:hover{background:rgba(198,156,84,.28)}',
+    '.iomu-prog-tab.is-active{background:#C69C54;color:#14302B;border-color:#C69C54}',
+    '.iomu-prog-table{width:100%;border-collapse:collapse;font-size:12px;border-radius:12px;overflow:hidden;border:1px solid rgba(198,156,84,.45)}',
+    '.iomu-prog-table th{background:#14302B;color:#F4E9D7;padding:10px 12px;text-align:left;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}',
+    '.iomu-prog-table td{padding:10px 12px;border-top:1px solid rgba(198,156,84,.28);color:#14302B;background:#fff}',
+    '.iomu-prog-table tr:nth-child(even) td{background:rgba(244,233,215,.35)}',
+    '@media (max-width:640px){.iomu-ws-trigger{padding:14px 15px}.iomu-ws-panel{padding:16px 15px 18px}.iomu-ws-side-card{padding:16px}}'
   ].join('\n');
 
   function ensureWorkshopStyles() {
@@ -3022,9 +3092,9 @@
     document.head.appendChild(style);
   }
 
-  function renderWorkshopAccordion() {
+  function renderWorkshopAccordion(containerId = 'iomu-modal-workshop-accordion') {
     ensureWorkshopStyles();
-    const container = document.getElementById('iomu-workshop-accordion');
+    const container = document.getElementById(containerId);
     if (!container) return;
     const items = EVENT_DATA.workshopsAccordion || [];
     container.innerHTML = items
@@ -3062,8 +3132,247 @@
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-ws-accordion-toggle');
         state.activeWorkshopId = state.activeWorkshopId === id ? null : id;
-        renderWorkshopAccordion();
+        renderWorkshopAccordion(containerId);
       });
+    });
+  }
+
+  function openProgramDetailModal(tabKey = 'conference') {
+    ensureWorkshopStyles();
+    const modal = document.getElementById('iomu-program-detail-modal');
+    if (!modal) return;
+    const isId = state.lang === 'id';
+    const tabs = [
+      { id: 'conference', label: t('wsMoreConf') },
+      { id: 'workshop', label: t('wsMoreWorkshop') },
+      { id: 'pricing', label: t('wsMorePricing') },
+      { id: 'oral-poster', label: t('wsMoreOralPoster') },
+    ];
+    const current = tabs.some((tb) => tb.id === tabKey) ? tabKey : 'conference';
+
+    const symposiumTopics = isId
+      ? [
+          'Sistem Kesehatan Kerja & Kebijakan Nasional',
+          'Kelaikan Kerja (Fitness for Work) & Kembali Bekerja',
+          'Adaptasi Iklim, Tekanan Panas & Transisi Hijau',
+          'Penyakit Metabolik & Kesehatan Kardiometabolik Pekerja',
+          'Risiko Psikososial, Burnout & Kesehatan Mental',
+          'Digitalisasi, Analitik & AI dalam Kedokteran Okupasi',
+          'Manajemen Kelelahan & Performa Manusia',
+          'Penegakan Diagnosis Penyakit Akibat Kerja (PAK)',
+          'Ergonomi Klinis & Gangguan Muskuloskeletal',
+          'Kesehatan Kerja Sektor Konstruksi, Transportasi & Logistik',
+          'Kesehatan Kerja Pertambangan, Migas & Energi',
+          'Sektor Pertanian & Pekerja Sektor Informal',
+        ]
+      : [
+          'Occupational Health Systems & National Policy',
+          'Fitness for Work, Rehabilitation & Inclusive Employment',
+          'Climate Adaptation, Heat Stress & the Green Transition',
+          'Metabolic & Cardiometabolic Health in the Workforce',
+          'Psychosocial Risks, Burnout & Workplace Mental Health',
+          'Digitalization, Analytics & AI in Occupational Medicine',
+          'Fatigue Risk Management & Human Performance',
+          'Occupational Disease Recognition & Etiologic Reasoning',
+          'Clinical Ergonomics & Musculoskeletal Health',
+          'Construction, Transportation & Logistics Health',
+          'Mining, Oil & Gas & High-Risk Operations',
+          'Agriculture & Informal Enterprise Worker Protection',
+        ];
+
+    let bodyHtml = '';
+    if (current === 'conference') {
+      bodyHtml = `
+        <div class="space-y-5">
+          <div class="grid gap-5 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7 space-y-3">
+              <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
+                ${isId ? 'Simposium Ilmiah · 8–9 Mei 2027' : 'Scientific Conference · May 8–9, 2027'}
+              </span>
+              <h3 class="font-display text-xl font-extrabold text-keraton sm:text-2xl">
+                ${isId ? 'Konferensi & Simposium Internasional IOMU XIX' : 'IOMU XIX International Conference & Symposia'}
+              </h3>
+              <p class="text-xs leading-relaxed text-emerald sm:text-sm">
+                ${
+                  isId
+                    ? 'Diselenggarakan di Grand Ballroom Hotel Alila Solo bersama pakar organisasi internasional (ILO, ICOH, IOMSC) dan pakar nasional terkemuka. Membahas bukti ilmiah terbaru guna mewujudkan tenaga kerja yang sehat, tangguh, dan berkelanjutan.'
+                    : 'Hosted at the Grand Ballroom of Hotel Alila Solo alongside experts from the ILO, ICOH, and IOMSC. Two full days of keynote lectures, plenary dialogues, and parallel symposia bridging global occupational health research and local clinical practice.'
+                }
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="overflow-hidden rounded-2xl border border-kawung-gold/60 bg-keraton shadow-sm">
+                <img src="${galleryBase}/gallery-01.jpg" alt="IOMU Conference Plenary Hall" class="h-44 w-full object-cover" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
+              ${isId ? 'Fokus Topik Simposium Utama' : 'Featured Symposium Focus Topics'}
+            </h4>
+            <div class="mt-2.5 grid gap-2 sm:grid-cols-2">
+              ${symposiumTopics.map((topic, idx) => `<div class="rounded-xl border border-kawung-gold/45 bg-white/90 px-3.5 py-2.5 text-xs font-semibold text-keraton"><span class="mr-2 font-bold text-dark-gold">${pad2(idx + 1)}.</span>${topic}</div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    } else if (current === 'workshop') {
+      bodyHtml = `
+        <div class="space-y-4">
+          <div>
+            <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
+              ${isId ? 'Hari Workshop · Jumat, 7 Mei 2027' : 'Workshop Day · Friday, May 7, 2027'}
+            </span>
+            <h3 class="mt-2 font-display text-xl font-extrabold text-keraton">
+              ${isId ? 'Lima Workshop Praktik Kedokteran Okupasi' : 'Five Hands-On Occupational Medicine Workshops'}
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-emerald sm:text-sm">
+              ${
+                isId
+                  ? 'Klik setiap judul workshop di bawah untuk melihat ringkasan materi, tujuan pembelajaran, serta tautan pendaftaran.'
+                  : 'Expand each workshop accordion below to inspect full learning objectives and package registration.'
+              }
+            </p>
+          </div>
+          <div id="iomu-modal-workshop-accordion" class="iomu-ws-acc-list"></div>
+        </div>`;
+    } else if (current === 'pricing') {
+      bodyHtml = `
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-kawung-gold bg-white/90 p-4">
+            <span class="inline-block rounded-full bg-keraton px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-kawung-gold">
+              ${isId ? 'Status Biaya · Segera Diumumkan (TBA)' : 'Registration Fees · To Be Announced'}
+            </span>
+            <h3 class="mt-2 font-display text-xl font-extrabold text-keraton">
+              ${isId ? 'Struktur Paket & Biaya Registrasi IOMU 2027' : 'IOMU 2027 Package Tiers & Registration Fees'}
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-emerald sm:text-sm">
+              ${
+                isId
+                  ? 'Tarif resmi Early Bird, Regular, dan Onsite untuk IOMU XIX Solo 2027 akan segera dirilis oleh Panitia melalui portal resmi event.perdoki.or.id.'
+                  : 'Official Early Bird, Regular, and Onsite registration fees for IOMU XIX Solo 2027 are currently To Be Announced and will be published via event.perdoki.or.id.'
+              }
+            </p>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <h4 class="mb-2 font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
+                1. ${isId ? 'Konferensi Internasional (8–9 Mei 2027)' : 'International Conference (May 8–9, 2027)'}
+              </h4>
+              <div class="overflow-x-auto">
+                <table class="iomu-prog-table">
+                  <thead><tr><th>${isId ? 'Kategori Peserta' : 'Participant Category'}</th><th>Early Bird</th><th>Regular</th><th>Onsite</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>PERDOKI Member</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                    <tr><td><strong>Non-PERDOKI / General & Company Doctor</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                    <tr><td><strong>International Delegate</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4 class="mb-2 font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
+                2. ${isId ? 'Paket Workshop + Konferensi (7–9 Mei 2027)' : 'Workshop + Conference Package (May 7–9, 2027)'}
+              </h4>
+              <div class="overflow-x-auto">
+                <table class="iomu-prog-table">
+                  <thead><tr><th>${isId ? 'Kategori Peserta' : 'Participant Category'}</th><th>Early Bird</th><th>Regular</th><th>Onsite</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>PERDOKI Member</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                    <tr><td><strong>Non-PERDOKI / General & Company Doctor</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                    <tr><td><strong>International Delegate</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    } else {
+      bodyHtml = `
+        <div class="space-y-5">
+          <div>
+            <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
+              ${isId ? 'Presentasi Ilmiah · Panggilan Abstrak Segera Hadir' : 'Scientific Presentations · Call for Abstracts Coming Soon'}
+            </span>
+            <h3 class="mt-2 font-display text-xl font-extrabold text-keraton sm:text-2xl">
+              ${isId ? 'Presentasi Oral & E-Poster — IOMU XIX Solo 2027' : 'Oral and Poster Presentations — IOMU XIX Solo 2027'}
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-emerald sm:text-sm">
+              ${
+                isId
+                  ? 'Bagikan riset asli, laporan kasus okupasi berbasis bukti, maupun inovasi kesehatan tempat kerja bersama sejawat dan pakar di Hotel Alila Solo.'
+                  : 'Present your original occupational health research, evidence-based clinical case studies, and workplace program innovations to peers and international experts at Hotel Alila Solo.'
+              }
+            </p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-kawung-gold/60 bg-white/90 p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">Track 01</span>
+              <h4 class="mt-1 font-display text-base font-extrabold text-keraton">${isId ? 'Presentasi Oral' : 'Oral Presentation'}</h4>
+              <p class="mt-2 text-xs leading-relaxed text-emerald">
+                ${
+                  isId
+                    ? 'Pemaparan langsung penelitian pilihan disertai diskusi panel bersama Dewan Ilmiah pada sesi paralel konferensi.'
+                    : 'Live podium presentation of selected scientific papers followed by moderated discussion with Scientific Committee panelists.'
+                }
+              </p>
+            </div>
+            <div class="rounded-2xl border border-kawung-gold/60 bg-white/90 p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">Track 02</span>
+              <h4 class="mt-1 font-display text-base font-extrabold text-keraton">${isId ? 'Presentasi E-Poster' : 'E-Poster Presentation'}</h4>
+              <p class="mt-2 text-xs leading-relaxed text-emerald">
+                ${
+                  isId
+                    ? 'Pameran poster digital interaktif sepanjang hari konferensi dengan sesi penilaian juri ilmiah dan penghargaan karya terbaik.'
+                    : 'Interactive digital poster exhibition throughout the conference days featuring scientific jury evaluation and best-poster recognition.'
+                }
+              </p>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-dashed border-kawung-gold/70 bg-white/75 p-4 text-xs text-keraton">
+            <strong>${isId ? 'Jadwal Pengajuan Abstrak:' : 'Abstract Submission Timeline:'}</strong>
+            ${isId ? ' Panduan penulisan, tenggat pengumpulan, serta pembagian ruang/jam presentasi akan diumumkan segera oleh Komite Ilmiah IOMU 2027.' : ' Formatting guidelines, submission deadlines, and room allocations will be published soon by the IOMU 2027 Scientific Committee.'}
+          </div>
+        </div>`;
+    }
+
+    modal.innerHTML = `
+      <div class="iomu-modal-zoom relative flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl border-2 border-kawung-gold bg-ivory text-keraton shadow-keraton" style="max-height:88vh;">
+        <div class="shrink-0 bg-keraton px-5 py-4 text-ivory sm:px-7">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-kawung-gold">IOMU XIX SOLO 2027 · MORE DETAILS</span>
+              <h2 class="mt-0.5 font-display text-base font-extrabold text-ivory sm:text-xl">${tabs.find((tb) => tb.id === current).label}</h2>
+            </div>
+            <button id="iomu-prog-modal-close" type="button" class="rounded-full border border-kawung-gold/60 bg-emerald/80 px-3 py-1 text-xs font-bold text-ivory transition hover:bg-kawung-gold hover:text-keraton">✕</button>
+          </div>
+          <div class="iomu-prog-modal-tabs">
+            ${tabs.map((tb) => `<button type="button" data-prog-modal-tab="${tb.id}" class="iomu-prog-tab${tb.id === current ? ' is-active' : ''}">${tb.label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="overflow-y-auto p-5 sm:p-7">${bodyHtml}</div>
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
+          <button id="iomu-prog-modal-rundown" type="button" class="rounded-full border border-keraton/40 bg-white px-4 py-2 font-display text-xs font-bold text-keraton hover:border-keraton hover:bg-ivory">${t('wsAccessRundownHero')}</button>
+          <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
+        </div>
+      </div>`;
+
+    modal.classList.remove('hidden');
+    if (current === 'workshop') renderWorkshopAccordion('iomu-modal-workshop-accordion');
+
+    const closeBtn = document.getElementById('iomu-prog-modal-close');
+    if (closeBtn) closeBtn.onclick = () => modal.classList.add('hidden');
+    modal.onclick = (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    };
+    const rundownBtn = document.getElementById('iomu-prog-modal-rundown');
+    if (rundownBtn) {
+      rundownBtn.onclick = () => {
+        modal.classList.add('hidden');
+        navigateToChapter('program');
+      };
+    }
+    modal.querySelectorAll('[data-prog-modal-tab]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => openProgramDetailModal(tabBtn.getAttribute('data-prog-modal-tab')));
     });
   }
 
@@ -3192,6 +3501,22 @@
 .iomu-fx--container-scroll{transform-origin:50% 50%;will-change:transform,opacity}
 @keyframes iomuZoomIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 .iomu-modal-zoom{animation:iomuZoomIn .32s cubic-bezier(.16,1,.3,1) both}
+@keyframes iomuFlyInLeft{from{opacity:0;transform:translate3d(-44px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes iomuFlyInRight{from{opacity:0;transform:translate3d(44px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes iomuFlyInUp{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.iomu-fx:not(.is-in) .iomu-fly-left{opacity:0;transform:translate3d(-44px,0,0)}
+.iomu-fx:not(.is-in) .iomu-fly-right{opacity:0;transform:translate3d(44px,0,0)}
+.iomu-fx:not(.is-in) .iomu-fly-up{opacity:0;transform:translate3d(0,28px,0)}
+.iomu-fx.is-in .iomu-fly-left{animation:iomuFlyInLeft .75s ${FX_EASE} both;animation-delay:calc(var(--fly-i,0) * 85ms)}
+.iomu-fx.is-in .iomu-fly-right{animation:iomuFlyInRight .75s ${FX_EASE} both;animation-delay:calc(var(--fly-i,0) * 85ms)}
+.iomu-fx.is-in .iomu-fly-up{animation:iomuFlyInUp .72s ${FX_EASE} both;animation-delay:calc(var(--fly-i,0) * 85ms)}
+@media (max-width:1023px){
+  .iomu-fx:not(.is-in) .iomu-fly-left,.iomu-fx:not(.is-in) .iomu-fly-right{transform:translate3d(0,24px,0)}
+  .iomu-fx.is-in .iomu-fly-left,.iomu-fx.is-in .iomu-fly-right{animation-name:iomuFlyInUp}
+}
+@media (prefers-reduced-motion:reduce){
+  .iomu-fly-left,.iomu-fly-right,.iomu-fly-up{opacity:1!important;transform:none!important;animation:none!important}
+}
 .iomu-fx--clip{clip-path:inset(-80px round 24px)}
 .iomu-fx--clip:not(.is-in){clip-path:inset(18% 26% round 24px)}
 .iomu-fx.is-in{opacity:1;translate:0 0;rotate:none}
@@ -3600,10 +3925,10 @@
           <section id="about" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="border-b border-kawung-gold/40 pb-6">
-                <span class="font-script text-3xl text-dark-gold">${t('aboutScript')}</span>
-                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('aboutTag')}</p>
-                <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('aboutHeading')}</h2>
-                <p class="mt-2 max-w-3xl text-xs leading-relaxed text-emerald sm:text-sm">${t('aboutBody')}</p>
+                <span class="iomu-fly-up block font-script text-3xl text-dark-gold" style="--fly-i:0">${t('aboutScript')}</span>
+                <p class="iomu-fly-up font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold" style="--fly-i:1">${t('aboutTag')}</p>
+                <h2 class="iomu-fly-up mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl" style="--fly-i:2">${t('aboutHeading')}</h2>
+                <p class="iomu-fly-up mt-2 max-w-3xl text-xs leading-relaxed text-emerald sm:text-sm" style="--fly-i:3">${t('aboutBody')}</p>
               </div>
 
               <div class="mt-8 grid gap-8 lg:grid-cols-12">
@@ -3612,8 +3937,8 @@
                   <div class="grid gap-4 sm:grid-cols-2">
                     ${EVENT_DATA.grandEventSections
                       .map(
-                        (item) => `
-                      <article class="rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm">
+                        (item, idx) => `
+                      <article class="iomu-fly-left rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm" style="--fly-i:${idx + 2}">
                         <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">${L(item.subtitle)}</span>
                         <h3 class="mt-1 font-display text-base font-extrabold text-keraton">${L(item.title)}</h3>
                         <p class="mt-2 text-xs leading-relaxed text-emerald">${L(item.description)}</p>
@@ -3623,7 +3948,7 @@
                   </div>
 
                   <!-- Heritage City & Interactive Solo 3D Landmarks -->
-                  <div class="rounded-2xl border border-kawung-gold/65 bg-keraton p-5 text-ivory shadow-sm iomu-kawung-accent sm:p-6">
+                  <div class="iomu-fly-up rounded-2xl border border-kawung-gold/65 bg-keraton p-5 text-ivory shadow-sm iomu-kawung-accent sm:p-6" style="--fly-i:6">
                     <h3 class="font-display text-base font-extrabold text-kawung-gold sm:text-lg">${t('aboutSoloTitle')}</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ivory/90 sm:text-sm">${t('aboutSoloBody')}</p>
                     <p class="mt-4 font-display text-[11px] font-bold uppercase tracking-wider text-light-gold">${t('aboutLandmarksTitle')}</p>
@@ -3646,7 +3971,7 @@
                 </div>
 
                 <!-- Right 4 Columns: Community Preview, Registration CTAs & MENU -->
-                <aside class="lg:col-span-4 space-y-5">
+                <aside class="lg:col-span-4 space-y-5 iomu-fly-right" style="--fly-i:3">
                   <div class="iomu-ws-side-card">
                     <div class="iomu-ws-photo-wrap">
                       <img src="${ASSETS.delegates2026OverlayPhoto}" alt="Occupational medicine delegates at IOMU" />
@@ -3686,53 +4011,86 @@
             </div>
           </section>
 
-          <!-- SCENE 04 — PROGRAM & WORKSHOPS (2-COLUMN ACCORDION + SIDEBAR) -->
+          <!-- SCENE 03 — PROGRAM AT A GLANCE + MORE DETAILS MODAL CARDS -->
           <section id="workshops" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
-              <div class="border-b border-kawung-gold/40 pb-6">
-                <span class="font-script text-3xl text-dark-gold">${t('wsScript')}</span>
-                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('wsTag')}</p>
-                <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('wsHeading')}</h2>
-                <p class="mt-2 max-w-3xl text-xs leading-relaxed text-emerald sm:text-sm">${t('wsDesc')}</p>
+              <!-- Centered Title Strip matching reference PROGRAM AT A GLANCE -->
+              <div class="border-b border-kawung-gold/40 pb-6 text-center">
+                <span class="iomu-fly-up block font-script text-3xl text-dark-gold" style="--fly-i:0">${t('wsScript')}</span>
+                <p class="iomu-fly-up font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold" style="--fly-i:1">${t('wsTag')}</p>
+                <h2 class="iomu-fly-up mt-1 font-display text-2xl font-extrabold uppercase tracking-wide text-keraton sm:text-4xl" style="--fly-i:2">${t('wsHeading')}</h2>
+                <p class="iomu-fly-up mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-emerald sm:text-sm" style="--fly-i:3">${t('wsDesc')}</p>
               </div>
 
-              <div class="mt-8 grid gap-8 lg:grid-cols-12">
-                <!-- Left 8 Columns: 5 Workshop Accordions -->
-                <div class="lg:col-span-8">
-                  <div id="iomu-workshop-accordion" class="iomu-ws-acc-list"></div>
-                </div>
-
-                <!-- Right 4 Columns: Venue Photo Preview, Registration CTAs & Navigation Menu -->
-                <aside class="lg:col-span-4 space-y-5">
-                  <div class="iomu-ws-side-card">
-                    <div class="iomu-ws-photo-wrap">
-                      <img src="${galleryBase}/gallery-10.jpg" alt="IOMU Workshop Venue Preview" />
-                      <span class="iomu-ws-photo-badge">${t('wsSidebarPhotoBadge')}</span>
-                    </div>
-                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-side-btn-primary">
-                      ${t('wsSidebarRegister')} ↗
-                    </a>
-                    <button id="iomu-ws-rundown-btn" type="button" class="iomu-ws-side-btn-secondary">
-                      ${t('wsSidebarRundown')}
-                    </button>
+              <!-- 2-Column Layout: Left Program at a Glance + Event Photo, Right Floating Action & More Details -->
+              <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+                <!-- Left Column: Stacked Event Details, Overview, 6 Components & Group Photo -->
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="iomu-fly-left space-y-0.5 text-sm font-extrabold text-keraton sm:text-base" style="--fly-i:1">
+                    <p>${t('wsEventTitle')}</p>
+                    <p class="text-emerald">${t('wsEventVenue')}</p>
+                    <p class="text-dark-gold">${t('wsEventDate')}</p>
                   </div>
 
-                  <div class="iomu-ws-menu-box">
-                    <div class="iomu-ws-menu-head">${t('wsSidebarMenuTitle')}</div>
-                    <nav class="iomu-ws-menu-list" aria-label="Workshop Program Navigation">
+                  <p class="iomu-fly-left text-xs leading-relaxed text-keraton sm:text-sm" style="--fly-i:2">
+                    ${t('wsOverviewPara')}
+                  </p>
+
+                  <p class="iomu-fly-left text-xs font-semibold leading-relaxed text-emerald sm:text-sm" style="--fly-i:3">
+                    ${t('wsThemeLead')}
+                  </p>
+
+                  <ul class="space-y-1.5 pl-5 text-xs font-semibold text-keraton list-disc sm:text-sm">
+                    ${t('wsBullets')
+                      .map(
+                        (item, idx) => `<li class="iomu-fly-left" style="--fly-i:${Math.min(idx + 4, 10)}">${item}</li>`
+                      )
+                      .join('')}
+                  </ul>
+
+                  <p class="iomu-fly-left text-xs leading-relaxed text-emerald sm:text-sm" style="--fly-i:9">
+                    ${t('wsSchedulePointer')}
+                  </p>
+
+                  <div class="iomu-fly-up pt-2" style="--fly-i:10">
+                    <figure class="overflow-hidden rounded-2xl border-2 border-kawung-gold/65 bg-keraton shadow-md">
+                      <img src="${galleryBase}/gallery-10.jpg" alt="IOMU Community Scientific Session" class="h-56 w-full object-cover sm:h-64" />
+                    </figure>
+                  </div>
+                </div>
+
+                <!-- Right Column: Floating White Elevated Card (Access Event Rundown + MORE DETAILS list) -->
+                <aside class="lg:col-span-5">
+                  <div class="iomu-ws-side-card iomu-fly-right" style="--fly-i:3">
+                    <button id="iomu-ws-rundown-btn" type="button" class="iomu-ws-side-btn-primary">
+                      ${t('wsAccessRundownHero')} ↓
+                    </button>
+
+                    <p class="iomu-prog-more-title">${t('wsMoreDetailsTitle')}</p>
+                    <div class="iomu-prog-more-list">
                       ${[
-                        { id: 'home', label: t('wsMenuBackHome') },
-                        { id: 'about', label: t('wsMenuAbout') },
-                        { id: 'program', label: t('wsMenuSchedule') },
-                        { id: 'speakers', label: t('wsMenuSpeakers') },
-                        { id: 'gallery', label: t('wsMenuGallery') },
-                        { id: 'accommodation', label: t('wsMenuAccommodation') },
+                        { key: 'conference', title: t('wsMoreConf'), sub: t('wsMoreConfSub') },
+                        { key: 'workshop', title: t('wsMoreWorkshop'), sub: t('wsMoreWorkshopSub') },
+                        { key: 'pricing', title: t('wsMorePricing'), sub: t('wsMorePricingSub') },
+                        { key: 'oral-poster', title: t('wsMoreOralPoster'), sub: t('wsMoreOralPosterSub') },
                       ]
                         .map(
-                          (item) => `<button type="button" data-ws-menu-nav="${item.id}" class="iomu-ws-menu-link"><span>${item.label}</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+                          (item, idx) => `
+                        <button type="button" data-open-program-detail="${item.key}" class="iomu-prog-more-btn iomu-fly-right" style="--fly-i:${idx + 4}">
+                          <span class="iomu-prog-more-left">
+                            <span class="iomu-prog-more-icon" aria-hidden="true">
+                              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span>
+                              <span class="iomu-prog-more-name">${item.title}</span>
+                              <span class="iomu-prog-more-sub">${item.sub}</span>
+                            </span>
+                          </span>
+                          <span class="iomu-prog-more-pill">${t('wsClickInspect')}</span>
+                        </button>`
                         )
                         .join('')}
-                    </nav>
+                    </div>
                   </div>
                 </aside>
               </div>
@@ -4046,6 +4404,8 @@ ${arcRowHtml('sem')}
 
       <div id="iomu-gallery-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/85 p-3 sm:p-6 backdrop-blur-sm"></div>
 
+      <div id="iomu-program-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-3 sm:p-6 backdrop-blur-sm"></div>
+
       <div id="iomu-policy-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm">
         <div class="relative w-full max-w-lg rounded-3xl border-2 border-kawung-gold bg-ivory p-6 text-keraton shadow-keraton">
           <div class="flex items-center justify-between border-b border-kawung-gold/40 pb-3">
@@ -4081,8 +4441,8 @@ ${arcRowHtml('sem')}
     `;
 
     bindUIEvents();
+    ensureWorkshopStyles();
     renderSpeakersLists();
-    renderWorkshopAccordion();
     renderProgramGrid();
     renderAgendaPanel();
     initPolaroidCarousel();
@@ -4190,6 +4550,12 @@ ${arcRowHtml('sem')}
     if (wsRundownBtn) {
       wsRundownBtn.addEventListener('click', () => navigateToChapter('program'));
     }
+
+    document.querySelectorAll('[data-open-program-detail]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openProgramDetailModal(btn.getAttribute('data-open-program-detail') || 'conference');
+      });
+    });
 
     document.querySelectorAll('[data-ws-menu-nav]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4419,6 +4785,8 @@ ${arcRowHtml('sem')}
       if (pol) pol.classList.add('hidden');
       const gal = document.getElementById('iomu-gallery-modal');
       if (gal) gal.classList.add('hidden');
+      const progModal = document.getElementById('iomu-program-detail-modal');
+      if (progModal) progModal.classList.add('hidden');
     }
   });
 
