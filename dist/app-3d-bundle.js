@@ -179,7 +179,7 @@
       spScript: 'Distinguished Faculty',
       spTag: '04 / 08 · Speaker Exhibition Colonnade',
       spHeading: 'Speakers & Experts',
-      spDesc: 'Two dedicated speaker lineups: <strong>15 Workshop Speakers</strong> and <strong>42 Symposium Speakers</strong>. Official names and portraits follow Scientific Committee confirmation. Drag or swipe to explore, click a photo to view the profile.',
+      spDesc: 'Two dedicated speaker lineups: <strong>10 Confirmed Workshop Speakers</strong> and <strong>42 Symposium Speakers</strong>. Drag or swipe to explore, click a photo to view the full profile.',
       spSearchPlaceholder: 'Search name, role, or institution…',
       wsListTitle: '1. Workshop Speakers',
       wsListSub: 'Clinical & practical hands-on workshop instructors (Photo · Name · Position/Role)',
@@ -386,7 +386,7 @@
       spScript: 'Jajaran Pakar',
       spTag: '04 / 08 · Galeri Pameran Pembicara',
       spHeading: 'Pembicara & Pakar',
-      spDesc: 'Dua deretan narasumber: <strong>15 Pembicara Workshop</strong> dan <strong>42 Pembicara Seminar</strong>. Nama dan foto resmi menyusul setelah konfirmasi Komite Ilmiah. Seret atau geser untuk menjelajah, klik foto untuk melihat profil.',
+      spDesc: 'Dua deretan narasumber: <strong>10 Pembicara Workshop Terkonfirmasi</strong> dan <strong>42 Pembicara Symposium</strong>. Seret atau geser untuk menjelajah, klik foto untuk melihat profil lengkap.',
       spSearchPlaceholder: 'Cari nama, jabatan, atau institusi…',
       wsListTitle: '1. Pembicara Workshop',
       wsListSub: 'Instruktur praktik klinis & teknis workshop (Foto · Nama · Jabatan/Peran)',
@@ -510,24 +510,97 @@
     [9.0, 0, -161],
   ];
 
-  const WORKSHOP_SPEAKERS = WORKSHOP_ROLES.map((role, idx) => {
+  const WORKSHOP_SPEAKERS_DATA = [
+    {
+      name: 'Dr. dr. Aria Kekalih, MTI, SpKKLP, MKK',
+      wsCode: 'Workshop 1',
+      wsTitle: { en: 'Workshop 1: Human-in-the-Loop AI in Occupational Medicine', id: 'Workshop 1: Human-in-the-Loop AI dalam Kedokteran Okupasi' },
+      role: { en: 'Speaker — Workshop 1: Human-in-the-Loop AI in Occupational Medicine', id: 'Pembicara — Workshop 1: Human-in-the-Loop AI dalam Kedokteran Okupasi' },
+      titles: { en: 'MTI, SpKKLP, MKK', id: 'MTI, SpKKLP, MKK' },
+    },
+    {
+      name: 'Dr.dr. Ade Mutiara, MKK, SpOK, FACOEM',
+      wsCode: 'Workshop 1',
+      wsTitle: { en: 'Workshop 1: Human-in-the-Loop AI in Occupational Medicine', id: 'Workshop 1: Human-in-the-Loop AI dalam Kedokteran Okupasi' },
+      role: { en: 'Speaker — Workshop 1: Human-in-the-Loop AI in Occupational Medicine', id: 'Pembicara — Workshop 1: Human-in-the-Loop AI dalam Kedokteran Okupasi' },
+      titles: { en: 'MKK, SpOK, FACOEM', id: 'MKK, SpOK, FACOEM' },
+    },
+    {
+      name: 'dr. Royanul Arief, MM–K3L',
+      wsCode: 'Workshop 2',
+      wsTitle: { en: 'Workshop 2: Advanced Health Impact Assessment', id: 'Workshop 2: Advanced Health Impact Assessment' },
+      role: { en: 'Speaker — Workshop 2: Advanced Health Impact Assessment', id: 'Pembicara — Workshop 2: Advanced Health Impact Assessment' },
+      titles: { en: 'MM–K3L', id: 'MM–K3L' },
+    },
+    {
+      name: 'dr. Arif Hening Mustikaningrum, MKK, Sp.Ok',
+      wsCode: 'Workshop 2',
+      wsTitle: { en: 'Workshop 2: Advanced Health Impact Assessment', id: 'Workshop 2: Advanced Health Impact Assessment' },
+      role: { en: 'Speaker — Workshop 2: Advanced Health Impact Assessment', id: 'Pembicara — Workshop 2: Advanced Health Impact Assessment' },
+      titles: { en: 'MKK, Sp.Ok', id: 'MKK, Sp.Ok' },
+    },
+    {
+      name: 'Prof. Dr. dr. Dewi S. Soemarko, MS, SpOk(K)',
+      wsCode: 'Workshop 3',
+      wsTitle: { en: 'Workshop 3: Fatigue Risk Management', id: 'Workshop 3: Fatigue Risk Management' },
+      role: { en: 'Speaker — Workshop 3: Fatigue Risk Management', id: 'Pembicara — Workshop 3: Fatigue Risk Management' },
+      titles: { en: 'MS, SpOk(K)', id: 'MS, SpOk(K)' },
+    },
+    {
+      name: 'dr. Nuri Purwito Adi, MSc, MKK, SpOk(K), PhD',
+      wsCode: 'Workshop 3',
+      wsTitle: { en: 'Workshop 3: Fatigue Risk Management', id: 'Workshop 3: Fatigue Risk Management' },
+      role: { en: 'Speaker — Workshop 3: Fatigue Risk Management', id: 'Pembicara — Workshop 3: Fatigue Risk Management' },
+      titles: { en: 'MSc, MKK, SpOk(K), PhD', id: 'MSc, MKK, SpOk(K), PhD' },
+    },
+    {
+      name: 'Dr. Ir. Adithya Sudiarno, ST, IDipNEBOSH, MT, ACPE',
+      wsCode: 'Workshop 4',
+      wsTitle: { en: 'Workshop 4: Work-Related Musculoskeletal Disorders', id: 'Workshop 4: Work-Related Musculoskeletal Disorders' },
+      role: { en: 'Speaker — Workshop 4: Work-Related Musculoskeletal Disorders', id: 'Pembicara — Workshop 4: Work-Related Musculoskeletal Disorders' },
+      titles: { en: 'ST, IDipNEBOSH, MT, ACPE', id: 'ST, IDipNEBOSH, MT, ACPE' },
+    },
+    {
+      name: 'dr. Radite Nusasenjaya, MKK, Sp.Ok',
+      wsCode: 'Workshop 4',
+      wsTitle: { en: 'Workshop 4: Work-Related Musculoskeletal Disorders', id: 'Workshop 4: Work-Related Musculoskeletal Disorders' },
+      role: { en: 'Speaker — Workshop 4: Work-Related Musculoskeletal Disorders', id: 'Pembicara — Workshop 4: Work-Related Musculoskeletal Disorders' },
+      titles: { en: 'MKK, Sp.Ok', id: 'MKK, Sp.Ok' },
+    },
+    {
+      name: 'Prof. dr. Muchtaruddin Mansyur, MS, Sp.Ok, Subsp. ToksiKO(K), Ph.D',
+      wsCode: 'Workshop 5',
+      wsTitle: { en: 'Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)', id: 'Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)' },
+      role: { en: 'Speaker — Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)', id: 'Pembicara — Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)' },
+      titles: { en: 'MS, Sp.Ok, Subsp. ToksiKO(K), Ph.D', id: 'MS, Sp.Ok, Subsp. ToksiKO(K), Ph.D' },
+    },
+    {
+      name: 'Dr. dr. Suryo Wibowo, MKK, Sp.Ok, Subsp. PsiKO(K)',
+      wsCode: 'Workshop 5',
+      wsTitle: { en: 'Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)', id: 'Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)' },
+      role: { en: 'Speaker — Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)', id: 'Pembicara — Workshop 5: Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)' },
+      titles: { en: 'MKK, Sp.Ok, Subsp. PsiKO(K)', id: 'MKK, Sp.Ok, Subsp. PsiKO(K)' },
+    },
+  ];
+
+  const WORKSHOP_SPEAKERS = WORKSHOP_SPEAKERS_DATA.map((item, idx) => {
     const num = String(idx + 1).padStart(2, '0');
     const coord = GALLERY_COORDS[idx % GALLERY_COORDS.length];
     return {
       id: `workshop-speaker-${num}`,
       track: 'workshop',
       photo: null, // isi URL/path foto resmi, mis. './assets/brand/speakers/ws-01.jpg'
-      slotLabel: { en: `Workshop Faculty ${num}`, id: `Instruktur Workshop ${num}` },
-      fullName: { en: 'To Be Announced', id: 'Akan Diumumkan' },
-      titles: { en: 'Academic & Specialist Titles — TBA', id: 'Gelar Akademik & Spesialis — TBA' },
-      positionTitle: role,
-      institution: { en: 'Institution To Be Announced', id: 'Institusi Akan Diumumkan' },
-      presentationTitle: { en: 'Workshop Session Topic To Be Announced', id: 'Topik Sesi Workshop Akan Diumumkan' },
+      slotLabel: { en: `${item.wsCode} · Speaker`, id: `${item.wsCode} · Pembicara` },
+      fullName: { en: item.name, id: item.name },
+      titles: item.titles,
+      positionTitle: item.role,
+      institution: { en: 'IOMU XIX Solo 2027 Faculty', id: 'Instruktur IOMU XIX Solo 2027' },
+      presentationTitle: item.wsTitle,
       biography: {
-        en: 'Confirmed workshop instructor portrait, full name, institutional affiliation, and session outline will be published upon Scientific Committee confirmation.',
-        id: 'Foto, nama lengkap, afiliasi institusi, dan ringkasan materi instruktur workshop akan dipublikasikan setelah konfirmasi resmi Komite Ilmiah.',
+        en: `Confirmed speaker for ${item.wsTitle.en} at IOMU XIX Solo 2027 (Friday, May 7, 2027 at Hotel Alila Solo). Portrait and detailed biography to follow.`,
+        id: `Pembicara terkonfirmasi untuk ${item.wsTitle.id} pada IOMU XIX Solo 2027 (Jumat, 7 Mei 2027 di Hotel Alila Solo). Foto dan biografi lengkap menyusul.`,
       },
-      status: 'Coming Soon',
+      status: 'Confirmed',
       position: coord,
       cameraFocusPos: [coord[0] < 0 ? -3.5 : 3.5, 3.2, coord[2] + 6],
       cameraLookAt: [coord[0], 2.3, coord[2]],
@@ -723,7 +796,7 @@
       { index: 1, code: '01 / 08', id: 'home', menuLabel: { en: 'Home', id: 'Beranda' }, title: { en: 'Welcome to Solo', id: 'Selamat Datang di Solo' }, subtitle: { en: 'Opening Gunungan & Chairperson Welcomes', id: 'Gerbang Gunungan & Sambutan Pimpinan' }, progressStart: 0.0, progressEnd: 0.125 },
       { index: 2, code: '02 / 08', id: 'about', menuLabel: { en: 'About Us', id: 'Tentang Kami' }, title: { en: 'About IOMU 2027', id: 'Tentang IOMU 2027' }, subtitle: { en: 'Know More About Our Grand Event', id: 'Kenali Lebih Dekat Acara Kami' }, progressStart: 0.125, progressEnd: 0.25 },
       { index: 3, code: '03 / 08', id: 'workshops', menuLabel: { en: 'Program', id: 'Program' }, title: { en: 'Workshops & Symposia', id: 'Workshop & Simposium' }, subtitle: { en: 'May 7 Workshop · May 8–9 Conference', id: '7 Mei Workshop · 8–9 Mei Konferensi' }, progressStart: 0.25, progressEnd: 0.375 },
-      { index: 4, code: '04 / 08', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '15 Workshop Faculty & 40+ Conference Speakers', id: '15 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.375, progressEnd: 0.50 },
+      { index: 4, code: '04 / 08', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '10 Workshop Faculty & 40+ Symposium Speakers', id: '10 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.375, progressEnd: 0.50 },
       { index: 5, code: '05 / 08', id: 'gallery', menuLabel: { en: 'Gallery', id: 'Galeri' }, title: { en: 'Gallery — Past Moments', id: 'Galeri — Post Moments' }, subtitle: { en: 'IOMU Documentation & Highlights', id: 'Dokumentasi & Sorotan IOMU' }, progressStart: 0.50, progressEnd: 0.625 },
       { index: 6, code: '06 / 08', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Explore Solo', id: 'Jelajah Solo' }, title: { en: 'Explore Solo', id: 'Jelajah Solo' }, subtitle: { en: 'Surakarta Heritage & Cultural Stories', id: 'Warisan Budaya & Destinasi Solo' }, progressStart: 0.625, progressEnd: 0.75 },
       { index: 7, code: '07 / 08', id: 'accommodation', menuLabel: { en: 'Accommodation', id: 'Akomodasi' }, title: { en: 'Venue & Accommodation', id: 'Venue & Akomodasi' }, subtitle: { en: 'Alila Solo & Partner Alternatives', id: 'Alila Solo & Pilihan Sekitar' }, progressStart: 0.75, progressEnd: 0.875 },
@@ -1200,7 +1273,7 @@
     workshopSpeakers: WORKSHOP_SPEAKERS,
     conferenceSpeakers: CONFERENCE_SPEAKERS,
     agendaDays: [
-      { id: 'day-1', label: { en: 'Day 1 · Workshop', id: 'Hari 1 · Workshop' }, fullDate: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, headline: { en: 'Day 1 — Friday, May 7, 2027: Five Hands-On Workshops', id: 'Hari 1 — Jumat, 7 Mei 2027: Lima Workshop Praktik Langsung' }, summary: { en: 'Five hands-on workshops at Alila Solo: (1) Human-in-the-loop AI in occupational medicine, (2) Advanced health impact assessment, (3) Fatigue risk management in high-risk industries, (4) Work-related musculoskeletal disorders, and (5) Etiologic reasoning (etiognosis).', id: 'Lima workshop praktik langsung di Alila Solo: (1) Human-in-the-loop AI dalam kedokteran okupasi, (2) Health Impact Assessment lanjut, (3) Manajemen risiko kelelahan di industri berisiko tinggi, (4) Gangguan muskuloskeletal akibat kerja, dan (5) Penalaran etiologis (etiognosis).' }, status: 'Workshop Day', worldPosition: [-5.5, 0, -176], session: { id: 'day1-tba-1', timeRange: { en: 'May 7, 2027 · Workshop Tracks', id: '7 Mei 2027 · Jalur Workshop' }, category: { en: 'Hands-On Workshops', id: 'Workshop Praktik' }, title: { en: '5 Concurrent Occupational Medicine Workshops', id: '5 Workshop Kedokteran Okupasi' }, speaker: { en: '15 Workshop Faculty', id: '15 Instruktur Workshop' }, room: 'Hotel Alila Solo', description: { en: '1. Human-in-the-loop AI in occupational medicine · 2. Advanced health impact assessment · 3. Fatigue risk management in high-risk industries · 4. Work-related musculoskeletal disorders · 5. Etiologic reasoning (etiognosis). Detailed room & hour schedule to follow.', id: '1. Human-in-the-loop AI dalam kedokteran okupasi · 2. Penilaian dampak kesehatan (HIA) lanjut · 3. Manajemen risiko kelelahan di industri berisiko tinggi · 4. Gangguan muskuloskeletal akibat kerja · 5. Penalaran etiologis (etiognosis). Jadwal jam dan ruang rinci menyusul.' } } },
+      { id: 'day-1', label: { en: 'Day 1 · Workshop', id: 'Hari 1 · Workshop' }, fullDate: { en: 'Friday, May 7, 2027', id: 'Jumat, 7 Mei 2027' }, headline: { en: 'Day 1 — Friday, May 7, 2027: Five Hands-On Workshops', id: 'Hari 1 — Jumat, 7 Mei 2027: Lima Workshop Praktik Langsung' }, summary: { en: 'Five hands-on workshops at Alila Solo: (1) Human-in-the-loop AI in occupational medicine, (2) Advanced health impact assessment, (3) Fatigue risk management in high-risk industries, (4) Work-related musculoskeletal disorders, and (5) Etiologic reasoning (etiognosis).', id: 'Lima workshop praktik langsung di Alila Solo: (1) Human-in-the-loop AI dalam kedokteran okupasi, (2) Health Impact Assessment lanjut, (3) Manajemen risiko kelelahan di industri berisiko tinggi, (4) Gangguan muskuloskeletal akibat kerja, dan (5) Penalaran etiologis (etiognosis).' }, status: 'Workshop Day', worldPosition: [-5.5, 0, -176], session: { id: 'day1-tba-1', timeRange: { en: 'May 7, 2027 · Workshop Tracks', id: '7 Mei 2027 · Jalur Workshop' }, category: { en: 'Hands-On Workshops', id: 'Workshop Praktik' }, title: { en: '5 Concurrent Occupational Medicine Workshops', id: '5 Workshop Kedokteran Okupasi' }, speaker: { en: '10 Workshop Faculty', id: '10 Instruktur Workshop' }, room: 'Hotel Alila Solo', description: { en: '1. Human-in-the-loop AI in occupational medicine · 2. Advanced health impact assessment · 3. Fatigue risk management in high-risk industries · 4. Work-related musculoskeletal disorders · 5. Etiologic reasoning (etiognosis). Detailed room & hour schedule to follow.', id: '1. Human-in-the-loop AI dalam kedokteran okupasi · 2. Penilaian dampak kesehatan (HIA) lanjut · 3. Manajemen risiko kelelahan di industri berisiko tinggi · 4. Gangguan muskuloskeletal akibat kerja · 5. Penalaran etiologis (etiognosis). Jadwal jam dan ruang rinci menyusul.' } } },
       { id: 'day-2', label: { en: 'Day 2 · Conference', id: 'Hari 2 · Konferensi' }, fullDate: { en: 'Saturday, May 8, 2027', id: 'Sabtu, 8 Mei 2027' }, headline: { en: 'Day 2 — Saturday, May 8, 2027: Conference & Symposium', id: 'Hari 2 — Sabtu, 8 Mei 2027: Konferensi & Simposium' }, summary: { en: 'Opening ceremony, plenary lectures with ILO, ICOH, and IOMSC experts, concurrent symposium sessions, and oral/poster presentations at Hotel Alila Solo.', id: 'Upacara pembukaan, kuliah pleno bersama pakar ILO, ICOH, dan IOMSC, simposium paralel, serta presentasi oral/poster di Hotel Alila Solo.' }, status: 'Conference Day 1', worldPosition: [0, 0, -184], session: { id: 'day2-tba-1', timeRange: { en: 'May 8, 2027 · Symposium Day 1', id: '8 Mei 2027 · Hari Simposium 1' }, category: { en: 'Plenary & Symposium', id: 'Pleno & Simposium' }, title: { en: 'Plenary Lectures, Symposia & Oral/Poster Presentations', id: 'Kuliah Pleno, Simposium & Presentasi Ilmiah' }, speaker: { en: 'International & National Faculty', id: 'Pakar Internasional & Nasional' }, room: 'Grand Ballroom, Hotel Alila Solo', description: { en: 'Topics cover occupational health systems, fitness for work & rehabilitation, metabolic disease, psychosocial risks & mental health, and occupational disease recognition across diverse industries.', id: 'Topik meliputi sistem kesehatan kerja, kelaikan kerja & rehabilitasi, penyakit metabolik, risiko psikososial & kesehatan mental, serta pengenalan penyakit akibat kerja.' } } },
       { id: 'day-3', label: { en: 'Day 3 · Conference', id: 'Hari 3 · Konferensi' }, fullDate: { en: 'Sunday, May 9, 2027', id: 'Minggu, 9 Mei 2027' }, headline: { en: 'Day 3 — Sunday, May 9, 2027: Conference & Closing', id: 'Hari 3 — Minggu, 9 Mei 2027: Konferensi & Penutupan' }, summary: { en: 'Parallel symposia across construction, transportation, logistics, agriculture, mining, oil & gas, and informal enterprises, policy dialogue, and closing ceremony.', id: 'Simposium paralel sektor konstruksi, transportasi, logistik, pertanian, pertambangan, migas, dan sektor informal, dialog kebijakan, serta penutupan acara.' }, status: 'Conference Day 2', worldPosition: [5.5, 0, -192], session: { id: 'day3-tba-1', timeRange: { en: 'May 9, 2027 · Symposium Day 2', id: '9 Mei 2027 · Hari Simposium 2' }, category: { en: 'Symposium & Closing', id: 'Simposium & Penutupan' }, title: { en: 'Industry-Specific Symposia, Awards & Closing', id: 'Simposium Lintas Sektor, Penghargaan & Penutupan' }, speaker: { en: 'Symposium Faculty & Organizing Committee', id: 'Pembicara Simposium & Panitia' }, room: 'Grand Ballroom, Hotel Alila Solo', description: { en: 'Industry-focused sessions, scientific presentation awards, and closing remarks for IOMU XIX at Hotel Alila Solo.', id: 'Sesi khusus sektor industri, penghargaan presentasi ilmiah, dan penutupan resmi IOMU XIX di Hotel Alila Solo.' } } },
     ],
