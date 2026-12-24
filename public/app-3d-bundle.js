@@ -4631,16 +4631,16 @@ ${arcRowHtml('sem')}
       </main>
 
       <footer class="relative z-20 overflow-hidden border-t border-kawung-gold/40 bg-keraton text-ivory">
-        <!-- Swipe In / Swipe Out Video Banner with White IOMU Logo on Left -->
-        <div class="relative mx-auto max-w-5xl px-4 py-8 sm:py-12">
-          <div id="iomu-footer-banner" class="iomu-swipe-banner is-out relative overflow-hidden rounded-3xl border-2 border-kawung-gold shadow-keraton bg-keraton/95">
+        <!-- Swipe In / Swipe Out Full-Bleed Video Banner with White IOMU Logo on Left -->
+        <div class="relative w-full">
+          <div id="iomu-footer-banner" class="iomu-swipe-banner is-out relative w-full overflow-hidden bg-keraton" style="height:clamp(280px,42vw,520px);">
             <!-- Looping Video Background -->
-            <video src="${ASSETS.footerBannerVideo}" poster="${ASSETS.footerDelegatesPhoto}" autoplay muted loop playsinline preload="auto" class="h-64 sm:h-80 md:h-[380px] w-full object-cover object-center" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;min-height:260px;"></video>
+            <video src="${ASSETS.footerBannerVideo}" poster="${ASSETS.footerDelegatesPhoto}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;"></video>
             <!-- Soft Left Gradient Vignette for optimal white logo contrast -->
             <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg, rgba(12,30,27,0.72) 0%, rgba(12,30,27,0.34) 40%, rgba(12,30,27,0.04) 75%, rgba(12,30,27,0) 100%);"></div>
             <!-- White IOMU 2027 Logo positioned on the left (open area) -->
-            <div class="absolute inset-0 flex items-center justify-start p-6 sm:p-10 pointer-events-none" style="padding-left:clamp(1.5rem,5vw,3.5rem);">
-              <img src="${ASSETS.logoFooterWhite}" alt="IOMU SOLO 2027" class="iomu-banner-logo object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]" style="width:clamp(180px,32vw,340px);max-width:52%;height:auto;" />
+            <div class="absolute inset-0 flex items-center justify-start pointer-events-none" style="padding:1.5rem clamp(2rem,7vw,6.5rem);">
+              <img src="${ASSETS.logoFooterWhite}" alt="IOMU SOLO 2027" class="iomu-banner-logo object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]" style="width:clamp(190px,30vw,390px);max-width:48%;height:auto;" />
             </div>
           </div>
         </div>
