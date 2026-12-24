@@ -72,8 +72,8 @@
       sponsorsSub: 'Sponsored by — Official sponsor logos & partners coming soon',
       invitedSpeakersBadge: 'Invited Speakers — Official portraits & confirmations coming soon',
       galleryScript: 'Past Moments',
-      galleryTag: 'Previous IOMU Documentation',
-      galleryHeading: 'Gallery — Past IOMU Highlights',
+      galleryTag: '05 / 08 · Previous IOMU Documentation (Post Moments)',
+      galleryHeading: 'Gallery — Past Moments Highlights',
       galleryDesc: 'Relive the spirit, scientific exchange, and camaraderie from previous Indonesian Occupational Medicine Updates (IOMU) editions before we gather in Surakarta.',
       newsScript: 'Latest Updates',
       newsTag: 'Announcements & Releases',
@@ -205,7 +205,7 @@
       agHeading: 'Conference Agenda',
       agLocationPrefix: 'Venue',
       exScript: 'Explore Solo',
-      exTag: '06 / 08 · Experience Surakarta — Heritage & Stories',
+      exTag: '06 / 08 · Explore Solo — Heritage & Stories',
       exHeading: 'Iconic Destinations & Cultural Stories of Surakarta',
       exDesc: 'Discover the history, royal architecture, batik craftsmanship, culinary gems, and creative spaces across Solo. Click any destination card to read the full story or open Google Maps.',
       exVenueBadge: 'Conference Venue: Hotel Alila Solo',
@@ -279,8 +279,8 @@
       sponsorsSub: 'Disponsori oleh — Logo sponsor & mitra resmi segera hadir',
       invitedSpeakersBadge: 'Pembicara Undangan — Foto & konfirmasi resmi segera hadir',
       galleryScript: 'Kilas Balik',
-      galleryTag: 'Dokumentasi IOMU Terdahulu',
-      galleryHeading: 'Galeri — Sorotan IOMU Sebelumnya',
+      galleryTag: '05 / 08 · Dokumentasi IOMU Terdahulu (Post Moments)',
+      galleryHeading: 'Galeri — Sorotan Post Moments',
       galleryDesc: 'Mengenang kembali semangat kebersamaan dan pertukaran ilmiah dari perhelatan Indonesian Occupational Medicine Updates (IOMU) edisi sebelumnya.',
       newsScript: 'Kabar Terbaru',
       newsTag: 'Pengumuman & Rilis',
@@ -412,7 +412,7 @@
       agHeading: 'Agenda Konferensi',
       agLocationPrefix: 'Lokasi',
       exScript: 'Jelajah Solo',
-      exTag: '06 / 08 · Menjelajahi Surakarta — Destinasi & Cerita',
+      exTag: '06 / 08 · Jelajah Solo — Destinasi & Cerita',
       exHeading: 'Destinasi Ikonik & Narasi Budaya Surakarta',
       exDesc: 'Temukan kisah sejarah, arsitektur keraton, kampung batik, pasar bersejarah, hingga ruang kreatif kota Solo. Klik kartu destinasi untuk membaca narasi lengkap atau membuka peta lokasi.',
       exVenueBadge: 'Lokasi Konferensi: Hotel Alila Solo',
@@ -717,8 +717,8 @@
       { index: 2, code: '02 / 08', id: 'about', menuLabel: { en: 'About Us', id: 'Tentang Kami' }, title: { en: 'About IOMU 2027', id: 'Tentang IOMU 2027' }, subtitle: { en: 'Know More About Our Grand Event', id: 'Kenali Lebih Dekat Acara Kami' }, progressStart: 0.125, progressEnd: 0.25 },
       { index: 3, code: '03 / 08', id: 'workshops', menuLabel: { en: 'Program', id: 'Program' }, title: { en: 'Workshops & Symposia', id: 'Workshop & Simposium' }, subtitle: { en: 'May 7 Workshop · May 8–9 Conference', id: '7 Mei Workshop · 8–9 Mei Konferensi' }, progressStart: 0.25, progressEnd: 0.375 },
       { index: 4, code: '04 / 08', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '15 Workshop Faculty & 40+ Conference Speakers', id: '15 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.375, progressEnd: 0.50 },
-      { index: 5, code: '05 / 08', id: 'program', menuLabel: { en: 'Schedule', id: 'Jadwal' }, title: { en: 'Conference Agenda', id: 'Agenda Konferensi' }, subtitle: { en: 'Three-Day Golden Scientific Pathway', id: 'Jalur Ilmiah Tiga Hari Acara' }, progressStart: 0.50, progressEnd: 0.625 },
-      { index: 6, code: '06 / 08', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Gallery & Solo', id: 'Galeri & Solo' }, title: { en: 'Gallery & Surakarta', id: 'Galeri & Surakarta' }, subtitle: { en: 'IOMU 2026 Highlights & Heritage Stories', id: 'Sorotan IOMU 2026 & Destinasi Solo' }, progressStart: 0.625, progressEnd: 0.75 },
+      { index: 5, code: '05 / 08', id: 'gallery', menuLabel: { en: 'Gallery', id: 'Galeri' }, title: { en: 'Gallery — Past Moments', id: 'Galeri — Post Moments' }, subtitle: { en: 'IOMU Documentation & Highlights', id: 'Dokumentasi & Sorotan IOMU' }, progressStart: 0.50, progressEnd: 0.625 },
+      { index: 6, code: '06 / 08', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Solo', id: 'Solo' }, title: { en: 'Explore Solo', id: 'Jelajah Solo' }, subtitle: { en: 'Surakarta Heritage & Cultural Stories', id: 'Warisan Budaya & Destinasi Solo' }, progressStart: 0.625, progressEnd: 0.75 },
       { index: 7, code: '07 / 08', id: 'accommodation', menuLabel: { en: 'Accommodation', id: 'Akomodasi' }, title: { en: 'Venue & Accommodation', id: 'Venue & Akomodasi' }, subtitle: { en: 'Alila Solo & Partner Alternatives', id: 'Alila Solo & Pilihan Sekitar' }, progressStart: 0.75, progressEnd: 0.875 },
       { index: 8, code: '08 / 08', id: 'registration', menuLabel: { en: 'Contact Us', id: 'Hubungi Kami' }, title: { en: 'Contact & Registration', id: 'Kontak & Registrasi' }, subtitle: { en: 'Join the Journey at Alila Solo', id: 'Bergabung di Alila Solo' }, progressStart: 0.875, progressEnd: 1.01 },
     ],
@@ -3348,6 +3348,7 @@
       { id: 'workshop', label: t('wsMoreWorkshop') },
       { id: 'pricing', label: t('wsMorePricing') },
       { id: 'oral-poster', label: t('wsMoreOralPoster') },
+      { id: 'rundown', label: isId ? 'Rundown Acara' : 'Event Rundown' },
     ];
     const current = tabs.some((tb) => tb.id === tabKey) ? tabKey : 'conference';
 
@@ -3487,6 +3488,34 @@
             </div>
           </div>
         </div>`;
+    } else if (current === 'rundown') {
+      bodyHtml = `
+        <div class="space-y-4">
+          <div>
+            <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
+              ${isId ? 'Ringkasan Jadwal 3 Hari · 7–9 Mei 2027' : 'Three-Day Event Rundown · May 7–9, 2027'}
+            </span>
+            <h3 class="mt-2 font-display text-xl font-extrabold text-keraton">
+              ${isId ? 'Linimasa Workshop & Konferensi IOMU XIX' : 'IOMU XIX Workshop & Conference Timeline'}
+            </h3>
+          </div>
+          <div class="space-y-3">
+            ${EVENT_DATA.agendaDays
+              .map(
+                (day) => `
+              <article class="rounded-2xl border border-kawung-gold/60 bg-white/95 p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="rounded-full bg-keraton px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-kawung-gold">${L(day.label)}</span>
+                  <span class="text-xs font-bold text-dark-gold">${L(day.fullDate)}</span>
+                </div>
+                <h4 class="mt-2 font-display text-base font-extrabold text-keraton">${L(day.headline)}</h4>
+                <p class="mt-1.5 text-xs leading-relaxed text-emerald sm:text-sm">${L(day.summary)}</p>
+                <p class="mt-2.5 border-t border-kawung-gold/30 pt-2 text-[11px] font-semibold text-keraton">📍 ${day.session.room}</p>
+              </article>`
+              )
+              .join('')}
+          </div>
+        </div>`;
     } else {
       bodyHtml = `
         <div class="space-y-5">
@@ -3567,10 +3596,7 @@
     };
     const rundownBtn = document.getElementById('iomu-prog-modal-rundown');
     if (rundownBtn) {
-      rundownBtn.onclick = () => {
-        modal.classList.add('hidden');
-        navigateToChapter('program');
-      };
+      rundownBtn.onclick = () => openProgramDetailModal('rundown');
     }
     modal.querySelectorAll('[data-prog-modal-tab]').forEach((tabBtn) => {
       tabBtn.addEventListener('click', () => openProgramDetailModal(tabBtn.getAttribute('data-prog-modal-tab')));
@@ -3674,9 +3700,7 @@
     { sel: '#workshops > .pointer-events-auto', fx: 'container-scroll' },
     { sel: '#speakers .iomu-sp-head', fx: 'rise', noScale: true },
     { sel: '#speakers .iomu-sp-row', fx: 'rise', noScale: true, stagger: 140 },
-    { sel: '#program > .pointer-events-auto', fx: 'container-scroll' },
     { sel: '#gallery > .pointer-events-auto', fx: 'container-scroll' },
-    { sel: '#news > .pointer-events-auto', fx: 'container-scroll' },
     { sel: '#explore-solo > .pointer-events-auto', fx: 'rise', noScale: true },
     { sel: '#accommodation > .pointer-events-auto', fx: 'container-scroll' },
     { sel: '#registration > .pointer-events-auto', fx: 'container-scroll' },
@@ -4026,8 +4050,6 @@
         <div class="hidden lg:block border-t border-kawung-gold/25 bg-keraton/35">
           <nav id="iomu-chapter-ribbon" aria-label="Main navigation" class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-1.5 px-6 py-1.5">
             ${EVENT_DATA.chapters.map((c) => `<button type="button" data-nav-chapter="${c.index}" data-scroll-target="${c.id}" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">${L(c.menuLabelObj || c.menuLabel)}</button>`).join('')}
-            <button type="button" data-scroll-target="gallery" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">Gallery</button>
-            <button type="button" data-scroll-target="news" class="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-sans text-xs font-semibold tracking-wide transition text-ivory/90 hover:bg-emerald/70">News</button>
           </nav>
         </div>
 
@@ -4035,8 +4057,6 @@
         <div id="iomu-mobile-menu-drawer" class="${state.mobileMenuOpen ? '' : 'hidden '}border-t border-kawung-gold/30 bg-keraton/95 px-4 py-3 lg:hidden max-h-[70vh] overflow-y-auto">
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
             ${EVENT_DATA.chapters.map((c) => `<button type="button" data-scroll-target="${c.id}" class="rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${state.activeChapterIndex === c.index ? 'border-ivory bg-kawung-gold text-keraton' : 'border-kawung-gold/35 bg-emerald/45 text-ivory hover:border-kawung-gold'}"><span class="block text-[10px] opacity-75">${c.code}</span><span>${L(c.menuLabelObj || c.menuLabel)}</span></button>`).join('')}
-            <button type="button" data-scroll-target="gallery" class="rounded-xl border border-kawung-gold/35 bg-emerald/45 px-3 py-2 text-left text-xs font-semibold text-ivory hover:border-kawung-gold"><span class="block text-[10px] opacity-75">2026</span><span>Gallery</span></button>
-            <button type="button" data-scroll-target="news" class="rounded-xl border border-kawung-gold/35 bg-emerald/45 px-3 py-2 text-left text-xs font-semibold text-ivory hover:border-kawung-gold"><span class="block text-[10px] opacity-75">Info</span><span>News</span></button>
           </div>
           <div class="mt-3 flex flex-wrap gap-2 border-t border-kawung-gold/25 pt-3 sm:hidden">
             <button id="iomu-btn-map-mobile" type="button" class="flex-1 rounded-xl border border-kawung-gold/70 bg-emerald/70 px-3 py-2 text-xs font-semibold text-ivory">${t('journeyMap')}</button>
@@ -4066,30 +4086,6 @@
                   <p class="mx-auto max-w-3xl font-display text-xs font-semibold italic leading-relaxed text-ivory/95 sm:text-base md:text-lg">
                     &ldquo;${EVENT_DATA.theme}&rdquo;
                   </p>
-                  <!-- Combined Event Details without Ellipse Box, centered -->
-                  <div class="mx-auto max-w-2xl space-y-1 py-1 text-center">
-                    <p class="font-display text-xs font-extrabold tracking-wide text-light-gold sm:text-base">
-                      ${t('whenLabel')} &middot; Surakarta, Indonesia
-                    </p>
-                    <p class="text-[11px] font-medium tracking-wide text-ivory/85 sm:text-sm">
-                      ${t('venueBadge')}
-                    </p>
-                  </div>
-                  <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
-                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="w-full sm:w-auto text-center rounded-full border border-kawung-gold/80 bg-emerald px-7 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-kawung-gold hover:text-keraton sm:text-sm">${t('bookReservation')}</a>
-                    <button type="button" data-scroll-target="about" class="w-full sm:w-auto text-center rounded-full bg-kawung-gold px-7 py-3 font-display text-xs font-extrabold tracking-wider text-keraton transition hover:bg-light-gold sm:text-sm">${t('exploreCta')}</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Co-Branding & Associate Collaborators Bar (IOMU - IDI - PERDOKI + ILO, ICOH, IOMSC) -->
-              <div class="rounded-3xl border border-kawung-gold/60 bg-ivory/95 p-5 text-center text-keraton shadow-keraton backdrop-blur-md">
-                <p class="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-dark-gold">${t('associatesTitle')}</p>
-                <div class="mt-3 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-                  ${renderCobrandPill('light', 'md')}
-                  <div class="flex flex-wrap items-center justify-center gap-2.5">
-                    ${EVENT_DATA.associates.map((a) => `<span title="${a.full}" class="rounded-full border border-kawung-gold/70 bg-white px-4 py-1.5 font-display text-xs font-extrabold tracking-wider text-keraton shadow-sm">${a.name} <span class="text-[10px] font-medium text-dark-gold">(Partner)</span></span>`).join('')}
-                  </div>
                 </div>
               </div>
 
@@ -4328,17 +4324,8 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 06 — AGENDA -->
-          <section id="program" class="flex lg:min-h-[95vh] items-center px-4 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-5xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
-              <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('agScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('agTag')}</p><h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('agHeading')}</h2></div>
-              <div class="mt-6 grid gap-3 sm:grid-cols-3">${EVENT_DATA.agendaDays.map((d) => `<button type="button" data-day-tab="${d.id}" class="rounded-2xl border-2 p-4 text-left transition"><span class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${L(d.label)}</span><p class="mt-1 font-display text-sm font-bold">${L(d.fullDate)}</p></button>`).join('')}</div>
-              <div id="iomu-agenda-content" class="mt-6 space-y-3"></div>
-            </div>
-          </section>
-
-          <!-- SCENE 06B — GALLERY (PAST MOMENTS) -->
-          <section id="gallery" class="flex items-center px-4 py-14 sm:px-8 sm:py-20">
+          <!-- SCENE 05 — GALLERY (POST MOMENTS) -->
+          <section id="gallery" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-5 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
               <div class="flex flex-col justify-between gap-3 border-b border-kawung-gold/30 pb-5 sm:flex-row sm:items-end">
                 <div>
@@ -4366,30 +4353,7 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 06C — NEWS & UPDATES -->
-          <section id="news" class="flex items-center px-4 py-14 sm:px-8 sm:py-20">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
-              <div class="border-b border-kawung-gold/40 pb-5">
-                <span class="font-script text-3xl text-dark-gold">${t('newsScript')}</span>
-                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('newsTag')}</p>
-                <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('newsHeading')}</h2>
-                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-emerald sm:text-sm">${t('newsDesc')}</p>
-              </div>
-              <div class="mt-6 grid gap-4 md:grid-cols-3">
-                ${EVENT_DATA.newsItems.map((n) => `
-                  <article class="flex flex-col justify-between rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm">
-                    <div>
-                      <span class="inline-block rounded-full border border-kawung-gold/60 bg-ivory px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">${n.date}</span>
-                      <h3 class="mt-2 font-display text-sm font-extrabold text-keraton">${L(n.title)}</h3>
-                      <p class="mt-1.5 text-xs leading-relaxed text-emerald">${L(n.summary)}</p>
-                    </div>
-                  </article>
-                `).join('')}
-              </div>
-            </div>
-          </section>
-
-          <!-- SCENE 07 — EXPLORE SOLO (HANGING POLAROID IMAGE CAROUSEL) -->
+          <!-- SCENE 06 — EXPLORE SOLO (HANGING POLAROID IMAGE CAROUSEL) -->
           <section id="explore-solo" class="relative px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-keraton/95 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
               <!-- Header Block -->
@@ -4571,7 +4535,6 @@ ${arcRowHtml('sem')}
                 <li><button type="button" data-scroll-target="registration" class="hover:text-dark-gold">Contact Us</button></li>
                 <li><button type="button" data-scroll-target="workshops" class="hover:text-dark-gold">Program</button></li>
                 <li><button type="button" data-scroll-target="gallery" class="hover:text-dark-gold">Gallery</button></li>
-                <li><button type="button" data-scroll-target="news" class="hover:text-dark-gold">News</button></li>
               </ul>
             </div>
 
@@ -4650,7 +4613,6 @@ ${arcRowHtml('sem')}
     ensureWorkshopStyles();
     renderSpeakersLists();
     renderProgramGrid();
-    renderAgendaPanel();
     initPolaroidCarousel();
     renderDetailDrawer();
     updateHUD();
@@ -4754,7 +4716,7 @@ ${arcRowHtml('sem')}
 
     const wsRundownBtn = document.getElementById('iomu-ws-rundown-btn');
     if (wsRundownBtn) {
-      wsRundownBtn.addEventListener('click', () => navigateToChapter('program'));
+      wsRundownBtn.addEventListener('click', () => openProgramDetailModal('rundown'));
     }
 
     document.querySelectorAll('[data-open-about-detail]').forEach((btn) => {
