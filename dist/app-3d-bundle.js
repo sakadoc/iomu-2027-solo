@@ -4042,9 +4042,15 @@
                 <span class="inline-flex items-center gap-2 rounded-full border border-kawung-gold/70 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-light-gold backdrop-blur-md">${t('heroTag')}</span>
                 <button type="button" data-scroll-target="about" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
               </div>
-              <!-- Open Editorial Hero (Future Work Series APAC style) + IOMU XIX Title + Live Countdown -->
+              <!-- Open Editorial Hero (Future Work Series APAC style) + Interactive 3D Foil IOMU Logo + Title + Live Countdown -->
               <div class="iomu-hero-open mx-auto flex w-full max-w-6xl flex-col items-center px-3 py-6 text-center text-ivory sm:px-6 sm:py-10">
-                <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — Indonesian Occupational Medicine Updates XIX" class="iomu-hero-logo" />
+                <div id="iomu-hero-logo-stage" class="iomu-logo-tilt-stage" role="img" aria-label="IOMU 2027 — Indonesian Occupational Medicine Updates XIX">
+                  <div id="iomu-hero-logo-card" class="iomu-logo-tilt-card">
+                    <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — Indonesian Occupational Medicine Updates XIX" draggable="false" class="iomu-hero-logo" />
+                    <div id="iomu-hero-logo-foil" aria-hidden="true" class="iomu-logo-foil" style="-webkit-mask-image:url('${ASSETS.logoDarkBg}');mask-image:url('${ASSETS.logoDarkBg}');"></div>
+                    <div id="iomu-hero-logo-glare" aria-hidden="true" class="iomu-logo-glare" style="-webkit-mask-image:url('${ASSETS.logoDarkBg}');mask-image:url('${ASSETS.logoDarkBg}');"></div>
+                  </div>
+                </div>
                 <p class="iomu-hero-meta">${state.lang === 'id' ? '7–9 MEI 2027 · HOTEL ALILA SOLO, SURAKARTA' : '7–9 MAY 2027 · HOTEL ALILA SOLO, SURAKARTA'}</p>
                 <h1 class="iomu-hero-title">
                   <span class="iomu-hero-title-main">Indonesian Occupational Medicine Updates XIX</span>
@@ -4675,6 +4681,7 @@ ${arcRowHtml('sem')}
     bindUIEvents();
     ensureWorkshopStyles();
     initHeroCountdown();
+    initHeroLogoTilt();
     initFaqAndContact();
     renderSpeakersLists();
     renderProgramGrid();
@@ -4691,7 +4698,12 @@ ${arcRowHtml('sem')}
       style.id = 'iomu-hero-styles';
       style.textContent = `
         .iomu-hero-open{text-shadow:0 4px 22px rgba(10,24,21,.78)}
-        .iomu-hero-logo{width:clamp(240px,36vw,430px);max-width:88%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 28px rgba(0,0,0,.6));margin-bottom:18px}
+        .iomu-logo-tilt-stage{perspective:1000px;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-bottom:18px;cursor:grab;display:inline-flex;align-items:center;justify-content:center;width:clamp(240px,36vw,430px);max-width:88%}
+        .iomu-logo-tilt-stage:active{cursor:grabbing}
+        .iomu-logo-tilt-card{position:relative;width:100%;transform-style:preserve-3d;will-change:transform,filter}
+        .iomu-hero-logo{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+        .iomu-logo-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background-image:linear-gradient(115deg,transparent 36%,#efe3c6 43%,#ffffff 48%,#DDBE82 53%,#e4dac6 58%,transparent 65%);background-size:260% 260%;background-position:50% 50%;opacity:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+        .iomu-logo-glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
         .iomu-hero-meta{font:700 clamp(12px,1.5vw,16px)/1.3 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#DDBE82;margin:0 0 14px}
         .iomu-hero-title{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;width:100%;max-width:100%}
         .iomu-hero-title-main{display:block;font:800 clamp(20px,3.6vw,50px)/1.12 'Plus Jakarta Sans',system-ui,sans-serif;color:#F4E9D7;letter-spacing:-.015em;white-space:nowrap}
@@ -4728,6 +4740,117 @@ ${arcRowHtml('sem')}
     if (heroCountdownTimer) clearInterval(heroCountdownTimer);
     tick();
     heroCountdownTimer = setInterval(tick, 1000);
+  }
+
+  let heroLogoRaf = null;
+  function initHeroLogoTilt() {
+    const stage = document.getElementById('iomu-hero-logo-stage');
+    const card = document.getElementById('iomu-hero-logo-card');
+    const foil = document.getElementById('iomu-hero-logo-foil');
+    const glare = document.getElementById('iomu-hero-logo-glare');
+    if (!stage || !card) return;
+    if (heroLogoRaf) {
+      cancelAnimationFrame(heroLogoRaf);
+      heroLogoRaf = null;
+    }
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      card.style.filter = 'drop-shadow(0 12px 28px rgba(0,0,0,.55))';
+      return;
+    }
+
+    // Spring physics matching Prestige MembershipCard (MAX_TILT ~14deg, stiffness 170, damping 20, mass 0.6)
+    const MAX_TILT = 14;
+    const K = 170;
+    const D = 20;
+    const M = 0.6;
+    let tx = 0.5, ty = 0.5;
+    let sx = 0.5, sy = 0.5;
+    let vx = 0, vy = 0;
+    let introActive = true;
+    let introStart = performance.now() + 260;
+    let prev = performance.now();
+    let hovering = false;
+
+    const onMove = (e) => {
+      introActive = false;
+      hovering = true;
+      const r = stage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      tx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      ty = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    };
+    const onRest = () => {
+      hovering = false;
+      tx = 0.5;
+      ty = 0.5;
+    };
+
+    stage.addEventListener('pointermove', onMove);
+    stage.addEventListener('pointerleave', onRest);
+    stage.addEventListener('pointercancel', onRest);
+    stage.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') onRest();
+    });
+
+    function frame(now) {
+      const dt = Math.min(0.032, Math.max(0.001, (now - prev) / 1000));
+      prev = now;
+
+      // One-time slow light sweep on initial view, identical feel to MembershipCard intro
+      if (introActive && now >= introStart) {
+        const elapsed = (now - introStart) / 2200;
+        if (elapsed >= 1) {
+          introActive = false;
+          tx = 0.5;
+          ty = 0.5;
+        } else if (elapsed < 0.7) {
+          const u = elapsed / 0.7;
+          const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          tx = 0.08 + (0.92 - 0.08) * ease;
+          ty = 0.35 + (0.6 - 0.35) * ease;
+        } else {
+          const u = (elapsed - 0.7) / 0.3;
+          const ease = 1 - Math.pow(1 - u, 2);
+          tx = 0.92 + (0.5 - 0.92) * ease;
+          ty = 0.6 + (0.5 - 0.6) * ease;
+        }
+      }
+
+      const ax = (K * (tx - sx) - D * vx) / M;
+      const ay = (K * (ty - sy) - D * vy) / M;
+      vx += ax * dt;
+      vy += ay * dt;
+      sx += vx * dt;
+      sy += vy * dt;
+
+      const rotY = (sx - 0.5) * 2 * MAX_TILT;
+      const rotX = (0.5 - sy) * 2 * (MAX_TILT * 0.8);
+      const shX = (0.5 - sx) * 20;
+      const shY = 14 + (1 - sy) * 14;
+      const dist = Math.min(1, Math.hypot(sx - 0.5, sy - 0.5) * 2.2);
+
+      card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(0)`;
+      card.style.filter = `drop-shadow(${shX.toFixed(1)}px ${shY.toFixed(1)}px 28px rgba(0,0,0,0.58))`;
+
+      if (foil) {
+        const fx = (0.82 - sx * 0.74) * 100;
+        const fy = (0.82 - sy * 0.74) * 100;
+        foil.style.backgroundPosition = `${fx.toFixed(1)}% ${fy.toFixed(1)}%`;
+        foil.style.opacity = (hovering || introActive ? 0.68 : dist * 0.48).toFixed(2);
+      }
+      if (glare) {
+        const gx = (sx * 100).toFixed(1);
+        const gy = (sy * 100).toFixed(1);
+        glare.style.backgroundImage = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,248,225,0.45), transparent 58%)`;
+        glare.style.opacity = (hovering || introActive ? 0.9 : dist * 0.6).toFixed(2);
+      }
+
+      heroLogoRaf = requestAnimationFrame(frame);
+    }
+
+    heroLogoRaf = requestAnimationFrame(frame);
   }
 
   function initFaqAndContact() {
