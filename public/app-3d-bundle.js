@@ -4,6 +4,7 @@
 
   const isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
   const assetBase = isFileProtocol ? './public/assets/brand' : './assets/brand';
+  const galleryBase = isFileProtocol ? './public/assets/gallery' : './assets/gallery';
   const DEFAULT_ASSETS = {
     logoDarkBg: `${assetBase}/logo-iomu-dark.png`,
     logoLightBg: `${assetBase}/logo-iomu-light.png`,
@@ -73,9 +74,9 @@
       whyAttendTitle: 'Why Attend Our Event?',
       invitedSpeakersBadge: 'Invited Speakers — Official portraits & confirmations coming soon',
       galleryScript: 'Past Moments',
-      galleryTag: 'IOMU 2026 Documentation',
-      galleryHeading: 'Gallery — IOMU 2026 Highlights',
-      galleryDesc: 'Relive the spirit, scientific exchange, and camaraderie from the previous Indonesian Occupational Medicine Updates (IOMU 2026) before we gather in Surakarta.',
+      galleryTag: 'Previous IOMU Documentation',
+      galleryHeading: 'Gallery — Past IOMU Highlights',
+      galleryDesc: 'Relive the spirit, scientific exchange, and camaraderie from previous Indonesian Occupational Medicine Updates (IOMU) editions before we gather in Surakarta.',
       newsScript: 'Latest Updates',
       newsTag: 'Announcements & Releases',
       newsHeading: 'News & Updates',
@@ -225,9 +226,9 @@
       whyAttendTitle: 'Mengapa Menghadiri Acara Ini?',
       invitedSpeakersBadge: 'Pembicara Undangan — Foto & konfirmasi resmi segera hadir',
       galleryScript: 'Kilas Balik',
-      galleryTag: 'Dokumentasi IOMU 2026',
-      galleryHeading: 'Galeri — Sorotan IOMU 2026',
-      galleryDesc: 'Mengenang kembali semangat kebersamaan dan pertukaran ilmiah dari perhelatan Indonesian Occupational Medicine Updates (IOMU 2026) sebelumnya.',
+      galleryTag: 'Dokumentasi IOMU Terdahulu',
+      galleryHeading: 'Galeri — Sorotan IOMU Sebelumnya',
+      galleryDesc: 'Mengenang kembali semangat kebersamaan dan pertukaran ilmiah dari perhelatan Indonesian Occupational Medicine Updates (IOMU) edisi sebelumnya.',
       newsScript: 'Kabar Terbaru',
       newsTag: 'Pengumuman & Rilis',
       newsHeading: 'Berita & Pembaruan',
@@ -574,11 +575,37 @@
       { badge: { en: 'Oral & Poster', id: 'Presentasi Ilmiah' }, title: { en: 'SHARE YOUR WORK', id: 'SHARE YOUR WORK' }, description: { en: 'Present your research through oral and poster presentations and exchange ideas with peers and experts.', id: 'Presentasikan hasil penelitian Anda melalui sesi oral maupun poster serta bertukar gagasan dengan sejawat dan pakar.' } },
       { badge: { en: 'SKP Credits', id: 'Kredit SKP' }, title: { en: 'ACCREDITATION AND GROWTH', id: 'ACCREDITATION AND GROWTH' }, description: { en: 'Earn professional development credits (SKP) while enhancing your skills and understanding in this vital field.', id: 'Peroleh satuan kredit profesi (SKP) sekaligus meningkatkan kompetensi di bidang kedokteran okupasi.' } },
     ],
-    gallery2026: [
-      { id: 'gal-1', image: ASSETS.delegates2026OverlayPhoto, title: { en: 'IOMU 2026 Community Fellowship', id: 'Kebersamaan Delegasi IOMU 2026' }, caption: { en: 'Occupational medicine specialists and participants gathered in heritage batik attire.', id: 'Para dokter spesialis okupasi dan peserta dalam suasana keakraban berbusana batik.' } },
-      { id: 'gal-2', image: ASSETS.footerDelegatesPhoto, title: { en: 'Plenary & Networking Session', id: 'Sesi Pleno & Jejaring Ilmiah' }, caption: { en: 'Warm collegial moments from the 18th Indonesian Occupational Medicine Updates.', id: 'Momen hangat pertemuan ilmiah Indonesian Occupational Medicine Updates edisi sebelumnya.' } },
-      { id: 'gal-3', image: ASSETS.panggungSanggaBuwanaPhoto, title: { en: 'Road to Surakarta 2027', id: 'Menuju Surakarta 2027' }, caption: { en: 'Continuing the scientific tradition in Solo — The Spirit of Java.', id: 'Melanjutkan tradisi keilmuan di Solo — The Spirit of Java.' } },
-    ],
+    gallery2026: Array.from({ length: 16 }, (_, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const labels = [
+        { en: 'Opening Keynote & Plenary Hall', id: 'Sambutan Pembuka & Sidang Pleno' },
+        { en: 'Scientific Panel Dialogue', id: 'Dialog Panel Ilmiah' },
+        { en: 'Occupational Medicine Experts Forum', id: 'Forum Pakar Kedokteran Okupasi' },
+        { en: 'Symposium & Delegate Engagement', id: 'Simposium & Interaksi Delegasi' },
+        { en: 'Keynote Speaker Address', id: 'Pemaparan Pembicara Kunci' },
+        { en: 'Interactive Clinical Updates', id: 'Pembaruan Klinis Interaktif' },
+        { en: 'Delegates Fellowship Moment', id: 'Momen Keakraban Delegasi' },
+        { en: 'Collaborative Workshop Session', id: 'Sesi Workshop Kolaboratif' },
+        { en: 'Multidisciplinary Exchange', id: 'Pertukaran Ilmu Multidisiplin' },
+        { en: 'PERDOKI Community Gathering', id: 'Kebersamaan Komunitas PERDOKI' },
+        { en: 'Plenary Q&A & Discussion', id: 'Diskusi & Tanya Jawab Pleno' },
+        { en: 'Workplace Health Innovations', id: 'Inovasi Kesehatan Kerja' },
+        { en: 'National & Global Perspectives', id: 'Perspektif Nasional & Global' },
+        { en: 'Scientific Poster & Networking', id: 'Presentasi Ilmiah & Jejaring' },
+        { en: 'Collegial Knowledge Sharing', id: 'Berbagi Pengalaman Sejawat' },
+        { en: 'IOMU Heritage & Camaraderie', id: 'Semangat Kebersamaan IOMU' },
+      ];
+      const lbl = labels[idx] || { en: `IOMU Highlight ${num}`, id: `Dokumentasi IOMU ${num}` };
+      return {
+        id: `gal-${num}`,
+        image: `${galleryBase}/gallery-${num}.jpg`,
+        title: lbl,
+        caption: {
+          en: `Past Moments · Indonesian Occupational Medicine Updates (${num} / 16)`,
+          id: `Kilas Balik · Indonesian Occupational Medicine Updates (${num} / 16)`,
+        },
+      };
+    }),
     newsItems: [
       { id: 'news-1', date: 'May 2027 · Upcoming', title: { en: 'Official Venue Confirmed at Hotel Alila Solo', id: 'Lokasi Resmi Ditetapkan di Hotel Alila Solo' }, summary: { en: 'IOMU XIX will be hosted at Alila Solo, Jl. Slamet Riyadi No. 562, Surakarta on May 7–9, 2027.', id: 'IOMU XIX akan diselenggarakan di Alila Solo, Jl. Slamet Riyadi No. 562, Surakarta pada 7–9 Mei 2027.' } },
       { id: 'news-2', date: 'Coming Soon', title: { en: 'Call for Abstracts: Oral & Poster Presentations', id: 'Panggilan Abstrak: Presentasi Oral & Poster' }, summary: { en: 'Submission guidelines and deadlines for researchers and practitioners will be announced soon.', id: 'Panduan dan tenggat pengumpulan abstrak bagi peneliti dan praktisi akan segera diumumkan.' } },
@@ -3458,25 +3485,31 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 06B — GALLERY (IOMU 2026 PREVIOUS EVENT) -->
+          <!-- SCENE 06B — GALLERY (PAST MOMENTS) -->
           <section id="gallery" class="flex items-center px-4 py-14 sm:px-8 sm:py-20">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
-              <div class="border-b border-kawung-gold/30 pb-5">
-                <span class="font-script text-3xl text-light-gold">${t('galleryScript')}</span>
-                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('galleryTag')}</p>
-                <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-3xl">${t('galleryHeading')}</h2>
-                <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('galleryDesc')}</p>
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-5 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
+              <div class="flex flex-col justify-between gap-3 border-b border-kawung-gold/30 pb-5 sm:flex-row sm:items-end">
+                <div>
+                  <span class="font-script text-3xl text-light-gold">${t('galleryScript')}</span>
+                  <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-kawung-gold">${t('galleryTag')}</p>
+                  <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-3xl">${t('galleryHeading')}</h2>
+                  <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('galleryDesc')}</p>
+                </div>
+                <span class="w-fit rounded-full border border-kawung-gold/60 bg-emerald/70 px-3.5 py-1 text-[11px] font-bold text-light-gold">${EVENT_DATA.gallery2026.length} Photos</span>
               </div>
-              <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                ${EVENT_DATA.gallery2026.map((g) => `
-                  <figure class="overflow-hidden rounded-3xl border border-kawung-gold/55 bg-emerald/45 shadow-md transition hover:-translate-y-1 hover:border-kawung-gold">
-                    <img src="${g.image}" alt="${L(g.title)}" loading="lazy" class="h-52 w-full object-cover" />
-                    <figcaption class="p-4">
-                      <h3 class="font-display text-sm font-extrabold text-light-gold">${L(g.title)}</h3>
-                      <p class="mt-1 text-xs leading-relaxed text-ivory/85">${L(g.caption)}</p>
-                    </figcaption>
-                  </figure>
-                `).join('')}
+              <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                ${EVENT_DATA.gallery2026
+                  .map(
+                    (g, idx) => `
+                  <button type="button" data-open-gallery="${idx}" class="group relative overflow-hidden rounded-2xl border border-kawung-gold/55 bg-emerald/45 text-left shadow-md transition hover:-translate-y-1 hover:border-kawung-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-kawung-gold">
+                    <img src="${g.image}" alt="${L(g.title)}" loading="lazy" class="h-36 sm:h-44 w-full object-cover transition duration-300 group-hover:scale-105" style="height:160px;width:100%;object-fit:cover;display:block;" />
+                    <div class="iomu-photo-overlay absolute inset-0 flex flex-col justify-end p-3 opacity-90 group-hover:opacity-100">
+                      <span class="font-display text-[9px] font-bold uppercase tracking-wider text-kawung-gold">${pad2(idx + 1)} / ${pad2(EVENT_DATA.gallery2026.length)}</span>
+                      <h3 class="mt-0.5 line-clamp-1 font-display text-xs font-extrabold text-ivory">${L(g.title)}</h3>
+                    </div>
+                  </button>`
+                  )
+                  .join('')}
               </div>
             </div>
           </section>
@@ -3721,6 +3754,8 @@ ${arcRowHtml('sem')}
 
       <div id="iomu-speaker-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm"></div>
 
+      <div id="iomu-gallery-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/85 p-3 sm:p-6 backdrop-blur-sm"></div>
+
       <div id="iomu-policy-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm">
         <div class="relative w-full max-w-lg rounded-3xl border-2 border-kawung-gold bg-ivory p-6 text-keraton shadow-keraton">
           <div class="flex items-center justify-between border-b border-kawung-gold/40 pb-3">
@@ -3892,6 +3927,40 @@ ${arcRowHtml('sem')}
       closePolicy.onclick = () => policyModal.classList.add('hidden');
     }
 
+    const galModal = document.getElementById('iomu-gallery-modal');
+    let activeGalIdx = 0;
+    const renderGalModal = (idx) => {
+      if (!galModal) return;
+      const list = EVENT_DATA.gallery2026;
+      activeGalIdx = ((idx % list.length) + list.length) % list.length;
+      const item = list[activeGalIdx];
+      galModal.innerHTML = `
+        <div class="iomu-modal-zoom relative w-full max-w-4xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-keraton text-ivory shadow-keraton">
+          <div class="flex items-center justify-between border-b border-kawung-gold/35 px-4 py-3 sm:px-6">
+            <div>
+              <span class="font-display text-[10px] font-bold uppercase tracking-widest text-kawung-gold">${pad2(activeGalIdx + 1)} / ${pad2(list.length)}</span>
+              <h3 class="font-display text-sm sm:text-base font-extrabold text-ivory">${escapeHtml(L(item.title))}</h3>
+            </div>
+            <button id="iomu-gal-close" type="button" class="rounded-full border border-kawung-gold/60 bg-emerald/80 px-3 py-1 text-xs font-bold text-ivory hover:bg-kawung-gold hover:text-keraton">✕</button>
+          </div>
+          <div class="relative bg-keraton flex items-center justify-center p-2 sm:p-4">
+            <img src="${item.image}" alt="${escapeHtml(L(item.title))}" class="max-h-[70vh] w-auto rounded-xl object-contain" style="max-height:70vh;max-width:100%;object-fit:contain;" />
+            <button id="iomu-gal-prev" type="button" aria-label="Previous photo" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 rounded-full border border-kawung-gold bg-keraton/85 px-3 py-2 text-sm font-bold text-ivory hover:bg-kawung-gold hover:text-keraton">◀</button>
+            <button id="iomu-gal-next" type="button" aria-label="Next photo" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 rounded-full border border-kawung-gold bg-keraton/85 px-3 py-2 text-sm font-bold text-ivory hover:bg-kawung-gold hover:text-keraton">▶</button>
+          </div>
+          <p class="border-t border-kawung-gold/30 bg-keraton/95 px-4 py-3 text-center text-xs text-light-gold">${escapeHtml(L(item.caption))}</p>
+        </div>
+      `;
+      galModal.classList.remove('hidden');
+      document.getElementById('iomu-gal-close').onclick = () => galModal.classList.add('hidden');
+      document.getElementById('iomu-gal-prev').onclick = (e) => { e.stopPropagation(); renderGalModal(activeGalIdx - 1); };
+      document.getElementById('iomu-gal-next').onclick = (e) => { e.stopPropagation(); renderGalModal(activeGalIdx + 1); };
+      galModal.onclick = (e) => { if (e.target === galModal) galModal.classList.add('hidden'); };
+    };
+    document.querySelectorAll('[data-open-gallery]').forEach((btn) => {
+      btn.addEventListener('click', () => renderGalModal(Number(btn.getAttribute('data-open-gallery'))));
+    });
+
     document.getElementById('iomu-btn-map').onclick = () => document.getElementById('iomu-map-modal').classList.remove('hidden');
     const mobMapBtn = document.getElementById('iomu-btn-map-mobile');
     if (mobMapBtn) {
@@ -4045,6 +4114,8 @@ ${arcRowHtml('sem')}
       if (modal) modal.classList.add('hidden');
       const pol = document.getElementById('iomu-policy-modal');
       if (pol) pol.classList.add('hidden');
+      const gal = document.getElementById('iomu-gallery-modal');
+      if (gal) gal.classList.add('hidden');
     }
   });
 
