@@ -104,11 +104,23 @@
       confPhotoBadge: 'Community in Heritage Attire',
       confPhotoNote: 'Official Venue: Hotel Alila Solo · Accreditation details remain To Be Announced until official release.',
       confPhotoCaption: 'Official IOMU Community Documentation · May 7–9, 2027 · Hotel Alila Solo, Surakarta',
-      wsScript: 'Scientific Zone',
-      wsTag: '04 / 09 · Interactive Conference & Workshop Pavilions',
-      wsHeading: 'Scientific Conference & Workshops',
-      wsDesc: 'Explore the four program information categories in the 3D conference plaza at Hotel Alila Solo. All entries reflect current draft/coming-soon status until official Scientific Committee confirmation.',
+      wsScript: 'Workshop Program',
+      wsTag: '04 / 09 · Program & Five Hands-On Workshops',
+      wsHeading: 'Workshop Program — IOMU XIX Solo 2027',
+      wsDesc: 'May 7, 2027: Workshop Day  ·  May 8–9, 2027: Conference (Symposium). Expand each workshop track below to explore key learning objectives and register directly.',
       wsPavilionHint: '3D Pavilion · Focus Camera',
+      wsParticipantsWill: 'Participants will:',
+      wsSidebarPhotoBadge: 'May 7, 2027 · Hotel Alila Solo',
+      wsSidebarRegister: 'Register Here',
+      wsSidebarRundown: 'Access Event Rundown',
+      wsSidebarMenuTitle: 'MENU',
+      wsMenuBackHome: 'Back to Home',
+      wsMenuConference: 'Conference (Symposium)',
+      wsMenuSchedule: 'Event Rundown & Agenda',
+      wsMenuSpeakers: 'Speakers & Experts',
+      wsMenuGallery: 'Past Moments Gallery',
+      wsMenuAccommodation: 'Hotel & Accommodation',
+      wsPavilionSectionTitle: 'Explore 3D Program Pavilions',
       statusPrefix: 'Status',
       dateLabel: 'Date',
       timeLabel: 'Time',
@@ -256,11 +268,23 @@
       confPhotoBadge: 'Komunitas dalam Busana Adat',
       confPhotoNote: 'Lokasi Resmi: Hotel Alila Solo · Detail akreditasi/SKP akan diumumkan resmi kemudian.',
       confPhotoCaption: 'Dokumentasi Resmi Komunitas IOMU · 7–9 Mei 2027 · Hotel Alila Solo, Surakarta',
-      wsScript: 'Zona Ilmiah',
-      wsTag: '04 / 09 · Paviliun Konferensi Ilmiah & Workshop Interaktif',
-      wsHeading: 'Konferensi Ilmiah & Workshop',
-      wsDesc: 'Jelajahi empat kategori program di plaza konferensi 3D Hotel Alila Solo. Seluruh entri saat ini berstatus Draf / Segera Hadir hingga konfirmasi resmi Komite Ilmiah.',
+      wsScript: 'Program Workshop',
+      wsTag: '04 / 09 · Program & Lima Workshop Praktik',
+      wsHeading: 'Program Workshop — IOMU XIX Solo 2027',
+      wsDesc: '7 Mei 2027: Hari Workshop  ·  8–9 Mei 2027: Konferensi (Simposium). Buka setiap akordeon workshop di bawah ini untuk melihat tujuan pembelajaran dan mendaftar.',
       wsPavilionHint: 'Paviliun 3D · Fokus Kamera',
+      wsParticipantsWill: 'Peserta akan mempelajari:',
+      wsSidebarPhotoBadge: '7 Mei 2027 · Hotel Alila Solo',
+      wsSidebarRegister: 'Daftar Sekarang',
+      wsSidebarRundown: 'Akses Rundown Acara',
+      wsSidebarMenuTitle: 'MENU',
+      wsMenuBackHome: 'Kembali ke Beranda',
+      wsMenuConference: 'Konferensi (Simposium)',
+      wsMenuSchedule: 'Jadwal & Rundown Acara',
+      wsMenuSpeakers: 'Pembicara & Pakar',
+      wsMenuGallery: 'Galeri IOMU Sebelumnya',
+      wsMenuAccommodation: 'Hotel & Akomodasi',
+      wsPavilionSectionTitle: 'Jelajahi Paviliun Program 3D',
       statusPrefix: 'Status',
       dateLabel: 'Tanggal',
       timeLabel: 'Waktu',
@@ -836,6 +860,128 @@
       { id: 'prog-sc-1', title: { en: 'Conference (Symposium): Plenary & Concurrent Symposia', id: 'Konferensi (Simposium): Pleno & Simposium Paralel' }, category: 'Scientific Conference', description: { en: 'Symposium sessions on fitness for work & rehabilitation, metabolic disease, psychosocial risks & mental health, occupational disease recognition, ergonomics, and occupational health across construction, transportation, logistics, agriculture, mining, oil & gas, and informal enterprises.', id: 'Simposium tentang kelaikan kerja & rehabilitasi, penyakit metabolik, risiko psikososial & kesehatan mental, pengenalan penyakit akibat kerja, ergonomi, serta kesehatan kerja sektor konstruksi, transportasi, logistik, pertanian, pertambangan, migas, dan sektor informal.' }, date: { en: 'Saturday–Sunday, May 8–9, 2027', id: 'Sabtu–Minggu, 8–9 Mei 2027' }, time: { en: 'May 8–9, 2027 · Symposium Days', id: '8–9 Mei 2027 · Hari Simposium' }, speaker: { en: 'ILO, ICOH, IOMSC & National Experts', id: 'Pakar ILO, ICOH, IOMSC & Nasional' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Book via event.perdoki.or.id', id: 'Reservasi di event.perdoki.or.id' }, status: 'Confirmed Date' },
       { id: 'prog-sp-1', title: { en: 'Oral & Poster Presentations + Professional Networking', id: 'Presentasi Oral & Poster + Jejaring Profesional' }, category: 'Scientific Presentations', description: { en: 'Share your research through oral and poster presentations and connect with 500–600 occupational health professionals while earning SKP credits.', id: 'Presentasikan riset Anda melalui sesi oral dan poster, bangun jejaring bersama 500–600 peserta, serta raih satuan kredit profesi (SKP).' }, date: { en: 'May 7–9, 2027', id: '7–9 Mei 2027' }, time: { en: 'Conference Schedule', id: 'Selama Konferensi' }, speaker: { en: 'Submitting Authors & Delegates', id: 'Penulis Terpilih & Delegasi' }, room: 'Hotel Alila Solo', registrationAvailability: { en: 'Submission Details Coming Soon', id: 'Panduan Abstrak Segera Hadir' }, status: 'Coming Soon' },
     ],
+    workshopsAccordion: [
+      {
+        id: 'ws-1',
+        badge: { en: 'Workshop 1 · May 7, 2027', id: 'Workshop 1 · 7 Mei 2027' },
+        title: { en: 'Human-in-the-Loop AI in Occupational Medicine', id: 'Human-in-the-Loop AI dalam Kedokteran Okupasi' },
+        overview: {
+          en: 'Digitalization and artificial intelligence are rapidly reshaping clinical triage, hazard surveillance, and workplace health analytics. This hands-on workshop trains occupational physicians and health practitioners to evaluate, supervise, and integrate AI decision-support tools while preserving clinical accountability, patient privacy, and human judgment.',
+          id: 'Digitalisasi dan kecerdasan buatan semakin mengubah triase klinis, surveilans bahaya, dan analitik kesehatan kerja. Workshop praktik ini melatih dokter okupasi dan praktisi kesehatan kerja untuk mengevaluasi, mengawasi, dan mengintegrasikan alat bantu AI dengan tetap menjaga akuntabilitas klinis serta penilaian manusia.',
+        },
+        participantsWill: {
+          en: [
+            'Apply human-in-the-loop governance frameworks when deploying AI in occupational clinics and screening programs',
+            'Audit algorithmic bias, false positives, and clinical safety limits in automated fitness-for-work workflows',
+            'Practice structured clinical prompting and decision verification using real-world occupational health case scenarios',
+            'Align workplace AI health tools with medical ethics, worker consent, and data protection standards',
+          ],
+          id: [
+            'Menerapkan kerangka tata kelola human-in-the-loop saat menggunakan AI pada klinik okupasi dan program skrining',
+            'Mengaudit bias algoritmik, positif palsu, dan batas keselamatan klinis dalam alur kerja penilaian kelaikan kerja',
+            'Mempraktikkan verifikasi keputusan klinis berbantuan AI menggunakan skenario kasus kesehatan kerja nyata',
+            'Menyelaraskan pemanfaatan AI kesehatan kerja dengan etika kedokteran, persetujuan pekerja, dan perlindungan data',
+          ],
+        },
+        ctaLabel: { en: 'Register Conference + Workshop 1', id: 'Daftar Konferensi + Workshop 1' },
+      },
+      {
+        id: 'ws-2',
+        badge: { en: 'Workshop 2 · May 7, 2027', id: 'Workshop 2 · 7 Mei 2027' },
+        title: { en: 'Advanced Health Impact Assessment (HIA)', id: 'Penilaian Dampak Kesehatan (HIA) Lanjut' },
+        overview: {
+          en: 'Industrial operations, energy transitions, and climate adaptation require rigorous assessment of health risks both inside the workplace perimeter and across surrounding communities. This workshop equips participants with quantitative and qualitative HIA methodologies aligned with global ILO and WHO good practice.',
+          id: 'Operasi industri, transisi energi, dan adaptasi iklim menuntut penilaian risiko kesehatan yang akurat di dalam tempat kerja maupun masyarakat sekitar. Workshop ini membekali peserta dengan metodologi HIA kuantitatif dan kualitatif sesuai praktik terbaik ILO dan WHO.',
+        },
+        participantsWill: {
+          en: [
+            'Conduct end-to-end screening, scoping, and baseline community-worker health profiling for industrial projects',
+            'Integrate environmental exposure pathways, climate heat stress, and green-transition hazards into HIA matrices',
+            'Prioritize measurable mitigation controls and health management plans for high-impact operations',
+            'Communicate evidence-based HIA findings to corporate leadership, regulators, and multi-disciplinary HSE teams',
+          ],
+          id: [
+            'Menyusun penapisan, pelingkupan, dan pemetaan profil kesehatan dasar pekerja-komunitas untuk proyek industri',
+            'Mengintegrasikan jalur pajanan lingkungan, tekanan panas akibat iklim, dan risiko transisi hijau ke dalam matriks HIA',
+            'Menetapkan prioritas pengendalian dan rencana manajemen kesehatan terukur bagi operasi berdampak tinggi',
+            'Mengomunikasikan temuan HIA berbasis bukti kepada manajemen perusahaan, regulator, dan tim K3 multidisiplin',
+          ],
+        },
+        ctaLabel: { en: 'Register Conference + Workshop 2', id: 'Daftar Konferensi + Workshop 2' },
+      },
+      {
+        id: 'ws-3',
+        badge: { en: 'Workshop 3 · May 7, 2027', id: 'Workshop 3 · 7 Mei 2027' },
+        title: { en: 'Fatigue Risk Management in High-Risk Industries', id: 'Manajemen Risiko Kelelahan di Industri Berisiko Tinggi' },
+        overview: {
+          en: 'Round-the-clock shift operations in mining, oil and gas, construction, transportation, and logistics expose workers to severe circadian disruption and safety-critical errors. Participants will build actionable Fatigue Risk Management Systems (FRMS) linking biological sleep science with workplace operations.',
+          id: 'Operasi kerja gilir (shift) di sektor pertambangan, migas, konstruksi, transportasi, dan logistik meningkatkan risiko gangguan sirkadian dan kecelakaan kerja. Peserta akan merancang Sistem Manajemen Risiko Kelelahan (FRMS) yang aplikatif dengan menghubungkan sains tidur dan operasional kerja.',
+        },
+        participantsWill: {
+          en: [
+            'Design multi-layered FRMS controls beyond simple work-hour limits using predictive biomathematical principles',
+            'Screen and manage sleep disorders, obstructive sleep apnea, and metabolic comorbidities in safety-critical workers',
+            'Evaluate shift-roster ergonomics, commute recovery windows, and alertness monitoring protocols',
+            'Implement practical fit-for-duty escalation pathways and post-incident fatigue root-cause investigations',
+          ],
+          id: [
+            'Merancang pengendalian FRMS berlapis di luar sekadar batas jam kerja menggunakan prinsip biomatematis',
+            'Menapis dan menatalaksana gangguan tidur, sleep apnea, serta komorbid metabolik pada pekerja kritikal',
+            'Mengevaluasi ergonomi jadwal shift, waktu pemulihan perjalanan, dan protokol pemantauan kewaspadaan',
+            'Menerapkan alur eskalasi kelaikan tugas dan investigasi akar masalah kelelahan pasca-insiden',
+          ],
+        },
+        ctaLabel: { en: 'Register Conference + Workshop 3', id: 'Daftar Konferensi + Workshop 3' },
+      },
+      {
+        id: 'ws-4',
+        badge: { en: 'Workshop 4 · May 7, 2027', id: 'Workshop 4 · 7 Mei 2027' },
+        title: { en: 'Work-Related Musculoskeletal Disorders (WMSDs)', id: 'Gangguan Muskuloskeletal Akibat Kerja (WMSDs)' },
+        overview: {
+          en: 'Musculoskeletal disorders remain one of the largest drivers of workplace disability, absenteeism, and reduced productivity across manufacturing, logistics, healthcare, and informal sectors. This session bridges physical examination, ergonomic exposure scoring, and return-to-work rehabilitation.',
+          id: 'Gangguan muskuloskeletal menjadi salah satu penyebab utama disabilitas kerja, absenteisme, dan penurunan produktivitas di sektor manufaktur, logistik, layanan kesehatan, hingga informal. Sesi ini memadukan pemeriksaan fisik klinis, skor pajanan ergonomi, dan rehabilitasi kembali bekerja.',
+        },
+        participantsWill: {
+          en: [
+            'Perform targeted clinical musculoskeletal examinations for spine, shoulder, and upper-extremity occupational syndromes',
+            'Apply rapid ergonomic task assessment tools (REBA, RULA, NIOSH lifting, and repetitive-strain screening)',
+            'Formulate structured return-to-work restrictions, task modifications, and inclusive workplace accommodations',
+            'Partner with physiotherapy, HSE, and operations teams to prevent recurrent musculoskeletal injury',
+          ],
+          id: [
+            'Melakukan pemeriksaan klinis muskuloskeletal terarah pada sindrom okupasi tulang belakang, bahu, dan ekstremitas atas',
+            'Menerapkan instrumen penilaian ergonomi cepat (REBA, RULA, indeks angkat NIOSH, dan skrining gerak berulang)',
+            'Menyusun rekomendasi pembatasan kerja terstruktur, modifikasi tugas, dan akomodasi kembali bekerja yang inklusif',
+            'Berkolaborasi bersama fisioterapi, K3, dan tim operasional untuk mencegah cedera muskuloskeletal berulang',
+          ],
+        },
+        ctaLabel: { en: 'Register Conference + Workshop 4', id: 'Daftar Konferensi + Workshop 4' },
+      },
+      {
+        id: 'ws-5',
+        badge: { en: 'Workshop 5 · May 7, 2027', id: 'Workshop 5 · 7 Mei 2027' },
+        title: { en: 'Etiologic Reasoning (Etiognosis)', id: 'Penalaran Etiologis (Etiognosis)' },
+        overview: {
+          en: 'Accurate recognition of occupational disease is essential for timely treatment, workplace hazard abatement, and fair medicolegal determination. This workshop sharpens clinicians’ structured 7-step etiognosis reasoning to establish causal links between clinical pathology and workplace exposures.',
+          id: 'Penegakan diagnosis penyakit akibat kerja secara akurat sangat penting bagi tata laksana tepat, pengendalian bahaya kerja, dan aspek medikolegal. Workshop ini mengasah penalaran etiologis (etiognosis) terstruktur 7 langkah untuk membuktikan hubungan kausal antara patologi klinis dan pajanan kerja.',
+        },
+        participantsWill: {
+          en: [
+            'Construct defensible clinical etiognosis arguments linking disease natural history with quantitative exposure histories',
+            'Differentiate occupational diseases from work-aggravated and non-occupational conditions using structured criteria',
+            'Evaluate confounding lifestyle, environmental, and genetic factors objectively in complex medicolegal reviews',
+            'Prepare clear diagnostic documentation to support workplace prevention, reporting, and compensation pathways',
+          ],
+          id: [
+            'Menyusun argumen etiognosis klinis yang kuat dengan menautkan riwayat penyakit dan riwayat pajanan terukur',
+            'Membedakan penyakit akibat kerja dari penyakit diperberat kerja maupun non-okupasi menggunakan kriteria terstruktur',
+            'Mengevaluasi faktor perancu gaya hidup, lingkungan, dan genetik secara objektif dalam tinjauan medikolegal',
+            'Menyusun dokumentasi diagnosis yang jelas untuk pelaporan resmi, pencegahan tempat kerja, dan jaminan kompensasi',
+          ],
+        },
+        ctaLabel: { en: 'Register Conference + Workshop 5', id: 'Daftar Konferensi + Workshop 5' },
+      },
+    ],
     gallerySpeakers: [
       ...CONFERENCE_SPEAKERS.slice(0, 4),
       ...WORKSHOP_SPEAKERS.slice(0, 2),
@@ -860,6 +1006,7 @@
     activeChapterIndex: 1,
     activeDayId: 'day-1',
     activeProgramFilter: 'All',
+    activeWorkshopId: 'ws-1',
     speakerSearch: '',
     expandedSessionId: 'day1-tba-1',
     selectedItem: null,
@@ -2839,6 +2986,97 @@
     };
   }
 
+  const WS_CSS = [
+    '.iomu-ws-acc-list{display:flex;flex-direction:column;gap:12px}',
+    '.iomu-ws-item{border:1px solid rgba(198,156,84,.48);border-radius:16px;background:rgba(255,255,255,.84);overflow:hidden;box-shadow:0 6px 18px rgba(20,48,43,.06);transition:border-color .2s ease,box-shadow .2s ease}',
+    '.iomu-ws-item.is-open{border-color:#C69C54;background:#fff;box-shadow:0 12px 26px rgba(20,48,43,.1)}',
+    '.iomu-ws-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;background:#1F4A42;color:#F4E9D7;border:0;text-align:left;cursor:pointer;transition:background-color .2s ease,color .2s ease}',
+    '.iomu-ws-item.is-open .iomu-ws-trigger,.iomu-ws-trigger:hover{background:#14302B;color:#fff}',
+    '.iomu-ws-trigger-meta{display:flex;flex-direction:column;gap:3px;min-width:0}',
+    '.iomu-ws-badge{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#DDBE82}',
+    '.iomu-ws-title{font-family:Montserrat,sans-serif;font-size:clamp(14px,1.5vw,16.5px);font-weight:700;line-height:1.35;color:inherit}',
+    '.iomu-ws-chevron{flex-shrink:0;width:28px;height:28px;border-radius:9999px;border:1px solid rgba(198,156,84,.55);display:grid;place-items:center;color:#DDBE82;transition:transform .25s ease,background-color .2s ease}',
+    '.iomu-ws-item.is-open .iomu-ws-chevron{transform:rotate(180deg);background:#C69C54;color:#14302B;border-color:#C69C54}',
+    '.iomu-ws-panel{padding:20px 22px 22px;border-top:1px solid rgba(198,156,84,.3);color:#2B2B2B}',
+    '.iomu-ws-overview{font-size:13.5px;line-height:1.68;color:#2B2B2B}',
+    '.iomu-ws-subhead{margin-top:14px;font-family:Montserrat,sans-serif;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#14302B}',
+    '.iomu-ws-bullets{margin:8px 0 0;padding-left:18px;list-style:disc;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.58;color:#1F4A42}',
+    '.iomu-ws-bullets li::marker{color:#8A662C}',
+    '.iomu-ws-divider{margin:16px 0;border:0;border-top:1px solid rgba(198,156,84,.35)}',
+    '.iomu-ws-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:9999px;background:#C69C54;color:#14302B;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;text-decoration:none;box-shadow:0 6px 16px rgba(198,156,84,.28);transition:background-color .2s ease,transform .2s ease}',
+    '.iomu-ws-cta:hover{background:#DDBE82;transform:translateY(-1px)}',
+    '.iomu-ws-side-card{border:1px solid rgba(198,156,84,.5);border-radius:20px;background:rgba(255,255,255,.88);padding:18px;box-shadow:0 10px 28px rgba(20,48,43,.08)}',
+    '.iomu-ws-photo-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(198,156,84,.45);background:#14302B;aspect-ratio:16/10}',
+    '.iomu-ws-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}',
+    '.iomu-ws-photo-wrap:hover img{transform:scale(1.04)}',
+    '.iomu-ws-photo-badge{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:9999px;background:rgba(20,48,43,.88);border:1px solid rgba(198,156,84,.65);color:#F4E9D7;font-size:10px;font-weight:700;letter-spacing:.06em;backdrop-filter:blur(4px)}',
+    '.iomu-ws-side-btn-primary{margin-top:14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:#C69C54;color:#14302B;font-family:Montserrat,sans-serif;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 16px rgba(198,156,84,.28);transition:background-color .2s ease}',
+    '.iomu-ws-side-btn-primary:hover{background:#DDBE82}',
+    '.iomu-ws-side-btn-secondary{margin-top:10px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;background:#14302B;border:1px solid rgba(198,156,84,.55);color:#F4E9D7;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background-color .2s ease}',
+    '.iomu-ws-side-btn-secondary:hover{background:#1F4A42}',
+    '.iomu-ws-menu-box{border:1px solid rgba(198,156,84,.5);border-radius:20px;background:rgba(255,255,255,.9);overflow:hidden;box-shadow:0 10px 28px rgba(20,48,43,.08)}',
+    '.iomu-ws-menu-head{padding:14px 18px;background:#14302B;color:#C69C54;font-family:Montserrat,sans-serif;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;border-bottom:2px solid #C69C54}',
+    '.iomu-ws-menu-list{display:flex;flex-direction:column}',
+    '.iomu-ws-menu-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border:0;border-bottom:1px solid rgba(198,156,84,.28);background:transparent;color:#14302B;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background-color .18s ease,color .18s ease,padding-left .18s ease}',
+    '.iomu-ws-menu-link:last-child{border-bottom:0}',
+    '.iomu-ws-menu-link:hover{background:rgba(244,233,215,.72);color:#8A662C;padding-left:22px}',
+    '.iomu-ws-menu-link svg{width:14px;height:14px;flex-shrink:0;color:#8A662C}',
+    '@media (max-width:640px){.iomu-ws-trigger{padding:14px 15px}.iomu-ws-panel{padding:16px 15px 18px}}'
+  ].join('\n');
+
+  function ensureWorkshopStyles() {
+    if (document.getElementById('iomu-ws-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'iomu-ws-styles';
+    style.textContent = WS_CSS;
+    document.head.appendChild(style);
+  }
+
+  function renderWorkshopAccordion() {
+    ensureWorkshopStyles();
+    const container = document.getElementById('iomu-workshop-accordion');
+    if (!container) return;
+    const items = EVENT_DATA.workshopsAccordion || [];
+    container.innerHTML = items
+      .map((ws) => {
+        const isOpen = state.activeWorkshopId === ws.id;
+        return `
+        <article class="iomu-ws-item${isOpen ? ' is-open' : ''}">
+          <button type="button" class="iomu-ws-trigger" data-ws-accordion-toggle="${ws.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
+            <span class="iomu-ws-trigger-meta">
+              <span class="iomu-ws-badge">${L(ws.badge)}</span>
+              <span class="iomu-ws-title">${L(ws.title)}</span>
+            </span>
+            <span class="iomu-ws-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          ${
+            isOpen
+              ? `<div class="iomu-ws-panel">
+                  <p class="iomu-ws-overview">${L(ws.overview)}</p>
+                  <p class="iomu-ws-subhead">${t('wsParticipantsWill')}</p>
+                  <ul class="iomu-ws-bullets">
+                    ${L(ws.participantsWill).map((pt) => `<li>${pt}</li>`).join('')}
+                  </ul>
+                  <hr class="iomu-ws-divider" />
+                  <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-cta">${L(ws.ctaLabel)} ↗</a>
+                </div>`
+              : ''
+          }
+        </article>`;
+      })
+      .join('');
+
+    container.querySelectorAll('[data-ws-accordion-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-ws-accordion-toggle');
+        state.activeWorkshopId = state.activeWorkshopId === id ? null : id;
+        renderWorkshopAccordion();
+      });
+    });
+  }
+
   function renderProgramGrid() {
     const container = document.getElementById('iomu-program-grid');
     if (!container) return;
@@ -3436,24 +3674,64 @@
             </div>
           </section>
 
-          <!-- SCENE 04 — WORKSHOPS (HOME IVORY GLASS THEME) -->
+          <!-- SCENE 04 — PROGRAM & WORKSHOPS (2-COLUMN ACCORDION + SIDEBAR) -->
           <section id="workshops" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
             <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
-              <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/40 pb-6 md:flex-row md:items-end">
-                <div>
-                  <span class="font-script text-3xl text-dark-gold">${t('wsScript')}</span>
-                  <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('wsTag')}</p>
-                  <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('wsHeading')}</h2>
-                  <p class="mt-2 max-w-2xl text-xs leading-relaxed text-emerald sm:text-sm">${t('wsDesc')}</p>
+              <div class="border-b border-kawung-gold/40 pb-6">
+                <span class="font-script text-3xl text-dark-gold">${t('wsScript')}</span>
+                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('wsTag')}</p>
+                <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('wsHeading')}</h2>
+                <p class="mt-2 max-w-3xl text-xs leading-relaxed text-emerald sm:text-sm">${t('wsDesc')}</p>
+              </div>
+
+              <div class="mt-8 grid gap-8 lg:grid-cols-12">
+                <!-- Left 8 Columns: 5 Workshop Accordions -->
+                <div class="lg:col-span-8">
+                  <div id="iomu-workshop-accordion" class="iomu-ws-acc-list"></div>
                 </div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${['All', 'Scientific Conference', 'Workshops', 'Scientific Presentations', 'Professional Networking'].map((cat) => `<button type="button" data-program-filter="${cat}" class="rounded-full border px-3 py-1 text-xs font-semibold transition ${cat === state.activeProgramFilter ? 'border-keraton bg-keraton text-ivory shadow-sm' : 'border-kawung-gold/60 bg-white/80 text-keraton hover:bg-white'}">${cat === 'All' ? t('allFilter') : cat}</button>`).join('')}
+
+                <!-- Right 4 Columns: Venue Photo Preview, Registration CTAs & Navigation Menu -->
+                <aside class="lg:col-span-4 space-y-5">
+                  <div class="iomu-ws-side-card">
+                    <div class="iomu-ws-photo-wrap">
+                      <img src="${galleryBase}/gallery-10.jpg" alt="IOMU Workshop Venue Preview" />
+                      <span class="iomu-ws-photo-badge">${t('wsSidebarPhotoBadge')}</span>
+                    </div>
+                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-side-btn-primary">
+                      ${t('wsSidebarRegister')} ↗
+                    </a>
+                    <button id="iomu-ws-rundown-btn" type="button" class="iomu-ws-side-btn-secondary">
+                      ${t('wsSidebarRundown')}
+                    </button>
+                  </div>
+
+                  <div class="iomu-ws-menu-box">
+                    <div class="iomu-ws-menu-head">${t('wsSidebarMenuTitle')}</div>
+                    <nav class="iomu-ws-menu-list" aria-label="Workshop Program Navigation">
+                      ${[
+                        { id: 'home', label: t('wsMenuBackHome') },
+                        { id: 'conference', label: t('wsMenuConference') },
+                        { id: 'program', label: t('wsMenuSchedule') },
+                        { id: 'speakers', label: t('wsMenuSpeakers') },
+                        { id: 'gallery', label: t('wsMenuGallery') },
+                        { id: 'accommodation', label: t('wsMenuAccommodation') },
+                      ]
+                        .map(
+                          (item) => `<button type="button" data-ws-menu-nav="${item.id}" class="iomu-ws-menu-link"><span>${item.label}</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+                        )
+                        .join('')}
+                    </nav>
+                  </div>
+                </aside>
+              </div>
+
+              <!-- Compact Interactive 3D Plaza Pavilions -->
+              <div class="mt-8 border-t border-kawung-gold/35 pt-3">
+                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('wsPavilionSectionTitle')}</p>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  ${EVENT_DATA.pavilions.map((pav) => `<button type="button" data-select-pavilion="${pav.id}" class="rounded-2xl border border-kawung-gold/60 bg-white/80 p-4 text-left text-keraton shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-keraton hover:bg-white/95"><span class="text-[10px] font-bold uppercase tracking-wider text-dark-gold">${t('wsPavilionHint')}</span><h3 class="mt-1 font-display text-xs font-extrabold text-keraton">${L(pav.shortTitle)}</h3><p class="mt-1 text-[11px] leading-relaxed text-emerald">${L(pav.summary)}</p></button>`).join('')}
                 </div>
               </div>
-              <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                ${EVENT_DATA.pavilions.map((pav) => `<button type="button" data-select-pavilion="${pav.id}" class="rounded-2xl border border-kawung-gold/60 bg-white/80 p-4 text-left text-keraton shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-keraton hover:bg-white/95"><span class="text-[10px] font-bold uppercase tracking-wider text-dark-gold">${t('wsPavilionHint')}</span><h3 class="mt-1 font-display text-sm font-extrabold text-keraton">${L(pav.shortTitle)}</h3><p class="mt-1.5 text-xs leading-relaxed text-emerald">${L(pav.summary)}</p></button>`).join('')}
-              </div>
-              <div id="iomu-program-grid" class="mt-6 grid gap-4 md:grid-cols-2"></div>
             </div>
           </section>
 
@@ -3792,6 +4070,7 @@ ${arcRowHtml('sem')}
 
     bindUIEvents();
     renderSpeakersLists();
+    renderWorkshopAccordion();
     renderProgramGrid();
     renderAgendaPanel();
     initPolaroidCarousel();
@@ -3892,6 +4171,18 @@ ${arcRowHtml('sem')}
           b.className = `rounded-full border px-3 py-1 text-xs font-semibold transition ${active ? 'border-keraton bg-keraton text-ivory shadow-sm' : 'border-kawung-gold/60 bg-white/80 text-keraton hover:bg-white'}`;
         });
         renderProgramGrid();
+      });
+    });
+
+    const wsRundownBtn = document.getElementById('iomu-ws-rundown-btn');
+    if (wsRundownBtn) {
+      wsRundownBtn.addEventListener('click', () => navigateToChapter('program'));
+    }
+
+    document.querySelectorAll('[data-ws-menu-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-ws-menu-nav');
+        if (target) navigateToChapter(target);
       });
     });
 
