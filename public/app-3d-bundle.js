@@ -4042,17 +4042,38 @@
                 <span class="inline-flex items-center gap-2 rounded-full border border-kawung-gold/70 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-light-gold backdrop-blur-md">${t('heroTag')}</span>
                 <button type="button" data-scroll-target="about" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
               </div>
-              <div class="iomu-diagonal-band relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-keraton/86 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
-                <div class="iomu-diagonal-band-inner relative z-10 space-y-4 sm:space-y-5 px-5 py-7 text-center sm:px-10 sm:py-10">
-                  <div class="flex flex-col items-center">
-                    <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="mb-2 w-48 sm:w-72 md:w-80 max-w-full object-contain" />
-                    <span class="font-display text-[11px] font-bold uppercase tracking-[0.28em] text-light-gold sm:text-sm">${t('heroEyebrow')}</span>
-                    <h1 class="mt-1 font-display text-3xl font-extrabold uppercase tracking-wider text-kawung-gold sm:text-5xl">${t('heroTitleGold')}</h1>
-                    <p class="mt-0.5 font-display text-lg font-extrabold tracking-widest text-ivory sm:text-2xl">${t('heroSubtitleYear')}</p>
+              <!-- Open Editorial Hero (Future Work Series APAC style) + IOMU XIX Title + Live Countdown -->
+              <div class="iomu-hero-open mx-auto flex max-w-4xl flex-col items-center px-3 py-6 text-center text-ivory sm:px-6 sm:py-10">
+                <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — Indonesian Occupational Medicine Updates XIX" class="iomu-hero-logo" />
+                <p class="iomu-hero-meta">${state.lang === 'id' ? '7–9 MEI 2027 · HOTEL ALILA SOLO, SURAKARTA' : '7–9 MAY 2027 · HOTEL ALILA SOLO, SURAKARTA'}</p>
+                <h1 class="iomu-hero-title">
+                  Indonesian Occupational Medicine Updates <span class="iomu-hero-accent">(IOMU) XIX</span>
+                </h1>
+                <p class="iomu-hero-theme">
+                  &ldquo;${EVENT_DATA.theme}&rdquo;
+                </p>
+
+                <!-- Live Countdown Timer to May 7, 2027 08:00 WIB -->
+                <div id="iomu-hero-countdown" class="iomu-countdown" role="timer" aria-live="off" aria-label="${state.lang === 'id' ? 'Hitung mundur menuju IOMU 2027' : 'Countdown to IOMU 2027'}">
+                  <div class="iomu-cd-box">
+                    <span id="iomu-cd-days" class="iomu-cd-num">000</span>
+                    <span class="iomu-cd-lbl">${state.lang === 'id' ? 'HARI' : 'DAYS'}</span>
                   </div>
-                  <p class="mx-auto max-w-3xl font-display text-xs font-semibold italic leading-relaxed text-ivory/95 sm:text-base md:text-lg">
-                    &ldquo;${EVENT_DATA.theme}&rdquo;
-                  </p>
+                  <span class="iomu-cd-sep" aria-hidden="true">:</span>
+                  <div class="iomu-cd-box">
+                    <span id="iomu-cd-hours" class="iomu-cd-num">00</span>
+                    <span class="iomu-cd-lbl">${state.lang === 'id' ? 'JAM' : 'HOURS'}</span>
+                  </div>
+                  <span class="iomu-cd-sep" aria-hidden="true">:</span>
+                  <div class="iomu-cd-box">
+                    <span id="iomu-cd-mins" class="iomu-cd-num">00</span>
+                    <span class="iomu-cd-lbl">${state.lang === 'id' ? 'MENIT' : 'MINUTES'}</span>
+                  </div>
+                  <span class="iomu-cd-sep" aria-hidden="true">:</span>
+                  <div class="iomu-cd-box">
+                    <span id="iomu-cd-secs" class="iomu-cd-num">00</span>
+                    <span class="iomu-cd-lbl">${state.lang === 'id' ? 'DETIK' : 'SECONDS'}</span>
+                  </div>
                 </div>
               </div>
 
@@ -4652,6 +4673,7 @@ ${arcRowHtml('sem')}
 
     bindUIEvents();
     ensureWorkshopStyles();
+    initHeroCountdown();
     initFaqAndContact();
     renderSpeakersLists();
     renderProgramGrid();
@@ -4659,6 +4681,50 @@ ${arcRowHtml('sem')}
     renderDetailDrawer();
     updateHUD();
     refreshScrollFx();
+  }
+
+  let heroCountdownTimer = null;
+  function initHeroCountdown() {
+    if (!document.getElementById('iomu-hero-styles')) {
+      const style = document.createElement('style');
+      style.id = 'iomu-hero-styles';
+      style.textContent = `
+        .iomu-hero-open{text-shadow:0 3px 18px rgba(10,24,21,.72)}
+        .iomu-hero-logo{width:clamp(190px,28vw,320px);max-width:82%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55));margin-bottom:14px}
+        .iomu-hero-meta{font:700 clamp(11px,1.25vw,13px)/1.3 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#DDBE82;margin:0 0 12px}
+        .iomu-hero-title{font:800 clamp(26px,4.4vw,54px)/1.12 'Plus Jakarta Sans',system-ui,sans-serif;color:#F4E9D7;margin:0;letter-spacing:-.015em;max-width:19ch}
+        .iomu-hero-accent{color:#C69C54}
+        .iomu-hero-theme{margin:16px auto 0;max-width:44rem;font:500 italic clamp(13px,1.45vw,17px)/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(244,233,215,.92)}
+        .iomu-countdown{display:inline-flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,14px);margin-top:26px;flex-wrap:nowrap}
+        .iomu-cd-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:clamp(62px,14vw,92px);padding:clamp(10px,1.8vw,16px) clamp(8px,1.5vw,14px);border-radius:14px;background:rgba(16,38,34,.68);border:1px solid rgba(198,156,84,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+        .iomu-cd-num{font:800 clamp(22px,3.6vw,38px)/1 'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;color:#F4E9D7;font-variant-numeric:tabular-nums;text-shadow:none}
+        .iomu-cd-lbl{margin-top:6px;font:700 clamp(9px,1vw,10.5px)/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.18em;color:#DDBE82;text-shadow:none}
+        .iomu-cd-sep{font:800 clamp(18px,2.8vw,28px)/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#C69C54;transform:translateY(-8px)}
+      `;
+      document.head.appendChild(style);
+    }
+
+    const targetMs = new Date('2027-05-07T08:00:00+07:00').getTime();
+    function tick() {
+      const dEl = document.getElementById('iomu-cd-days');
+      const hEl = document.getElementById('iomu-cd-hours');
+      const mEl = document.getElementById('iomu-cd-mins');
+      const sEl = document.getElementById('iomu-cd-secs');
+      if (!dEl || !hEl || !mEl || !sEl) return;
+      const diff = Math.max(0, targetMs - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      dEl.textContent = String(days);
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(mins).padStart(2, '0');
+      sEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    if (heroCountdownTimer) clearInterval(heroCountdownTimer);
+    tick();
+    heroCountdownTimer = setInterval(tick, 1000);
   }
 
   function initFaqAndContact() {
