@@ -7,6 +7,7 @@
   const galleryBase = isFileProtocol ? './public/assets/gallery' : './assets/gallery';
   const hotelBase = isFileProtocol ? './public/assets/hotels' : './assets/hotels';
   const soloBase = isFileProtocol ? './public/assets/solo' : './assets/solo';
+  const docsBase = isFileProtocol ? './public/assets/docs' : './assets/docs';
   const DEFAULT_ASSETS = {
     logoDarkBg: `${assetBase}/logo-iomu-dark.png`,
     logoLightBg: `${assetBase}/logo-iomu-light.png`,
@@ -31,6 +32,7 @@
     footerDelegatesPhoto: `${assetBase}/foto-peserta-footer.jpg`,
     logoFooterWhite: `${assetBase}/logo-footer-white.png`,
     bannerFooterContoh: `${assetBase}/banner-footer-contoh.jpg`,
+    callForAbstractsPdf: `${docsBase}/call-for-abstracts-iomu-2027.pdf`,
   };
   const ASSETS = Object.assign({}, DEFAULT_ASSETS, window.IOMU_BRAND_ASSETS || {});
   if (typeof document !== 'undefined' && document.documentElement && ASSETS.kawungAccent) {
@@ -55,7 +57,7 @@
     en: {
       journeyMap: 'Journey Map',
       mode2d: '2D Mode',
-      mode3d: 'Interactive Video',
+      mode3d: '3D',
       heroTag: '01 / 08 · HOME',
       heroEyebrow: 'ANNUAL EVENT',
       heroTitleGold: 'CONFERENCE',
@@ -262,7 +264,7 @@
     id: {
       journeyMap: 'Peta Rute',
       mode2d: 'Mode 2D',
-      mode3d: 'Video Interaktif',
+      mode3d: '3D',
       heroTag: '01 / 08 · BERANDA',
       heroEyebrow: 'ACARA TAHUNAN',
       heroTitleGold: 'KONFERENSI',
@@ -1024,7 +1026,7 @@
       { id: 'hotel-royal-heritage', name: 'The Royal Surakarta Heritage — Handwritten Collection', image: `${hotelBase}/hotel-royal-heritage.jpg`, tier: { en: '5-Star Heritage Luxury', id: 'Hotel Pusaka Bintang 5' }, distanceFromAlila: { en: '~15 mins east of Hotel Alila Solo (Gladag / Keraton area)', id: '±15 menit ke arah timur Hotel Alila Solo (Kawasan Gladag / Keraton)' }, address: 'Jl. Slamet Riyadi No. 6, Kp. Baru, Pasar Kliwon, Surakarta', summary: { en: 'Elegant Javanese-styled heritage hotel steps away from Gapura Gladag, Keraton Surakarta, and Pasar Gede.', id: 'Hotel bernuansa pusaka Jawa elegan tepat di dekat Gapura Gladag, Keraton Surakarta, dan Pasar Gede.' }, highlights: { en: ['Classic Javanese batik interiors', 'Walking distance to royal landmarks'], id: ['Interior batik klasik Jawa', 'Akses jalan kaki ke kawasan Keraton'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Royal+Surakarta+Heritage' },
       { id: 'hotel-solia-zigna', name: 'SOLIA Zigna Kampung Batik Laweyan', image: `${hotelBase}/hotel-solia-zigna.jpg`, tier: { en: '4-Star Boutique Heritage', id: 'Hotel Butik Bintang 4' }, distanceFromAlila: { en: '~5 mins drive from Hotel Alila Solo (Laweyan Quarter)', id: '±5 menit berkendara dari Hotel Alila Solo (Kawasan Laweyan)' }, address: 'Jl. Dr. Rajiman No. 525, Laweyan, Surakarta', summary: { en: 'Contemporary boutique hotel celebrating Laweyan batik craftsmanship with vibrant cultural touches and rooftop pool.', id: 'Hotel butik kontemporer bernuansa kerajinan batik Laweyan lengkap dengan kolam renang rooftop.' }, highlights: { en: ['Adjacent to Kampung Batik Laweyan', 'Easy 5-min transfer to venue'], id: ['Bersebelahan dengan Kampung Batik Laweyan', 'Hanya ±5 menit ke venue utama'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Solia+Zigna+Kampung+Batik+Solo' },
       { id: 'hotel-harris-solo', name: 'HARRIS Hotel & Conventions Solo', image: `${hotelBase}/hotel-harris-solo.jpg`, tier: { en: '4-Star Business & Convention', id: 'Hotel Bisnis Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Slamet Riyadi No. 464, Purwosari, Laweyan, Surakarta', summary: { en: 'Modern business hotel positioned directly along Slamet Riyadi Boulevard near Purwosari Station.', id: 'Hotel bisnis modern tepat di tepi Jl. Slamet Riyadi dekat Stasiun Purwosari dan Hotel Alila Solo.' }, highlights: { en: ['4 minutes to Hotel Alila Solo', 'Spacious business rooms & lounges'], id: ['±4 menit menuju Hotel Alila Solo', 'Kamar bisnis lapang dan nyaman'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=HARRIS+Hotel+Solo' },
-      { id: 'hotel-barelo-solo', name: 'Barelo Solo', image: `${hotelBase}/hotel-swiss-belinn.jpg`, tier: { en: '4-Star Modern City Hotel & Dining', id: 'Hotel Kota Modern & Restoran Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Brigjen Slamet Riyadi No. 437, Sondakan, Laweyan, Surakarta', summary: { en: 'Modern city stay featuring the iconic BaReLo restaurant, bar, and Joglo-inspired lounge near Purwosari Station and Hotel Alila Solo.', id: 'Akomodasi kota modern dilengkapi BaReLo (Bar, Restaurant & Lounge) bernuansa Joglo di dekat Stasiun Purwosari dan Hotel Alila Solo.' }, highlights: { en: ['Minutes from Purwosari Station', 'Signature BaReLo dining & skyline lounge'], id: ['Dekat Stasiun Purwosari', 'BaReLo dining & lounge dengan panorama kota'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=BaReLo+Solo+Surakarta' },
+      { id: 'hotel-barelo-solo', name: 'Barelo Solo', image: `${hotelBase}/hotel-barelo-solo.jpg`, tier: { en: '4-Star Modern City Hotel & Dining', id: 'Hotel Kota Modern & Restoran Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Brigjen Slamet Riyadi No. 437, Sondakan, Laweyan, Surakarta', summary: { en: 'Modern city stay featuring the iconic BaReLo restaurant, bar, and Joglo-inspired lounge near Purwosari Station and Hotel Alila Solo.', id: 'Akomodasi kota modern dilengkapi BaReLo (Bar, Restaurant & Lounge) bernuansa Joglo di dekat Stasiun Purwosari dan Hotel Alila Solo.' }, highlights: { en: ['Minutes from Purwosari Station', 'Signature BaReLo dining & skyline lounge'], id: ['Dekat Stasiun Purwosari', 'BaReLo dining & lounge dengan panorama kota'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=BaReLo+Solo+Surakarta' },
       { id: 'hotel-novotel-solo', name: 'Novotel Solo', image: `${hotelBase}/hotel-novotel-solo.jpg`, tier: { en: '4-Star International Business Hotel', id: 'Hotel Bisnis Internasional Bintang 4' }, distanceFromAlila: { en: '~10 mins east of Hotel Alila Solo (Timuran)', id: '±10 menit ke arah timur Hotel Alila Solo (Timuran)' }, address: 'Jl. Slamet Riyadi No. 272, Timuran, Banjarsari, Surakarta', summary: { en: 'Established international-standard hotel featuring tropical garden courtyards near Mangkunegaran and Ngarsopuro.', id: 'Hotel standar internasional dengan taman tropis yang asri di dekat Pura Mangkunegaran dan koridor Ngarsopuro.' }, highlights: { en: ['Central Solo location', 'Tropical courtyard pool & fitness'], id: ['Lokasi strategis pusat kota', 'Kolam taman tropis & pusat kebugaran'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Novotel+Solo' },
       { id: 'hotel-swiss-belhotel', name: 'Swiss-Belhotel Solo', image: `${hotelBase}/hotel-swiss-belhotel.jpg`, tier: { en: '4-Star Upscale City Hotel', id: 'Hotel Kota Bintang 4' }, distanceFromAlila: { en: '~12 mins northeast of Hotel Alila Solo (Gilingan)', id: '±12 menit ke arah timur laut Hotel Alila Solo (Gilingan)' }, address: 'Jl. Ahmad Yani No. 45, Gilingan, Banjarsari, Surakarta', summary: { en: 'Modern upscale hotel located close to Solo Balapan Railway Station and Masjid Raya Sheikh Zayed.', id: 'Hotel modern berkelas dekat Stasiun Solo Balapan dan Masjid Raya Sheikh Zayed.' }, highlights: { en: ['Near Solo Balapan Station', 'Easy toll-road & airport access'], id: ['Dekat Stasiun Solo Balapan', 'Akses mudah ke jalan tol & bandara'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Swiss-Belhotel+Solo' },
     ],
@@ -3020,9 +3022,8 @@
           </div>
         </div>
         <div class="overflow-y-auto p-5 sm:p-7">${bodyHtml}</div>
-        <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
+        <div class="flex shrink-0 flex-wrap items-center justify-start gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
           <button id="iomu-about-modal-prog" type="button" class="rounded-full border border-keraton/40 bg-white px-4 py-2 font-display text-xs font-bold text-keraton hover:border-keraton hover:bg-ivory">${t('wsScript')} ↓</button>
-          <a href="${current === 'conference' ? conferenceRegisterUrl : EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
         </div>
       </div>`;
 
@@ -3052,6 +3053,36 @@
         }
       });
     });
+  }
+
+  function openPdfPreviewModal(pdfUrl, titleText) {
+    const modal = document.getElementById('iomu-pdf-preview-modal');
+    if (!modal) return;
+    const isId = state.lang === 'id';
+    const safeUrl = pdfUrl || ASSETS.callForAbstractsPdf;
+    modal.innerHTML = `
+      <div class="iomu-modal-zoom relative flex w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-kawung-gold bg-ivory text-keraton shadow-keraton" style="height:90vh;max-height:92vh;">
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 bg-keraton px-5 py-3.5 text-ivory sm:px-7">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-kawung-gold">IOMU XIX SOLO 2027 · PDF</span>
+            <h2 class="mt-0.5 font-display text-sm font-extrabold text-ivory sm:text-lg">${escapeHtml(titleText)}</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="${safeUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 bg-emerald/80 px-3 py-1.5 font-display text-[11px] font-bold text-ivory transition hover:bg-emerald">${isId ? 'Buka Tab Baru' : 'Open New Tab'} ↗</a>
+            <a href="${safeUrl}" download="IOMU-2027-Call-for-Abstracts.pdf" class="rounded-full bg-kawung-gold px-3.5 py-1.5 font-display text-[11px] font-extrabold text-keraton transition hover:bg-light-gold">${isId ? 'Unduh PDF' : 'Download PDF'}</a>
+            <button id="iomu-pdf-modal-close" type="button" class="rounded-full border border-kawung-gold/60 bg-emerald/80 px-3 py-1.5 text-xs font-bold text-ivory transition hover:bg-kawung-gold hover:text-keraton">✕</button>
+          </div>
+        </div>
+        <div class="relative flex-1 bg-keraton/90" style="min-height:0;">
+          <iframe src="${safeUrl}#view=FitH" title="${escapeHtml(titleText)}" class="h-full w-full bg-white" style="width:100%;height:100%;border:0;"></iframe>
+        </div>
+      </div>`;
+    modal.classList.remove('hidden');
+    const closeBtn = document.getElementById('iomu-pdf-modal-close');
+    if (closeBtn) closeBtn.onclick = () => modal.classList.add('hidden');
+    modal.onclick = (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    };
   }
 
   function openProgramDetailModal(tabKey = 'conference') {
@@ -3261,50 +3292,81 @@
           </div>
         </div>`;
     } else {
+      const cfaPdfUrl = ASSETS.callForAbstractsPdf;
       bodyHtml = `
         <div class="space-y-5">
-          <div>
-            <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
-              ${isId ? 'Presentasi Ilmiah · Panggilan Abstrak Segera Hadir' : 'Scientific Presentations · Call for Abstracts Coming Soon'}
-            </span>
-            <h3 class="mt-2 font-display text-xl font-extrabold text-keraton sm:text-2xl">
-              ${isId ? 'Presentasi Oral & E-Poster — IOMU XIX Solo 2027' : 'Oral and Poster Presentations — IOMU XIX Solo 2027'}
-            </h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-emerald sm:text-sm">
-              ${
-                isId
-                  ? 'Bagikan riset asli, laporan kasus okupasi berbasis bukti, maupun inovasi kesehatan tempat kerja bersama sejawat dan pakar di Hotel Alila Solo.'
-                  : 'Present your original occupational health research, evidence-based clinical case studies, and workplace program innovations to peers and international experts at Hotel Alila Solo.'
-              }
-            </p>
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+            <div>
+              <span class="inline-block rounded-full border border-kawung-gold bg-ivory px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-dark-gold">
+                ${isId ? 'Call for Abstracts · Dibuka 28 Des 2026' : 'Call for Abstracts · Opens 28 Dec 2026'}
+              </span>
+              <h3 class="mt-2 font-display text-xl font-extrabold text-keraton sm:text-2xl">
+                ${isId ? 'Presentasi Oral & E-Poster — IOMU XIX Solo 2027' : 'Oral and Poster Presentations — IOMU XIX Solo 2027'}
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-emerald sm:text-sm">
+                ${
+                  isId
+                    ? 'Bagikan riset asli, tinjauan ilmiah, laporan kasus, atau evaluasi program kesehatan kerja bersama sejawat dan pakar di Hotel Alila Solo. Abstrak terpilih akan dipublikasikan sebagai prosiding di OEMJI.'
+                    : 'Present your original research, review, case report, or program evaluation at Hotel Alila Solo. Accepted and presented abstracts will be published as proceedings in OEMJI.'
+                }
+              </p>
+            </div>
           </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 rounded-2xl border-2 border-kawung-gold bg-keraton p-4 text-ivory shadow-sm">
+            <button id="iomu-open-cfa-pdf" type="button" class="inline-flex items-center gap-2 rounded-full bg-kawung-gold px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">
+              📄 ${isId ? 'Lihat Call for Abstracts (PDF)' : 'View Call for Abstracts (PDF)'}
+            </button>
+            <a href="${cfaPdfUrl}" download="IOMU-2027-Call-for-Abstracts.pdf" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/70 bg-emerald/80 px-4 py-2.5 font-display text-xs font-bold text-ivory transition hover:bg-emerald">
+              ↓ ${isId ? 'Unduh PDF' : 'Download PDF'}
+            </a>
+            <a href="https://scholarhub.ui.ac.id/oemji" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/50 px-4 py-2.5 font-display text-xs font-bold text-light-gold transition hover:bg-white/10">
+              ${isId ? 'Submit via OEMJI' : 'Submit via OEMJI'} ↗
+            </a>
+          </div>
+
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="rounded-2xl border border-kawung-gold/60 bg-white/90 p-5">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">Track 01</span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">Top 12 Accepted</span>
               <h4 class="mt-1 font-display text-base font-extrabold text-keraton">${isId ? 'Presentasi Oral' : 'Oral Presentation'}</h4>
               <p class="mt-2 text-xs leading-relaxed text-emerald">
                 ${
                   isId
-                    ? 'Pemaparan langsung penelitian pilihan disertai diskusi panel bersama Dewan Ilmiah pada sesi paralel konferensi.'
-                    : 'Live podium presentation of selected scientific papers followed by moderated discussion with Scientific Committee panelists.'
+                    ? '12 abstrak terbaik dipilih untuk pemaparan langsung disertai diskusi bersama Dewan Ilmiah pada sesi konferensi.'
+                    : 'The top 12 accepted abstracts are selected for live podium presentation followed by scientific panel discussion.'
                 }
               </p>
             </div>
             <div class="rounded-2xl border border-kawung-gold/60 bg-white/90 p-5">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">Track 02</span>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-dark-gold">40 Accepted</span>
               <h4 class="mt-1 font-display text-base font-extrabold text-keraton">${isId ? 'Presentasi E-Poster' : 'E-Poster Presentation'}</h4>
               <p class="mt-2 text-xs leading-relaxed text-emerald">
                 ${
                   isId
-                    ? 'Pameran poster digital interaktif sepanjang hari konferensi dengan sesi penilaian juri ilmiah dan penghargaan karya terbaik.'
-                    : 'Interactive digital poster exhibition throughout the conference days featuring scientific jury evaluation and best-poster recognition.'
+                    ? 'Dari total 52 abstrak terbaik yang diterima, kategori ditentukan dalam Letter of Acceptance (1 abstrak per presenter).'
+                    : 'Out of 52 best abstracts accepted, category assignment is announced in the Letter of Acceptance (1 abstract per presenting author).'
                 }
               </p>
             </div>
           </div>
-          <div class="rounded-2xl border border-dashed border-kawung-gold/70 bg-white/75 p-4 text-xs text-keraton">
-            <strong>${isId ? 'Jadwal Pengajuan Abstrak:' : 'Abstract Submission Timeline:'}</strong>
-            ${isId ? ' Panduan penulisan, tenggat pengumpulan, serta pembagian ruang/jam presentasi akan diumumkan segera oleh Komite Ilmiah IOMU 2027.' : ' Formatting guidelines, submission deadlines, and room allocations will be published soon by the IOMU 2027 Scientific Committee.'}
+
+          <div class="rounded-2xl border border-kawung-gold/50 bg-white/85 p-4 text-xs text-keraton">
+            <p class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
+              ${isId ? 'Tanggal Penting Call for Abstracts' : 'Important Dates — Call for Abstracts'}
+            </p>
+            <ul class="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+              <li>• <strong>28 Dec 2026:</strong> ${isId ? 'Pembukaan pengajuan abstrak' : 'Abstract submission opens'}</li>
+              <li>• <strong>23 Mar 2027:</strong> ${isId ? 'Batas akhir pengajuan abstrak' : 'Abstract submission deadline'}</li>
+              <li>• <strong>7 Apr 2027:</strong> ${isId ? 'Pengumuman penerimaan & kategori' : 'Acceptance & category notification'}</li>
+              <li>• <strong>16 Apr 2027:</strong> ${isId ? 'Batas registrasi & pembayaran presenter' : 'Presenter registration & payment deadline'}</li>
+              <li>• <strong>30 Apr 2027:</strong> ${isId ? 'Unggah slide oral & file poster' : 'Oral slides and poster file upload'}</li>
+              <li>• <strong>7–9 May 2027:</strong> ${isId ? 'Presentasi & penjurian di Alila Solo' : 'Presentation and judging at Alila Solo'}</li>
+            </ul>
+            <p class="mt-3 border-t border-kawung-gold/30 pt-2.5 text-[11px] text-emerald">
+              <strong>${isId ? 'Narahubung Abstrak:' : 'Contact Persons:'}</strong>
+              Aditia Rizka Rahadi (+62 851-5651-0918) · A. Paska Da Lopez (+62 817-0149-900) ·
+              <span class="font-semibold text-keraton">Document Type: Supplement Issue</span>
+            </p>
           </div>
         </div>`;
     }
@@ -3324,14 +3386,22 @@
           </div>
         </div>
         <div class="overflow-y-auto p-5 sm:p-7">${bodyHtml}</div>
-        <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
+        <div class="flex shrink-0 flex-wrap items-center justify-start gap-3 border-t border-kawung-gold/40 bg-white/80 px-5 py-3.5 sm:px-7">
           <button id="iomu-prog-modal-rundown" type="button" class="rounded-full border border-keraton/40 bg-white px-4 py-2 font-display text-xs font-bold text-keraton hover:border-keraton hover:bg-ivory">${t('wsAccessRundownHero')}</button>
-          <a href="${current === 'conference' ? conferenceRegisterUrl : EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('wsSidebarRegister')} ↗</a>
         </div>
       </div>`;
 
     modal.classList.remove('hidden');
     if (current === 'workshop') renderWorkshopAccordion('iomu-modal-workshop-accordion');
+    const cfaBtn = document.getElementById('iomu-open-cfa-pdf');
+    if (cfaBtn) {
+      cfaBtn.onclick = () => {
+        openPdfPreviewModal(
+          ASSETS.callForAbstractsPdf,
+          'Call for Abstracts — IOMU XIX Solo 2027'
+        );
+      };
+    }
 
     const closeBtn = document.getElementById('iomu-prog-modal-close');
     if (closeBtn) closeBtn.onclick = () => modal.classList.add('hidden');
@@ -3787,7 +3857,6 @@
             </div>
             <button id="iomu-btn-map" type="button" class="hidden sm:inline-flex items-center rounded-full border border-kawung-gold/70 bg-emerald/70 px-3 py-1.5 text-xs font-semibold text-ivory hover:bg-emerald"><span>${t('journeyMap')}</span></button>
             <button id="iomu-btn-lite" type="button" class="hidden md:inline-flex items-center gap-1 rounded-full border border-kawung-gold/50 bg-keraton/80 px-3 py-1.5 text-xs font-medium text-light-gold hover:bg-emerald"><span>${state.liteMode ? t('mode3d') : t('mode2d')}</span></button>
-            <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center rounded-full bg-kawung-gold px-3 py-1.5 sm:px-4 font-display text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">${t('buyTicket')}</a>
             <button id="iomu-btn-mobile-menu" type="button" aria-expanded="${state.mobileMenuOpen}" class="inline-flex lg:hidden items-center gap-1 rounded-full border border-kawung-gold/70 bg-emerald/80 px-2.5 py-1.5 text-[11px] font-bold text-ivory hover:bg-emerald">☰ <span class="hidden sm:inline">${t('menuBtn')}</span></button>
           </div>
         </div>
@@ -3911,13 +3980,9 @@
                   </div>
                 </div>
 
-                <!-- Right Column: Vertically Centered White Floating Card (CTA + MORE DETAILS list) -->
+                <!-- Right Column: Vertically Centered White Floating Card (MORE DETAILS list) -->
                 <aside class="lg:col-span-5">
                   <div class="iomu-ws-side-card iomu-fly-right" style="--fly-i:3">
-                    <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="iomu-ws-side-btn-primary">
-                      ${t('aboutCtaHero')} ↗
-                    </a>
-
                     <p class="iomu-prog-more-title">${t('wsMoreDetailsTitle')}</p>
                     <div class="iomu-prog-more-list">
                       ${[
@@ -4094,7 +4159,6 @@ ${arcRowHtml('sem')}
                   <h2 class="mt-1 font-display text-2xl font-extrabold text-ivory sm:text-4xl">${t('exHeading')}</h2>
                   <p class="mt-2 max-w-2xl text-xs leading-relaxed text-ivory/85 sm:text-sm">${t('exDesc')}</p>
                 </div>
-                <span class="w-fit rounded-full border border-kawung-gold bg-emerald px-4 py-1.5 text-xs font-bold text-light-gold">${t('exVenueBadge')}</span>
               </div>
 
               <!-- Hanging Polaroid Line Stage -->
@@ -4149,7 +4213,6 @@ ${arcRowHtml('sem')}
                   <h2 class="mt-1 font-display text-2xl font-extrabold text-keraton sm:text-3xl">${t('accHeading')}</h2>
                   <p class="mt-2 max-w-2xl text-xs leading-relaxed text-emerald sm:text-sm">${t('accDesc')}</p>
                 </div>
-                <button type="button" data-select-hotel="alila-solo" class="rounded-full bg-keraton px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald">${t('focusAlilaBtn')}</button>
               </div>
 
               <article class="rounded-3xl border-2 border-kawung-gold bg-keraton/88 p-6 text-ivory shadow-gold backdrop-blur-md iomu-kawung-accent sm:p-8">
@@ -4226,19 +4289,15 @@ ${arcRowHtml('sem')}
             <div class="pointer-events-auto mx-auto w-full max-w-5xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/86 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('regScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('regTag')}</p><h2 class="mt-1 font-display text-3xl font-extrabold text-keraton sm:text-4xl">${t('regHeading')}</h2><p class="mt-1 font-display text-sm font-bold tracking-[0.16em] text-emerald">${t('regSub')}</p></div>
 
-              <!-- Contact Us Card + Official Reservation Portal -->
-              <div class="grid gap-4 rounded-2xl border-2 border-kawung-gold bg-keraton/88 p-5 text-ivory backdrop-blur-sm iomu-kawung-accent sm:grid-cols-12 sm:items-center">
-                <div class="space-y-2 sm:col-span-7">
+              <!-- Contact Us Card -->
+              <div class="rounded-2xl border-2 border-kawung-gold bg-keraton/88 p-5 text-ivory backdrop-blur-sm iomu-kawung-accent">
+                <div class="space-y-2">
                   <h3 class="font-display text-base font-extrabold uppercase tracking-wider text-kawung-gold">${t('contactHeading')}</h3>
                   <p class="text-xs text-ivory/85">${t('contactSub')}</p>
                   <div class="space-y-1.5 pt-1 text-xs">
                     ${EVENT_DATA.contacts.map((c) => `<p class="font-semibold text-light-gold">📞 ${c.name}: <a href="${c.wa}" target="_blank" rel="noreferrer" class="underline hover:text-ivory">${c.phone}</a></p>`).join('')}
                     <p class="font-semibold text-ivory/90">✉ <a href="mailto:${EVENT_DATA.email}" class="underline hover:text-kawung-gold">${EVENT_DATA.email}</a></p>
                   </div>
-                </div>
-                <div class="flex flex-col items-start sm:items-end gap-2 sm:col-span-5">
-                  <a href="${EVENT_DATA.reservationUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-kawung-gold px-6 py-3 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-md transition hover:bg-light-gold">${t('bookReservation')} ↗</a>
-                  <span class="text-[11px] text-ivory/75">event.perdoki.or.id/events</span>
                 </div>
               </div>
             </div>
@@ -4327,6 +4386,8 @@ ${arcRowHtml('sem')}
       <div id="iomu-about-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-3 sm:p-6 backdrop-blur-sm"></div>
 
       <div id="iomu-program-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-3 sm:p-6 backdrop-blur-sm"></div>
+
+      <div id="iomu-pdf-preview-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 flex items-center justify-center bg-keraton/85 p-3 sm:p-6 backdrop-blur-sm" style="z-index:60;"></div>
 
       <div id="iomu-policy-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-keraton/80 p-4 backdrop-blur-sm">
         <div class="relative w-full max-w-lg rounded-3xl border-2 border-kawung-gold bg-ivory p-6 text-keraton shadow-keraton">
@@ -4735,6 +4796,11 @@ ${arcRowHtml('sem')}
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const pdfModal = document.getElementById('iomu-pdf-preview-modal');
+      if (pdfModal && !pdfModal.classList.contains('hidden')) {
+        pdfModal.classList.add('hidden');
+        return;
+      }
       closeDetailDrawer();
       closeSpeakerModal();
       const modal = document.getElementById('iomu-map-modal');

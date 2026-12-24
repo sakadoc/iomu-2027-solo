@@ -83,6 +83,7 @@ copyDirRecursive(path.join(brandDir, 'frames'), path.join(distBrandDir, 'frames'
 copyDirRecursive(path.join(publicDir, 'assets', 'gallery'), path.join(distDir, 'assets', 'gallery'));
 copyDirRecursive(path.join(publicDir, 'assets', 'hotels'), path.join(distDir, 'assets', 'hotels'));
 copyDirRecursive(path.join(publicDir, 'assets', 'solo'), path.join(distDir, 'assets', 'solo'));
+copyDirRecursive(path.join(publicDir, 'assets', 'docs'), path.join(distDir, 'assets', 'docs'));
 
 /**
  * Compiles all Tailwind CSS utility classes used in BUKA_WEBSITE_IOMU2027.html
