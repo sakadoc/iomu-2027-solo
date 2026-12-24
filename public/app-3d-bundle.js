@@ -4043,11 +4043,12 @@
                 <button type="button" data-scroll-target="about" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
               </div>
               <!-- Open Editorial Hero (Future Work Series APAC style) + IOMU XIX Title + Live Countdown -->
-              <div class="iomu-hero-open mx-auto flex max-w-4xl flex-col items-center px-3 py-6 text-center text-ivory sm:px-6 sm:py-10">
+              <div class="iomu-hero-open mx-auto flex w-full max-w-6xl flex-col items-center px-3 py-6 text-center text-ivory sm:px-6 sm:py-10">
                 <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — Indonesian Occupational Medicine Updates XIX" class="iomu-hero-logo" />
                 <p class="iomu-hero-meta">${state.lang === 'id' ? '7–9 MEI 2027 · HOTEL ALILA SOLO, SURAKARTA' : '7–9 MAY 2027 · HOTEL ALILA SOLO, SURAKARTA'}</p>
                 <h1 class="iomu-hero-title">
-                  Indonesian Occupational Medicine Updates <span class="iomu-hero-accent">(IOMU) XIX</span>
+                  <span class="iomu-hero-title-main">Indonesian Occupational Medicine Updates XIX</span>
+                  <span class="iomu-hero-title-sub">(IOMU)</span>
                 </h1>
                 <p class="iomu-hero-theme">
                   &ldquo;${EVENT_DATA.theme}&rdquo;
@@ -4689,17 +4690,19 @@ ${arcRowHtml('sem')}
       const style = document.createElement('style');
       style.id = 'iomu-hero-styles';
       style.textContent = `
-        .iomu-hero-open{text-shadow:0 3px 18px rgba(10,24,21,.72)}
-        .iomu-hero-logo{width:clamp(190px,28vw,320px);max-width:82%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55));margin-bottom:14px}
-        .iomu-hero-meta{font:700 clamp(11px,1.25vw,13px)/1.3 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#DDBE82;margin:0 0 12px}
-        .iomu-hero-title{font:800 clamp(26px,4.4vw,54px)/1.12 'Plus Jakarta Sans',system-ui,sans-serif;color:#F4E9D7;margin:0;letter-spacing:-.015em;max-width:19ch}
-        .iomu-hero-accent{color:#C69C54}
-        .iomu-hero-theme{margin:16px auto 0;max-width:44rem;font:500 italic clamp(13px,1.45vw,17px)/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(244,233,215,.92)}
-        .iomu-countdown{display:inline-flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,14px);margin-top:26px;flex-wrap:nowrap}
-        .iomu-cd-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:clamp(62px,14vw,92px);padding:clamp(10px,1.8vw,16px) clamp(8px,1.5vw,14px);border-radius:14px;background:rgba(16,38,34,.68);border:1px solid rgba(198,156,84,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
-        .iomu-cd-num{font:800 clamp(22px,3.6vw,38px)/1 'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;color:#F4E9D7;font-variant-numeric:tabular-nums;text-shadow:none}
-        .iomu-cd-lbl{margin-top:6px;font:700 clamp(9px,1vw,10.5px)/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.18em;color:#DDBE82;text-shadow:none}
-        .iomu-cd-sep{font:800 clamp(18px,2.8vw,28px)/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#C69C54;transform:translateY(-8px)}
+        .iomu-hero-open{text-shadow:0 4px 22px rgba(10,24,21,.78)}
+        .iomu-hero-logo{width:clamp(240px,36vw,430px);max-width:88%;height:auto;object-fit:contain;filter:drop-shadow(0 10px 28px rgba(0,0,0,.6));margin-bottom:18px}
+        .iomu-hero-meta{font:700 clamp(12px,1.5vw,16px)/1.3 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#DDBE82;margin:0 0 14px}
+        .iomu-hero-title{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;width:100%;max-width:100%}
+        .iomu-hero-title-main{display:block;font:800 clamp(20px,3.6vw,50px)/1.12 'Plus Jakarta Sans',system-ui,sans-serif;color:#F4E9D7;letter-spacing:-.015em;white-space:nowrap}
+        .iomu-hero-title-sub{display:block;font:800 clamp(26px,4.4vw,56px)/1.08 'Plus Jakarta Sans',system-ui,sans-serif;color:#C69C54;letter-spacing:.04em}
+        @media (max-width:760px){.iomu-hero-title-main{white-space:normal;font-size:clamp(22px,6vw,30px)}}
+        .iomu-hero-theme{margin:18px auto 0;max-width:52rem;font:500 italic clamp(15px,1.8vw,22px)/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(244,233,215,.94)}
+        .iomu-countdown{display:inline-flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,18px);margin-top:30px;flex-wrap:nowrap}
+        .iomu-cd-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:clamp(68px,15vw,112px);padding:clamp(12px,2vw,20px) clamp(10px,1.8vw,18px);border-radius:16px;background:rgba(16,38,34,.7);border:1.5px solid rgba(198,156,84,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.38)}
+        .iomu-cd-num{font:800 clamp(24px,4vw,46px)/1 'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;color:#F4E9D7;font-variant-numeric:tabular-nums;text-shadow:none}
+        .iomu-cd-lbl{margin-top:7px;font:700 clamp(9.5px,1.1vw,12px)/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.18em;color:#DDBE82;text-shadow:none}
+        .iomu-cd-sep{font:800 clamp(20px,3vw,34px)/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#C69C54;transform:translateY(-8px)}
       `;
       document.head.appendChild(style);
     }
