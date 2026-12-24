@@ -4436,19 +4436,94 @@ ${arcRowHtml('sem')}
             </div>
           </section>
 
-          <!-- SCENE 09 — CONTACT US & REGISTRATION -->
+          <!-- SCENE 08 — FAQ & CONTACT US (MATCHING iomu.perdoki.or.id/contact-us/) -->
           <section id="registration" class="flex lg:min-h-[95vh] items-center px-4 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-5xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/86 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
-              <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('regScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('regTag')}</p><h2 class="mt-1 font-display text-3xl font-extrabold text-keraton sm:text-4xl">${t('regHeading')}</h2><p class="mt-1 font-display text-sm font-bold tracking-[0.16em] text-emerald">${t('regSub')}</p></div>
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-ivory text-keraton shadow-keraton backdrop-blur-md">
+              <!-- Centered Title Banner -->
+              <div class="border-b border-kawung-gold/40 bg-ivory px-6 py-8 text-center sm:px-10 sm:py-10">
+                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('regTag')}</p>
+                <h2 class="mt-1 font-display text-3xl font-extrabold text-keraton sm:text-4xl">${state.lang === 'id' ? 'FAQ & Hubungi Kami' : 'FAQ & Contact Us'}</h2>
+              </div>
 
-              <!-- Contact Us Card -->
-              <div class="rounded-2xl border-2 border-kawung-gold bg-keraton/88 p-5 text-ivory backdrop-blur-sm iomu-kawung-accent">
-                <div class="space-y-2">
-                  <h3 class="font-display text-base font-extrabold uppercase tracking-wider text-kawung-gold">${t('contactHeading')}</h3>
-                  <p class="text-xs text-ivory/85">${t('contactSub')}</p>
-                  <div class="space-y-1.5 pt-1 text-xs">
-                    ${EVENT_DATA.contacts.map((c) => `<p class="font-semibold text-light-gold">📞 ${c.name}: <a href="${c.wa}" target="_blank" rel="noreferrer" class="underline hover:text-ivory">${c.phone}</a></p>`).join('')}
-                    <p class="font-semibold text-ivory/90">✉ <a href="mailto:${EVENT_DATA.email}" class="underline hover:text-kawung-gold">${EVENT_DATA.email}</a></p>
+              <!-- Main 2-Column Asymmetric Content Area (7:5) -->
+              <div class="grid gap-8 bg-white p-6 lg:grid-cols-12 sm:p-10">
+                <!-- Left Column (7 cols): Frequently Asked Questions -->
+                <div class="space-y-6 lg:col-span-7">
+                  <div>
+                    <h3 class="font-display text-2xl font-extrabold text-keraton">${state.lang === 'id' ? 'Pertanyaan yang Sering Diajukan' : 'Frequently Asked Questions'}</h3>
+                    <div class="iomu-faq-underline"></div>
+                  </div>
+
+                  <div id="iomu-faq-accordion" class="iomu-faq-list"></div>
+
+                  <p class="text-xs leading-relaxed text-emerald sm:text-sm">
+                    ${
+                      state.lang === 'id'
+                        ? 'Temukan jawaban atas pertanyaan umum seputar registrasi symposium dan workshop, termasuk proses pendaftaran, metode pembayaran, kebijakan pembatalan, dan detail acara IOMU 2027.'
+                        : 'Find answers to common questions about symposium and workshop registration, including topics like registration process, payment methods, cancellation policies, and event details. Get the information you need to ensure a smooth registration experience.'
+                    }
+                  </p>
+
+                  <!-- Official Contact Persons Strip -->
+                  <div class="rounded-2xl border border-kawung-gold/60 bg-ivory p-4">
+                    <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">${t('contactHeading')}</h4>
+                    <div class="mt-2 space-y-1 text-xs text-keraton">
+                      ${EVENT_DATA.contacts.map((c) => `<p class="font-semibold">📞 ${c.name}: <a href="${c.wa}" target="_blank" rel="noreferrer" class="text-dark-gold underline hover:text-keraton">${c.phone}</a></p>`).join('')}
+                      <p class="font-semibold">✉ <a href="mailto:${EVENT_DATA.email}" class="text-dark-gold underline hover:text-keraton">${EVENT_DATA.email}</a></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column (5 cols): Contact Us For Further Information Form Card -->
+                <div class="lg:col-span-5">
+                  <div class="iomu-contact-card">
+                    <h3 class="font-display text-xl font-extrabold text-keraton">${state.lang === 'id' ? 'Hubungi Kami Untuk Informasi Lebih Lanjut' : 'Contact Us For Further Information'}</h3>
+
+                    <form id="iomu-contact-form" class="mt-4 space-y-3" novalidate>
+                      <div>
+                        <label for="cf-subject" class="iomu-cf-label">${state.lang === 'id' ? 'Subjek' : 'Subject'} <span class="iomu-cf-req">*</span></label>
+                        <input id="cf-subject" name="subject" type="text" required class="iomu-cf-input" placeholder="${state.lang === 'id' ? 'Contoh: Pertanyaan Registrasi Workshop' : 'e.g., Workshop Registration Inquiry'}" />
+                      </div>
+                      <div>
+                        <label for="cf-name" class="iomu-cf-label">${state.lang === 'id' ? 'Nama Lengkap' : 'Name'} <span class="iomu-cf-req">*</span></label>
+                        <input id="cf-name" name="name" type="text" required class="iomu-cf-input" placeholder="${state.lang === 'id' ? 'Nama lengkap Anda' : 'Your full name'}" />
+                      </div>
+                      <div>
+                        <label for="cf-company" class="iomu-cf-label">${state.lang === 'id' ? 'Perusahaan / Institusi' : 'Company / Institution'} <span class="iomu-cf-req">*</span></label>
+                        <input id="cf-company" name="company" type="text" required class="iomu-cf-input" placeholder="${state.lang === 'id' ? 'Nama rumah sakit / perusahaan' : 'Hospital / company name'}" />
+                      </div>
+                      <div>
+                        <label for="cf-email" class="iomu-cf-label">${state.lang === 'id' ? 'Email Kerja' : 'Work Email'} <span class="iomu-cf-req">*</span></label>
+                        <input id="cf-email" name="email" type="email" required class="iomu-cf-input" placeholder="name@institution.org" />
+                      </div>
+                      <div>
+                        <label for="cf-phone" class="iomu-cf-label">${state.lang === 'id' ? 'Nomor Telepon / WhatsApp' : 'Mobile Phone Number'} <span class="iomu-cf-req">*</span></label>
+                        <input id="cf-phone" name="phone" type="tel" required class="iomu-cf-input" placeholder="+62 8xx-xxxx-xxxx" />
+                      </div>
+                      <div>
+                        <label for="cf-country" class="iomu-cf-label">${state.lang === 'id' ? 'Negara' : 'Country'} <span class="iomu-cf-req">*</span></label>
+                        <input id="cf-country" name="country" type="text" required class="iomu-cf-input" placeholder="Indonesia" />
+                      </div>
+                      <div>
+                        <label for="cf-message" class="iomu-cf-label">${state.lang === 'id' ? 'Pesan' : 'Message'} <span class="iomu-cf-req">*</span></label>
+                        <textarea id="cf-message" name="message" rows="4" required class="iomu-cf-input iomu-cf-textarea" placeholder="${state.lang === 'id' ? 'Tuliskan pertanyaan atau pesan Anda...' : 'Write your question or message...'}"></textarea>
+                      </div>
+                      <button type="submit" class="iomu-cf-submit">${state.lang === 'id' ? 'Kirim' : 'Submit'}</button>
+                      <p id="iomu-contact-status" class="hidden text-xs font-semibold text-emerald" role="status"></p>
+                    </form>
+
+                    <div class="iomu-cf-divider"></div>
+                    <div class="flex items-center gap-3">
+                      <a href="${EVENT_DATA.socials.instagram}" target="_blank" rel="noreferrer" aria-label="Instagram" class="iomu-cf-social">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                      </a>
+                      <a href="https://id.linkedin.com/in/iomuperdoki" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="iomu-cf-social">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                      </a>
+                      <a href="${EVENT_DATA.socials.youtube}" target="_blank" rel="noreferrer" aria-label="YouTube" class="iomu-cf-social">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -4577,12 +4652,165 @@ ${arcRowHtml('sem')}
 
     bindUIEvents();
     ensureWorkshopStyles();
+    initFaqAndContact();
     renderSpeakersLists();
     renderProgramGrid();
     initPolaroidCarousel();
     renderDetailDrawer();
     updateHUD();
     refreshScrollFx();
+  }
+
+  function initFaqAndContact() {
+    if (!document.getElementById('iomu-faq-contact-styles')) {
+      const style = document.createElement('style');
+      style.id = 'iomu-faq-contact-styles';
+      style.textContent = `
+        .iomu-faq-underline{width:72px;height:3px;background:#C69C54;border-radius:999px;margin-top:10px}
+        .iomu-faq-list{border-top:1px solid rgba(20,48,43,.16)}
+        .iomu-faq-item{border-bottom:1px solid rgba(20,48,43,.16);transition:background .2s ease}
+        .iomu-faq-item.is-open{background:#f4efe4;border-top:2px solid #14302B;margin-top:-1px}
+        .iomu-faq-btn{width:100%;display:flex;align-items:flex-start;gap:12px;padding:15px 14px;text-align:left;background:transparent;border:0;cursor:pointer;color:#14302B;font:700 14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+        .iomu-faq-btn:hover{background:rgba(198,156,84,.08)}
+        .iomu-faq-chev{flex-shrink:0;margin-top:3px;transition:transform .2s ease;color:#8A662C}
+        .iomu-faq-item.is-open .iomu-faq-chev{transform:rotate(180deg);color:#14302B}
+        .iomu-faq-panel{display:none;padding:0 14px 16px 38px}
+        .iomu-faq-item.is-open .iomu-faq-panel{display:block}
+        .iomu-faq-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid rgba(198,156,84,.45);border-radius:10px;overflow:hidden;font-size:12.5px}
+        .iomu-faq-table td{padding:9px 12px;border-bottom:1px solid rgba(20,48,43,.1);vertical-align:top;line-height:1.55}
+        .iomu-faq-table tr:last-child td{border-bottom:0}
+        .iomu-faq-table td:first-child{width:140px;font-weight:700;color:#8A662C;background:#fbf8f2}
+        .iomu-contact-card{background:#fff;border:2px solid rgba(198,156,84,.55);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(20,48,43,.07);transition:box-shadow .25s ease}
+        .iomu-contact-card:hover{box-shadow:0 14px 32px rgba(20,48,43,.12)}
+        .iomu-cf-label{display:block;font-size:12px;font-weight:700;color:#14302B;margin-bottom:4px}
+        .iomu-cf-req{color:#dc2626}
+        .iomu-cf-input{width:100%;border:1px solid rgba(20,48,43,.24);border-radius:8px;padding:9px 12px;font-size:13px;color:#14302B;background:#fff;outline:none;transition:border-color .15s ease,box-shadow .15s ease;box-sizing:border-box}
+        .iomu-cf-input:focus{border-color:#C69C54;box-shadow:0 0 0 3px rgba(198,156,84,.18)}
+        .iomu-cf-textarea{resize:vertical;min-height:96px}
+        .iomu-cf-submit{display:inline-flex;align-items:center;justify-content:center;background:#14302B;color:#F4E9D7;border:0;border-radius:999px;padding:10px 28px;font:700 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s ease}
+        .iomu-cf-submit:hover{background:#1F4A42}
+        .iomu-cf-divider{width:100%;height:1px;background:rgba(20,48,43,.14);margin:18px 0 14px}
+        .iomu-cf-social{width:34px;height:34px;border-radius:999px;border:1.5px solid rgba(20,48,43,.32);display:inline-flex;align-items:center;justify-content:center;color:#14302B;transition:all .2s ease}
+        .iomu-cf-social:hover{border-color:#C69C54;background:#C69C54;color:#14302B}
+      `;
+      document.head.appendChild(style);
+    }
+
+    const faqWrap = document.getElementById('iomu-faq-accordion');
+    if (faqWrap) {
+      const isId = state.lang === 'id';
+      const faqItems = isId
+        ? [
+            {
+              q: 'Apakah saya bisa mengikuti workshop tanpa menghadiri sesi symposium IOMU 2027?',
+              a: 'Paket pendaftaran resmi IOMU 2027 tersedia dalam dua pilihan: Symposium saja (8–9 Mei 2027) atau paket Symposium + Workshop (7–9 Mei 2027). Untuk informasi ketersediaan kursi khusus workshop, silakan hubungi panitia registrasi.',
+            },
+            {
+              q: 'Di mana saya bisa mendapatkan invoice tiket yang sudah dibayarkan untuk IOMU 2027?',
+              a: 'Invoice dan bukti pendaftaran resmi dapat diakses langsung melalui akun Anda di portal registrasi event.perdoki.or.id setelah pembayaran terverifikasi.',
+            },
+            {
+              q: 'Bagaimana prosedur untuk mendapatkan surat keterangan Non-PKP untuk IOMU 2027?',
+              a: 'Panitia IOMU 2027 tidak menerbitkan faktur pajak (PPN). Apabila institusi memerlukan surat keterangan Non-PKP, PERDOKI dapat menerbitkan surat pernyataan status Non-PKP berdasarkan permintaan melalui email event@iomu.perdoki.or.id.',
+            },
+            {
+              q: 'Apa konsekuensi jika saya membatalkan keikutsertaan di IOMU 2027? Apakah bisa refund?',
+              a: 'Ketentuan pembatalan dan pengembalian dana mengikuti kebijakan transaksi resmi PERDOKI. Silakan tinjau halaman Transaction Policy atau hubungi tim registrasi sebelum melakukan pembatalan.',
+            },
+            {
+              q: 'Apakah nama peserta yang sudah terdaftar bisa diganti ke peserta lain?',
+              a: 'Permohonan penggantian nama peserta harus diajukan secara tertulis melalui email resmi event@iomu.perdoki.or.id dengan menyertakan bukti pendaftaran serta data lengkap peserta pengganti untuk diverifikasi panitia.',
+            },
+          ]
+        : [
+            {
+              q: 'Can I attend the workshop without attending the IOMU 2027 symposium session?',
+              a: 'Official IOMU 2027 registration packages are offered as Symposium only (May 8–9, 2027) or Symposium + Workshop (May 7–9, 2027). For special workshop-only inquiries, please reach out to our registration committee.',
+            },
+            {
+              q: 'Where can I find the ticket invoice that I have paid for attending IOMU 2027?',
+              a: 'Your official invoice and registration confirmation are available directly inside your account on the event.perdoki.or.id portal once your payment has been verified.',
+            },
+            {
+              q: 'What is the procedure to obtain the non-PKP letter for IOMU 2027?',
+              a: 'The IOMU 2027 Committee does not issue tax invoices (VAT/PPN). At the participant’s request, PERDOKI can provide a formal statement confirming its Non-PKP status via event@iomu.perdoki.or.id.',
+            },
+            {
+              q: 'What are the consequences if I cancel my participation in IOMU 2027? Can I get a refund?',
+              a: 'Cancellation and refund terms follow the official PERDOKI Transaction Policy. Please review the Transaction Policy link in the footer or contact our registration committee for details.',
+            },
+            {
+              q: 'Can I change my registered name to another participant after registering for IOMU 2027?',
+              a: 'Name substitution requests must be submitted in writing to event@iomu.perdoki.or.id along with your registration proof and the replacement participant’s details for committee verification.',
+            },
+          ];
+
+      faqWrap.innerHTML = faqItems
+        .map(
+          (item, idx) => `
+        <div class="iomu-faq-item${idx === 2 ? ' is-open' : ''}">
+          <button type="button" class="iomu-faq-btn" aria-expanded="${idx === 2 ? 'true' : 'false'}">
+            <svg class="iomu-faq-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>${item.q}</span>
+          </button>
+          <div class="iomu-faq-panel">
+            <table class="iomu-faq-table">
+              <tr><td>${isId ? 'Komite Terkait' : 'Related Committee'}</td><td>Registration</td></tr>
+              <tr><td>${isId ? 'Jawaban' : 'Answer'}</td><td>${item.a}</td></tr>
+            </table>
+          </div>
+        </div>`
+        )
+        .join('');
+
+      const rows = Array.from(faqWrap.querySelectorAll('.iomu-faq-item'));
+      rows.forEach((row) => {
+        const btn = row.querySelector('.iomu-faq-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const wasOpen = row.classList.contains('is-open');
+          rows.forEach((r) => {
+            r.classList.remove('is-open');
+            const b = r.querySelector('.iomu-faq-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            row.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    const form = document.getElementById('iomu-contact-form');
+    const statusEl = document.getElementById('iomu-contact-status');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        const subject = `[IOMU 2027 Inquiry] ${fd.get('subject') || ''}`.trim();
+        const body = [
+          `Name: ${fd.get('name') || ''}`,
+          `Company / Institution: ${fd.get('company') || ''}`,
+          `Work Email: ${fd.get('email') || ''}`,
+          `Mobile Phone Number: ${fd.get('phone') || ''}`,
+          `Country: ${fd.get('country') || ''}`,
+          '',
+          `Message:`,
+          `${fd.get('message') || ''}`,
+        ].join('\n');
+        const mailto = `mailto:${EVENT_DATA.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
+        if (statusEl) {
+          statusEl.textContent =
+            state.lang === 'id'
+              ? 'Aplikasi email Anda dibuka untuk mengirim pesan ke event@iomu.perdoki.or.id.'
+              : 'Your email client has been opened to send your inquiry to event@iomu.perdoki.or.id.';
+          statusEl.classList.remove('hidden');
+        }
+      });
+    }
   }
 
   function bindUIEvents() {
