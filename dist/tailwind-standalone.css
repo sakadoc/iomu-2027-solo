@@ -546,3 +546,9 @@ img { height: auto; }
 @media (min-width: 1024px) {
   .lg\:col-span-6 { grid-column: span 6 / span 6; }
 }
+
+/* Video Scrub Glass Panel Opacities */
+.z-\[1\] { z-index: 1; }
+.bg-ivory\/86 { background-color: rgba(244, 233, 215, 0.86); }
+.bg-keraton\/86 { background-color: rgba(20, 48, 43, 0.86); }
+.bg-keraton\/88 { background-color: rgba(20, 48, 43, 0.88); }

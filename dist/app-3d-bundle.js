@@ -26,6 +26,7 @@
     delegates2026OverlayPhoto: `${assetBase}/foto-peserta-2026-overlay.jpg`,
     homeHeroVideo: `${assetBase}/home-hero-bg.mp4`,
     footerBannerVideo: `${assetBase}/footer-banner-video.mp4`,
+    lawuTransitionVideo: `${assetBase}/lawu-to-solo-transition.mp4`,
     pinGoldIcon: `${assetBase}/icon-pin-emas.png`,
     footerDelegatesPhoto: `${assetBase}/foto-peserta-footer.jpg`,
     logoFooterWhite: `${assetBase}/logo-footer-white.png`,
@@ -54,7 +55,7 @@
     en: {
       journeyMap: 'Journey Map',
       mode2d: '2D Mode',
-      mode3d: 'Silhouette 3D',
+      mode3d: 'Interactive Video',
       heroTag: '01 / 08 · HOME',
       heroEyebrow: 'ANNUAL EVENT',
       heroTitleGold: 'CONFERENCE',
@@ -221,7 +222,7 @@
       accTag: '07 / 08 · Official Venue & Accommodation',
       accHeading: 'Conference Venue & Accommodation',
       accDesc: 'IOMU 2027 is centered at <strong>Hotel Alila Solo</strong> along Slamet Riyadi Boulevard, supported by curated alternative hotels across Surakarta.',
-      focusAlilaBtn: 'Focus 3D Alila Tower',
+      focusAlilaBtn: 'Focus Alila Tower',
       inspectDetails: 'Inspect Details',
       viewGoogleMaps: 'View on Google Maps',
       highlightsTitle: 'Property & Venue Highlights',
@@ -261,7 +262,7 @@
     id: {
       journeyMap: 'Peta Rute',
       mode2d: 'Mode 2D',
-      mode3d: 'Siluet 3D',
+      mode3d: 'Video Interaktif',
       heroTag: '01 / 08 · BERANDA',
       heroEyebrow: 'ACARA TAHUNAN',
       heroTitleGold: 'KONFERENSI',
@@ -428,7 +429,7 @@
       accTag: '07 / 08 · Venue Resmi & Akomodasi',
       accHeading: 'Venue & Akomodasi Konferensi',
       accDesc: 'Akomodasi utama sekaligus lokasi kegiatan dipusatkan di <strong>Hotel Alila Solo</strong> di koridor Jl. Slamet Riyadi, dilengkapi pilihan hotel alternatif sekitar Surakarta.',
-      focusAlilaBtn: 'Fokus Menara 3D Alila',
+      focusAlilaBtn: 'Fokus Menara Alila',
       inspectDetails: 'Lihat Detail',
       viewGoogleMaps: 'Buka di Google Maps',
       highlightsTitle: 'Keunggulan Venue & Fasilitas',
@@ -1200,7 +1201,7 @@
     mobileMenuOpen: false,
     liteMode: false,
     prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    webglReady: false,
+    videoReady: false,
   };
 
   function L(val) {
@@ -1214,832 +1215,345 @@
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   }
 
-  function createPlaqueTexture(title, subtitle, variant) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 384;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      const bg = variant === 'cream' ? '#F4E9D7' : '#14302B';
-      const fg = variant === 'cream' ? '#14302B' : '#F4E9D7';
-      const accent = variant === 'cream' ? '#8A662C' : '#DDBE82';
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = '#C69C54';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = fg;
-      ctx.font = 'bold 62px Montserrat, Arial, sans-serif';
-      ctx.fillText(title, canvas.width / 2, subtitle ? canvas.height * 0.42 : canvas.height / 2);
-      if (subtitle) {
-        ctx.fillStyle = accent;
-        ctx.font = '600 30px Inter, Arial, sans-serif';
-        ctx.fillText(subtitle, canvas.width / 2, canvas.height * 0.69);
+  // ===================================================================
+  // SCROLL-DRIVEN VIDEO BACKGROUND ENGINE (WebP Frame Sequence + MP4 Fallback)
+  // CORS-safe for file:// (uses Image() and <video>, zero fetch() calls)
+  // ===================================================================
+  const VIDEO_SCRUB_CONFIG = {
+    frameBase: isFileProtocol ? './public/assets/brand/frames' : './assets/brand/frames',
+    framePattern: (index) => `frame_${String(index).padStart(4, '0')}.webp`,
+    // Total frames produced by ffmpeg (update after running extraction command)
+    frameCount: 160,
+    preloadStep: 5, // Preload frame 1 + every 5th frame first for instant scroll response
+    smoothing: 0.12, // Inertia factor for smooth frame interpolation
+    crossfadeEnd: 0.05, // #iomu-home-photo-bg fades from opacity 1 -> 0 across scroll 0..0.05
+    maxDprMobile: 1.25,
+    maxDprDesktop: 1.5,
+  };
+
+  // Interactive 2D waypoints aligned to scrollProgress (0..1).
+  // Adjust `x` (%), `y` (%), `start`, `end`, and `focusProgress` to match the real objects in your video.
+  const VIDEO_HOTSPOTS = [
+    { id: 'gapura-gladag',           start: 0.12, end: 0.24, x: 50, y: 60, focusProgress: 0.17, kind: 'landmark' },
+    { id: 'tugu-jam-pasar-gede',     start: 0.21, end: 0.34, x: 26, y: 46, focusProgress: 0.27, kind: 'landmark' },
+    { id: 'keraton-surakarta',       start: 0.31, end: 0.44, x: 70, y: 52, focusProgress: 0.37, kind: 'landmark' },
+    { id: 'panggung-sangga-buwana',  start: 0.40, end: 0.53, x: 74, y: 38, focusProgress: 0.46, kind: 'landmark' },
+    { id: 'pendopo-mangkunegaran',   start: 0.49, end: 0.62, x: 30, y: 54, focusProgress: 0.55, kind: 'landmark' },
+    { id: 'masjid-raya-sheikh-zayed',start: 0.60, end: 0.74, x: 28, y: 44, focusProgress: 0.67, kind: 'landmark' },
+    { id: 'tugu-pamandengan',        start: 0.69, end: 0.81, x: 68, y: 48, focusProgress: 0.75, kind: 'landmark' },
+    { id: 'alila-solo',              start: 0.75, end: 0.88, x: 52, y: 42, focusProgress: 0.82, kind: 'hotel' },
+  ].map((wp) => {
+    const data = wp.kind === 'hotel'
+      ? EVENT_DATA.mainHotel
+      : EVENT_DATA.landmarks.find((l) => l.id === wp.id);
+    return {
+      ...wp,
+      label: data ? (data.name || wp.id) : wp.id,
+      sublabel: data ? (data.sublabel || (wp.kind === 'hotel' ? 'Venue' : 'Landmark')) : '',
+      payload: data ? { kind: wp.kind, data } : null,
+    };
+  }).filter((wp) => wp.payload !== null);
+
+  const videoScrubRuntime = {
+    hotspots: [],
+    rafId: null,
+    running: false,
+    cleanup: null,
+  };
+
+  function scrollToVideoProgress(progress) {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const targetY = Math.max(0, Math.min(1, progress)) * maxScroll;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  }
+
+  function buildVideoHotspots() {
+    const hsLayer = document.getElementById('iomu-hotspots-layer');
+    if (!hsLayer) return;
+    hsLayer.innerHTML = '';
+    videoScrubRuntime.hotspots = [];
+
+    VIDEO_HOTSPOTS.forEach((wp) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.videoHotspot = wp.id;
+      btn.style.cssText = `position:absolute;left:${wp.x}%;top:${wp.y}%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity 0.28s ease,transform 0.25s ease;`;
+      btn.className = 'group inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/80 bg-keraton/86 px-3 py-1.5 text-[11px] font-bold text-ivory shadow-keraton backdrop-blur-md hover:bg-kawung-gold hover:text-keraton';
+      btn.innerHTML = `<span class="inline-block h-2 w-2 rounded-full bg-kawung-gold group-hover:bg-keraton"></span><span>${wp.label}</span>`;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectItem(wp.payload);
+      });
+      hsLayer.appendChild(btn);
+      videoScrubRuntime.hotspots.push({ ...wp, el: btn });
+    });
+  }
+
+  function updateVideoHotspots(progress) {
+    const hidden = state.liteMode || state.prefersReducedMotion || Boolean(state.selectedItem);
+    videoScrubRuntime.hotspots.forEach((hs) => {
+      if (!hs.el) return;
+      if (hidden || progress < hs.start || progress > hs.end) {
+        hs.el.style.opacity = '0';
+        hs.el.style.pointerEvents = 'none';
+        return;
       }
+      const span = Math.max(0.01, hs.end - hs.start);
+      const edge = Math.min(0.03, span * 0.28);
+      const fadeIn = Math.min(1, (progress - hs.start) / edge);
+      const fadeOut = Math.min(1, (hs.end - progress) / edge);
+      const op = Math.max(0, Math.min(1, Math.min(fadeIn, fadeOut)));
+      hs.el.style.opacity = op.toFixed(3);
+      hs.el.style.pointerEvents = op > 0.2 ? 'auto' : 'none';
+    });
+  }
+
+  function drawCoverMedia(ctx, media, cw, ch) {
+    const mw = media.naturalWidth || media.videoWidth || 0;
+    const mh = media.naturalHeight || media.videoHeight || 0;
+    if (!mw || !mh || !cw || !ch) return false;
+    const scale = Math.max(cw / mw, ch / mh);
+    const dw = mw * scale;
+    const dh = mh * scale;
+    const dx = (cw - dw) * 0.5;
+    const dy = (ch - dh) * 0.5;
+    ctx.drawImage(media, dx, dy, dw, dh);
+    return true;
+  }
+
+  function stopVideoScrubLoop() {
+    videoScrubRuntime.running = false;
+    if (videoScrubRuntime.rafId !== null) {
+      cancelAnimationFrame(videoScrubRuntime.rafId);
+      videoScrubRuntime.rafId = null;
     }
-    const tex = new window.THREE.CanvasTexture(canvas);
-    tex.encoding = window.THREE.sRGBEncoding;
-    tex.needsUpdate = true;
-    return tex;
+    if (typeof videoScrubRuntime.cleanup === 'function') {
+      videoScrubRuntime.cleanup();
+      videoScrubRuntime.cleanup = null;
+    }
   }
 
-  function buildJogloRoof(THREE, width, depth, colorHex) {
-    const group = new THREE.Group();
-    const r = Math.max(width, depth) * 0.65;
-    const lower = new THREE.Mesh(
-      new THREE.CylinderGeometry(r * 0.42, r, 0.9, 4),
-      new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.55, metalness: 0.2 })
-    );
-    lower.position.y = 0.45;
-    lower.rotation.y = Math.PI / 4;
-    group.add(lower);
-
-    const trim = new THREE.Mesh(
-      new THREE.CylinderGeometry(r * 1.01, r * 1.03, 0.08, 4),
-      new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85, roughness: 0.25 })
-    );
-    trim.position.y = 0.04;
-    trim.rotation.y = Math.PI / 4;
-    group.add(trim);
-
-    const upper = new THREE.Mesh(
-      new THREE.CylinderGeometry(r * 0.1, r * 0.43, 1.25, 4),
-      new THREE.MeshStandardMaterial({ color: '#14302B', roughness: 0.45, metalness: 0.3 })
-    );
-    upper.position.y = 1.45;
-    upper.rotation.y = Math.PI / 4;
-    group.add(upper);
-
-    const ridge = new THREE.Mesh(
-      new THREE.BoxGeometry(width * 0.16, 0.14, 0.18),
-      new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.9, roughness: 0.2 })
-    );
-    ridge.position.y = 2.1;
-    group.add(ridge);
-
-    return group;
-  }
-
-  function applySilhouetteLineDesign(THREE, rootObj, options) {
-    const rawLineColor = (options && options.lineColor) || '#8A662C';
-    const lineColor = rawLineColor.toUpperCase() === '#F4E9D7' ? '#C69C54' : rawLineColor;
-    const accentColor = (options && options.accentColor) || '#C69C54';
-    const fillOpacity = options && typeof options.fillOpacity === 'number' ? options.fillOpacity : 0.94;
-    const thresholdAngle = (options && options.thresholdAngle) || 12;
-
-    const silhouetteOcclusionMat = new THREE.MeshBasicMaterial({
-      color: '#14302B',
-      transparent: true,
-      opacity: fillOpacity,
-      polygonOffset: true,
-      polygonOffsetFactor: 1,
-      polygonOffsetUnits: 1,
-    });
-    const primaryLineMat = new THREE.LineBasicMaterial({ color: lineColor, transparent: true, opacity: 0.94 });
-    const secondaryLineMat = new THREE.LineBasicMaterial({ color: accentColor, transparent: true, opacity: 0.45 });
-
-    const meshes = [];
-    rootObj.traverse((child) => {
-      if (child.isMesh && !child.userData.keepTexture && !child.userData.isSilhouetteLine) {
-        meshes.push(child);
-      }
-    });
-
-    meshes.forEach((mesh) => {
-      mesh.material = silhouetteOcclusionMat;
-      mesh.castShadow = false;
-      mesh.receiveShadow = false;
-
-      const edgesGeo = new THREE.EdgesGeometry(mesh.geometry, thresholdAngle);
-      const lineSeg = new THREE.LineSegments(edgesGeo, primaryLineMat);
-      lineSeg.userData.isSilhouetteLine = true;
-      mesh.add(lineSeg);
-
-      const glowSeg = new THREE.LineSegments(edgesGeo, secondaryLineMat);
-      glowSeg.scale.setScalar(1.003);
-      glowSeg.userData.isSilhouetteLine = true;
-      mesh.add(glowSeg);
-    });
-  }
-
-  const threeRuntime = { hotspots: [], clickableMeshes: [] };
-
-  function initThreeWorld() {
-    const canvas = document.getElementById('iomu-webgl-canvas');
-    if (!canvas || !window.THREE) {
+  function initVideoScrubWorld() {
+    stopVideoScrubLoop();
+    const canvas = document.getElementById('iomu-video-scrub-canvas');
+    const heroBg = document.getElementById('iomu-home-photo-bg');
+    if (!canvas) {
       showFallbackBackdrop(true);
       return;
     }
 
-    try {
-      const THREE = window.THREE;
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-      const isMobile = window.innerWidth < 768;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.shadowMap.enabled = false;
-
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#F4E9D7');
-      scene.fog = new THREE.FogExp2('#F4E9D7', 0.0135);
-
-      function getResponsiveFov() {
-        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-        if (aspect < 0.75) return 66;
-        if (aspect < 1.2) return 56;
-        return 46;
-      }
-
-      const camera = new THREE.PerspectiveCamera(getResponsiveFov(), window.innerWidth / Math.max(1, window.innerHeight), 0.1, 280);
-      camera.position.set(0, 3.2, 36.5);
-
-      scene.add(new THREE.HemisphereLight('#FFFDF8', '#D8C39E', 0.9));
-
-      const texLoader = new THREE.TextureLoader();
-      const kawungTex = texLoader.load(ASSETS.kawungGold);
-      kawungTex.wrapS = THREE.RepeatWrapping;
-      kawungTex.wrapT = THREE.RepeatWrapping;
-      kawungTex.repeat.set(36, 130);
-
-      const gununganTex = texLoader.load(ASSETS.gununganGold);
-      gununganTex.encoding = THREE.sRGBEncoding;
-      const emblemTex = texLoader.load(ASSETS.logoEmblem);
-      emblemTex.encoding = THREE.sRGBEncoding;
-      const skylineTex = texLoader.load(ASSETS.skylineCream);
-      skylineTex.encoding = THREE.sRGBEncoding;
-      const logoFinal3dTex = texLoader.load(ASSETS.logoFinal3d);
-      logoFinal3dTex.encoding = THREE.sRGBEncoding;
-
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 380), new THREE.MeshBasicMaterial({ color: '#EDE0C8' }));
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.set(0, -0.04, -120);
-      scene.add(ground);
-
-      [-20, -220].forEach((gz) => {
-        const grid = new THREE.GridHelper(200, 80, 0xc69c54, 0xdfc9a6);
-        grid.position.set(0, 0.0, gz);
-        grid.material.transparent = true;
-        grid.material.opacity = 0.45;
-        scene.add(grid);
-      });
-
-      const kawungPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(120, 360),
-        new THREE.MeshBasicMaterial({ map: kawungTex, transparent: true, opacity: 0.16, depthWrite: false })
-      );
-      kawungPlane.rotation.x = -Math.PI / 2;
-      kawungPlane.position.set(0, 0.006, -120);
-      scene.add(kawungPlane);
-
-      [-45, -135, -210].forEach((sz, idx) => {
-        [-25, 25].forEach((sx, sideIdx) => {
-          const sky = new THREE.Mesh(
-            new THREE.PlaneGeometry(54, 14),
-            new THREE.MeshBasicMaterial({ map: skylineTex, color: '#8A662C', transparent: true, opacity: 0.18 + (idx % 2) * 0.05, side: THREE.DoubleSide, depthWrite: false })
-          );
-          sky.position.set(sx, 6.4, sz - sideIdx * 12);
-          sky.rotation.y = sx < 0 ? Math.PI * 0.42 : -Math.PI * 0.42;
-          scene.add(sky);
-        });
-      });
-
-      const pathCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0.04, 42),
-        new THREE.Vector3(0, 0.04, 18),
-        new THREE.Vector3(0.4, 0.04, -6),
-        new THREE.Vector3(-0.6, 0.04, -36),
-        new THREE.Vector3(0, 0.04, -66),
-        new THREE.Vector3(0, 0.04, -108),
-        new THREE.Vector3(0, 0.04, -150),
-        new THREE.Vector3(0, 0.04, -184),
-        new THREE.Vector3(0.5, 0.04, -216),
-        new THREE.Vector3(0, 0.04, -238),
-        new THREE.Vector3(0, 0.04, -274),
-      ]);
-      const pathPts = pathCurve.getPoints(160);
-      scene.add(
-        new THREE.Line(
-          new THREE.BufferGeometry().setFromPoints(pathPts),
-          new THREE.LineBasicMaterial({ color: '#14302B', transparent: true, opacity: 0.7 })
-        )
-      );
-
-      [-1.7, 1.7, -3.4, 3.4].forEach((offsetX, idx) => {
-        const offsetPts = pathPts.map((p) => new THREE.Vector3(p.x + offsetX, 0.035, p.z));
-        scene.add(
-          new THREE.Line(
-            new THREE.BufferGeometry().setFromPoints(offsetPts),
-            new THREE.LineBasicMaterial({ color: idx < 2 ? '#8A662C' : '#C69C54', transparent: true, opacity: idx < 2 ? 0.8 : 0.45 })
-          )
-        );
-      });
-
-      [22, 4, -22, -66, -109, -150, -184, -216, -236, -268].forEach((pz) => {
-        [3.8, 5.6, 7.2].forEach((rad, rIdx) => {
-          const ringPts = [];
-          for (let i = 0; i <= 64; i++) {
-            const a = (i / 64) * Math.PI * 2;
-            ringPts.push(new THREE.Vector3(Math.cos(a) * rad, 0.03, Math.sin(a) * rad + pz));
-          }
-          scene.add(
-            new THREE.LineLoop(
-              new THREE.BufferGeometry().setFromPoints(ringPts),
-              new THREE.LineBasicMaterial({ color: rIdx === 2 ? '#8A662C' : '#C69C54', transparent: true, opacity: rIdx === 2 ? 0.7 : 0.4 })
-            )
-          );
-        });
-      });
-
-      const treeCoords = [
-        [-14, 0, 14, 1.1], [14, 0, 12, 1.0], [-13, 0, -2, 0.95], [13.5, 0, -6, 1.15],
-        [-15, 0, -18, 1.25], [15.5, 0, -28, 1.05], [-14.5, 0, -45, 1.15], [14.5, 0, -52, 1.2],
-        [-16, 0, -76, 1.1], [16, 0, -82, 1.3], [-15.5, 0, -126, 1.15], [15.5, 0, -130, 1.1],
-        [-14, 0, -166, 1.2], [14, 0, -172, 1.05], [-15, 0, -198, 1.25], [15, 0, -204, 1.15],
-        [-15.5, 0, -230, 1.2], [15.5, 0, -234, 1.15], [-13.5, 0, -264, 1.3], [13.5, 0, -264, 1.3],
-      ];
-      const trunkGeo = new THREE.CylinderGeometry(0.14, 0.22, 1.8, 6);
-      const canopyGeo = new THREE.DodecahedronGeometry(1.35, 0);
-      const canopyEdges = new THREE.EdgesGeometry(canopyGeo, 5);
-      const treeLineMat = new THREE.LineBasicMaterial({ color: '#C69C54', transparent: true, opacity: 0.7 });
-      const treeOccMat = new THREE.MeshBasicMaterial({ color: '#1F4A42', transparent: true, opacity: 0.92 });
-
-      treeCoords.forEach(([x, y, z, s]) => {
-        const tg = new THREE.Group();
-        tg.position.set(x, y, z);
-        const trunk = new THREE.Mesh(trunkGeo, treeOccMat);
-        trunk.position.y = 0.9 * s;
-        trunk.scale.set(s, s, s);
-        trunk.add(new THREE.LineSegments(new THREE.EdgesGeometry(trunkGeo, 15), treeLineMat));
-
-        const canopy = new THREE.Mesh(canopyGeo, treeOccMat);
-        canopy.position.y = 2.35 * s;
-        canopy.scale.set(1.25 * s, 0.95 * s, 1.25 * s);
-        canopy.add(new THREE.LineSegments(canopyEdges, treeLineMat));
-
-        tg.add(trunk, canopy);
-        scene.add(tg);
-      });
-
-      if (!state.prefersReducedMotion) {
-        const pCount = isMobile ? 90 : 260;
-        const pGeo = new THREE.BufferGeometry();
-        const pPos = new Float32Array(pCount * 3);
-        for (let i = 0; i < pCount; i++) {
-          pPos[i * 3] = (Math.random() - 0.5) * 34;
-          pPos[i * 3 + 1] = 0.8 + Math.random() * 12;
-          pPos[i * 3 + 2] = 36 - Math.random() * 310;
-        }
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: '#8A662C', size: 0.18, transparent: true, opacity: 0.55 })));
-      }
-
-      function registerHotspot(worldPos, label, sublabel, itemPayload) {
-        const beacon = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.34, 0),
-          new THREE.MeshStandardMaterial({ color: '#C69C54', emissive: '#C69C54', emissiveIntensity: 0.75, metalness: 0.85, roughness: 0.2 })
-        );
-        beacon.position.set(...worldPos);
-        beacon.userData.itemPayload = itemPayload;
-        scene.add(beacon);
-        threeRuntime.clickableMeshes.push(beacon);
-
-        const ring = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.55, 24), new THREE.MeshBasicMaterial({ color: '#DDBE82', transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
-        ring.rotation.x = -Math.PI / 2;
-        ring.position.set(worldPos[0], worldPos[1] - 0.35, worldPos[2]);
-        scene.add(ring);
-
-        threeRuntime.hotspots.push({
-          beacon,
-          baseY: worldPos[1],
-          worldVec: new THREE.Vector3(worldPos[0], worldPos[1] + 0.85, worldPos[2]),
-          label,
-          sublabel,
-          itemPayload,
-          el: null,
-        });
-      }
-
-      // SCENE 01 — OPENING GUNUNGAN
-      const introGroup = new THREE.Group();
-      introGroup.position.set(0, 0, 22);
-      const introPedestal = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.4, 0.5, 8), new THREE.MeshStandardMaterial({ color: '#1F4A42', roughness: 0.65 }));
-      introPedestal.position.y = 0.25;
-      const introHalo = new THREE.Mesh(new THREE.RingGeometry(3.9, 4.18, 48), new THREE.MeshBasicMaterial({ color: '#DDBE82', transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
-      introHalo.position.set(0, 4.3, -0.6);
-
-      const leftWing = new THREE.Group();
-      leftWing.position.set(0, 0.55, 0);
-      const lwPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 7.3), new THREE.MeshStandardMaterial({ map: gununganTex, transparent: true, alphaTest: 0.15, emissive: '#8A662C', emissiveIntensity: 0.28, side: THREE.DoubleSide }));
-      lwPlane.userData.keepTexture = true;
-      lwPlane.position.set(-1.45, 3.7, 0.05);
-      const lwPillar = new THREE.Mesh(new THREE.BoxGeometry(0.36, 4.4, 0.36), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85 }));
-      lwPillar.position.set(-3.35, 2.2, 0);
-      leftWing.add(lwPlane, lwPillar);
-
-      const rightWing = new THREE.Group();
-      rightWing.position.set(0, 0.55, 0);
-      const rwPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 7.3), new THREE.MeshStandardMaterial({ map: gununganTex, transparent: true, alphaTest: 0.15, emissive: '#8A662C', emissiveIntensity: 0.28, side: THREE.DoubleSide }));
-      rwPlane.userData.keepTexture = true;
-      rwPlane.position.set(1.45, 3.7, 0.08);
-      const rwPillar = new THREE.Mesh(new THREE.BoxGeometry(0.36, 4.4, 0.36), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85 }));
-      rwPillar.position.set(3.35, 2.2, 0);
-      rightWing.add(rwPlane, rwPillar);
-
-      const introEmblem = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: emblemTex, transparent: true, side: THREE.DoubleSide }));
-      introEmblem.userData.keepTexture = true;
-      introEmblem.position.set(0, 4.6, -2.5);
-      introGroup.add(introPedestal, introHalo, leftWing, rightWing, introEmblem);
-      applySilhouetteLineDesign(THREE, introGroup, { lineColor: '#DDBE82' });
-      scene.add(introGroup);
-
-      // SCENE 02 — SOLO WORLD LANDMARKS
-      const gladag = new THREE.Group();
-      gladag.position.set(0, 0, 4);
-      [-4.2, 4.2].forEach((px) => {
-        const base = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.7, 1.6), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-        base.position.set(px, 0.35, 0);
-        const col = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.6, 1.15), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-        col.position.set(px, 2.4, 0);
-        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.25, 1.38), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85 }));
-        cap.position.set(px, 4.3, 0);
-        const top = new THREE.Mesh(new THREE.ConeGeometry(0.85, 1.35, 4), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-        top.position.set(px, 5.1, 0);
-        top.rotation.y = Math.PI / 4;
-        gladag.add(base, col, cap, top);
-      });
-      const gBeam = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.65, 0.9), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      gBeam.position.set(0, 4.45, 0);
-      const gCrest = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.08, 12, 24), new THREE.MeshStandardMaterial({ color: '#C69C54', emissive: '#C69C54', emissiveIntensity: 0.65 }));
-      gCrest.position.set(0, 5.4, 0);
-      gladag.add(gBeam, gCrest);
-      applySilhouetteLineDesign(THREE, gladag);
-      scene.add(gladag);
-
-      const tuguJam = new THREE.Group();
-      tuguJam.position.set(-9.5, 0, -10);
-      [
-        [3.2, 0.7, 3.2, 0.35, '#1F4A42'],
-        [2.3, 0.6, 2.3, 0.95, '#F4E9D7'],
-        [1.35, 4.2, 1.35, 3.3, '#F4E9D7'],
-        [1.65, 0.22, 1.65, 5.45, '#C69C54'],
-        [1.55, 1.3, 1.55, 6.2, '#14302B'],
-      ].forEach(([w, h, d, py, col]) => {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: col }));
-        m.position.y = py;
-        tuguJam.add(m);
-      });
-      const tjRoof = new THREE.Mesh(new THREE.ConeGeometry(1.3, 1.4, 4), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.8 }));
-      tjRoof.position.y = 7.45;
-      tjRoof.rotation.y = Math.PI / 4;
-      tuguJam.add(tjRoof);
-      applySilhouetteLineDesign(THREE, tuguJam);
-      scene.add(tuguJam);
-
-      const keraton = new THREE.Group();
-      keraton.position.set(9.5, 0, -22);
-      const kBase = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.5, 7.5), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-      kBase.position.y = 0.25;
-      const kSanctum = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.0, 3.4), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      kSanctum.position.y = 1.5;
-      const kRoof = buildJogloRoof(THREE, 7.2, 6.2, '#1F4A42');
-      kRoof.position.y = 2.65;
-      keraton.add(kBase, kSanctum, kRoof);
-      applySilhouetteLineDesign(THREE, keraton);
-      scene.add(keraton);
-
-      const psb = new THREE.Group();
-      psb.position.set(10.5, 0, -34);
-      [
-        [2.9, 3.2, 0.7, 0.35, '#1F4A42'],
-        [2.0, 2.15, 2.8, 2.1, '#F4E9D7'],
-        [2.45, 2.45, 0.22, 3.6, '#C69C54'],
-        [1.65, 1.75, 2.1, 4.75, '#1F4A42'],
-        [2.1, 2.1, 0.18, 5.9, '#DDBE82'],
-      ].forEach(([rt, rb, h, py, col]) => {
-        const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 8), new THREE.MeshStandardMaterial({ color: col }));
-        m.position.y = py;
-        psb.add(m);
-      });
-      const psbRoof = new THREE.Mesh(new THREE.ConeGeometry(2.25, 2.3, 8), new THREE.MeshStandardMaterial({ color: '#14302B' }));
-      psbRoof.position.y = 7.1;
-      psb.add(psbRoof);
-      applySilhouetteLineDesign(THREE, psb);
-      scene.add(psb);
-
-      const pendopo = new THREE.Group();
-      pendopo.position.set(-9.5, 0, -36);
-      const pBase = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.56, 7.2), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      pBase.position.y = 0.28;
-      pendopo.add(pBase);
-      [-3, -1, 1, 3].forEach((px) =>
-        [-2.3, 0, 2.3].forEach((pz) => {
-          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 2.4, 10), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85 }));
-          col.position.set(px, 1.85, pz);
-          pendopo.add(col);
-        })
-      );
-      const pRoof = buildJogloRoof(THREE, 8.6, 7.4, '#14302B');
-      pRoof.position.y = 3.05;
-      pendopo.add(pRoof);
-      applySilhouetteLineDesign(THREE, pendopo);
-      scene.add(pendopo);
-
-      // SCENE 03 — MAIN CONFERENCE PAVILION
-      const confPav = new THREE.Group();
-      confPav.position.set(0, 0, -66);
-      const cpBase = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 11.4, 0.6, 32), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-      cpBase.position.y = 0.3;
-      const cpBody = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.8, 3.3, 16), new THREE.MeshStandardMaterial({ color: '#14302B', metalness: 0.4, roughness: 0.25 }));
-      cpBody.position.y = 2.35;
-      const cpRoof = buildJogloRoof(THREE, 9.6, 9.6, '#1F4A42');
-      cpRoof.position.y = 4.0;
-      const cpSign = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 2.15), new THREE.MeshBasicMaterial({ map: createPlaqueTexture('IOMU 2027', 'HOTEL ALILA SOLO · SURAKARTA', 'dark') }));
-      cpSign.userData.keepTexture = true;
-      cpSign.position.set(0, 2.75, 6.95);
-      const cpCrystal = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.0), new THREE.MeshBasicMaterial({ map: emblemTex, transparent: true, side: THREE.DoubleSide }));
-      cpCrystal.userData.keepTexture = true;
-      cpCrystal.position.set(0, 6.9, 0);
-      confPav.add(cpBase, cpBody, cpRoof, cpSign, cpCrystal);
-      applySilhouetteLineDesign(THREE, confPav, { lineColor: '#F4E9D7', accentColor: '#C69C54' });
-      scene.add(confPav);
-
-      // SCENE 04 — 4 WORKSHOP PAVILIONS
-      EVENT_DATA.pavilions.forEach((pav) => {
-        const g = new THREE.Group();
-        g.position.set(...pav.position);
-        const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, 0.5, 8), new THREE.MeshStandardMaterial({ color: '#14302B' }));
-        plinth.position.y = 0.25;
-        g.add(plinth);
-        if (pav.accentStyle === 'tajug') {
-          const b = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.4, 4.4), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-          b.position.y = 1.8;
-          const r = buildJogloRoof(THREE, 5.6, 5.6, '#1F4A42');
-          r.position.y = 3.0;
-          g.add(b, r);
-        } else if (pav.accentStyle === 'studio') {
-          const b1 = new THREE.Mesh(new THREE.BoxGeometry(5.0, 1.9, 3.6), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-          b1.position.y = 1.5;
-          const b2 = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.1, 2.8), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-          b2.position.y = 2.7;
-          g.add(b1, b2);
-        } else if (pav.accentStyle === 'rotunda') {
-          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.7, 2.6, 8), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-          cyl.position.y = 1.85;
-          const dome = new THREE.Mesh(new THREE.SphereGeometry(2.2, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-          dome.position.y = 3.25;
-          g.add(cyl, dome);
-        } else {
-          [-1.7, 1.7].forEach((px) =>
-            [-1.7, 1.7].forEach((pz) => {
-              const col = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 2.3, 10), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85 }));
-              col.position.set(px, 1.7, pz);
-              g.add(col);
-            })
-          );
-          const r = buildJogloRoof(THREE, 5.2, 5.2, '#14302B');
-          r.position.y = 2.85;
-          g.add(r);
-        }
-        applySilhouetteLineDesign(THREE, g);
-        scene.add(g);
-        registerHotspot([pav.position[0], 5.6, pav.position[2]], pav.shortTitle, 'Explore', { kind: 'pavilion', data: pav });
-      });
-
-      // SCENE 05 — SPEAKERS GALLERY: FLOATING 3D BOXES WITH NAMES
-      const speakerBoxNodes = [];
-      const floatingSpeakerItems = [
-        ...EVENT_DATA.conferenceSpeakers.slice(0, 4),
-        ...EVENT_DATA.workshopSpeakers.slice(0, 4),
-      ];
-      const floatingPositions = [
-        [-8.5, 2.5, -138],
-        [8.5, 3.2, -141],
-        [-9.0, 3.6, -146],
-        [8.8, 2.4, -149],
-        [-8.4, 2.8, -154],
-        [8.6, 3.5, -157],
-        [-8.8, 3.3, -161],
-        [8.4, 2.6, -164],
-      ];
-
-      floatingSpeakerItems.forEach((sp, idx) => {
-        const pos = floatingPositions[idx];
-        const g = new THREE.Group();
-        g.position.set(pos[0], pos[1], pos[2]);
-        const baseRotY = pos[0] < 0 ? Math.PI * 0.16 : -Math.PI * 0.16;
-        g.rotation.y = baseRotY;
-
-        const boxMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(3.4, 1.9, 0.44),
-          new THREE.MeshStandardMaterial({ color: '#14302B', roughness: 0.45 })
-        );
-        boxMesh.userData.itemPayload = { kind: 'speaker', data: sp };
-        threeRuntime.clickableMeshes.push(boxMesh);
-
-        const roleSnippet = L(sp.positionTitle).slice(0, 30);
-        const namePlaque = new THREE.Mesh(
-          new THREE.PlaneGeometry(3.15, 1.65),
-          new THREE.MeshBasicMaterial({
-            map: createPlaqueTexture(L(sp.fullName).toUpperCase(), `${L(sp.slotLabel)} · ${roleSnippet}`, 'dark'),
-          })
-        );
-        namePlaque.userData.keepTexture = true;
-        namePlaque.position.set(0, 0, 0.24);
-
-        const backPlaque = namePlaque.clone();
-        backPlaque.userData.keepTexture = true;
-        backPlaque.position.set(0, 0, -0.24);
-        backPlaque.rotation.y = Math.PI;
-
-        g.add(boxMesh, namePlaque, backPlaque);
-        applySilhouetteLineDesign(THREE, g, { lineColor: '#F4E9D7', accentColor: '#C69C54' });
-        scene.add(g);
-
-        speakerBoxNodes.push({ group: g, baseY: pos[1], baseRotY, idx });
-        registerHotspot([pos[0], pos[1] + 1.45, pos[2]], sp.slotLabel, 'TBA', { kind: 'speaker', data: sp });
-      });
-
-      // SCENE 06 — AGENDA BRIDGE & 3 DAY MILESTONES
-      const bridge = new THREE.Mesh(new THREE.BoxGeometry(14, 0.5, 28), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-      bridge.position.set(0, 0.25, -184);
-      applySilhouetteLineDesign(THREE, bridge);
-      scene.add(bridge);
-
-      const agendaOrbs = [];
-      EVENT_DATA.agendaDays.forEach((day, idx) => {
-        const g = new THREE.Group();
-        g.position.set(...day.worldPosition);
-        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.2, 2.6, 8), new THREE.MeshStandardMaterial({ color: '#14302B' }));
-        pillar.position.y = 1.8;
-        const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.05), new THREE.MeshBasicMaterial({ map: createPlaqueTexture(day.label.en.toUpperCase(), day.fullDate.en.toUpperCase(), 'cream') }));
-        plaque.userData.keepTexture = true;
-        plaque.position.set(0, 2.2, 1.05);
-        const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 0), new THREE.MeshStandardMaterial({ color: '#C69C54', emissive: '#C69C54', emissiveIntensity: 0.7, metalness: 0.85 }));
-        orb.position.y = 4.6;
-        agendaOrbs.push({ orb, idx });
-        g.add(pillar, plaque, orb);
-        applySilhouetteLineDesign(THREE, g, { lineColor: '#F4E9D7' });
-        scene.add(g);
-      });
-
-      // SCENE 07 — EXPERIENCE SURAKARTA
-      const mosque = new THREE.Group();
-      mosque.position.set(-9.5, 0, -214);
-      const mCourtyard = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.6, 9.2), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      mCourtyard.position.y = 0.3;
-      const mHall = new THREE.Mesh(new THREE.BoxGeometry(6.6, 2.5, 6.6), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      mHall.position.y = 1.85;
-      const mDome = new THREE.Mesh(new THREE.SphereGeometry(2.35, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      mDome.position.y = 3.4;
-      mosque.add(mCourtyard, mHall, mDome);
-      [[-3.7, -3.7], [3.7, -3.7], [-3.7, 3.7], [3.7, 3.7]].forEach(([mx, mz]) => {
-        const min = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.36, 6.4, 8), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-        min.position.set(mx, 3.5, mz);
-        const top = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.9, 8), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.85 }));
-        top.position.set(mx, 6.85, mz);
-        mosque.add(min, top);
-      });
-      applySilhouetteLineDesign(THREE, mosque, { thresholdAngle: 8 });
-      scene.add(mosque);
-
-      const obelisk = new THREE.Group();
-      obelisk.position.set(8.5, 0, -220);
-      const oBase = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.7, 3.4), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-      oBase.position.y = 0.35;
-      const oShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.68, 5.0, 4), new THREE.MeshStandardMaterial({ color: '#F4E9D7' }));
-      oShaft.position.y = 3.8;
-      const oTip = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.85, 4), new THREE.MeshStandardMaterial({ color: '#C69C54', emissive: '#C69C54', emissiveIntensity: 0.65 }));
-      oTip.position.y = 6.65;
-      oTip.rotation.y = Math.PI / 4;
-      obelisk.add(oBase, oShaft, oTip);
-      applySilhouetteLineDesign(THREE, obelisk);
-      scene.add(obelisk);
-
-      // SCENE 08 — HOTEL ALILA SOLO (Official Venue)
-      const alilaGroup = new THREE.Group();
-      alilaGroup.position.set(...EVENT_DATA.mainHotel.position);
-      const aPodium = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.2, 5.2), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-      aPodium.position.y = 0.6;
-      const aTower = new THREE.Mesh(new THREE.BoxGeometry(3.4, 7.2, 2.8), new THREE.MeshStandardMaterial({ color: '#F4E9D7', roughness: 0.35 }));
-      aTower.position.set(-0.6, 4.9, 0);
-      const aWing = new THREE.Mesh(new THREE.BoxGeometry(2.2, 5.0, 2.2), new THREE.MeshStandardMaterial({ color: '#14302B', roughness: 0.35 }));
-      aWing.position.set(1.4, 3.8, 0.3);
-      const aCrown = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 3.0), new THREE.MeshStandardMaterial({ color: '#C69C54', emissive: '#8A662C', emissiveIntensity: 0.45, metalness: 0.88 }));
-      aCrown.position.set(-0.6, 8.75, 0);
-      alilaGroup.add(aPodium, aTower, aWing, aCrown);
-      [-1.8, -0.6, 0.6, 1.8].forEach((fx) => {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.1, 7.0, 0.12), new THREE.MeshStandardMaterial({ color: '#C69C54', metalness: 0.9 }));
-        fin.position.set(fx, 5.0, 1.44);
-        alilaGroup.add(fin);
-      });
-      applySilhouetteLineDesign(THREE, alilaGroup, { lineColor: '#F4E9D7', accentColor: '#C69C54' });
-      scene.add(alilaGroup);
-      registerHotspot([-8.5, 10.0, -236], 'Hotel Alila Solo', 'Venue', { kind: 'hotel', data: EVENT_DATA.mainHotel });
-
-      EVENT_DATA.landmarks.forEach((lm) => {
-        registerHotspot(
-          [lm.position[0] + lm.pinOffset[0], lm.position[1] + lm.pinOffset[1], lm.position[2] + lm.pinOffset[2]],
-          lm.name,
-          lm.sublabel,
-          { kind: 'landmark', data: lm }
-        );
-      });
-
-      // SCENE 09 — REGISTRATION GATEWAY (z = -268)
-      const regGate = new THREE.Group();
-      regGate.position.set(0, 0, -268);
-      const rgBase = new THREE.Mesh(new THREE.CylinderGeometry(9.2, 10.0, 0.56, 24), new THREE.MeshStandardMaterial({ color: '#1F4A42' }));
-      rgBase.position.y = 0.28;
-      regGate.add(rgBase);
-      [-4.2, 4.2].forEach((px) => {
-        const col = new THREE.Mesh(new THREE.BoxGeometry(1.3, 5.2, 1.3), new THREE.MeshStandardMaterial({ color: '#14302B' }));
-        col.position.set(px, 3.0, 0);
-        regGate.add(col);
-      });
-      const rgArch = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.26, 8, 36, Math.PI), new THREE.MeshStandardMaterial({ color: '#C69C54', emissive: '#C69C54', emissiveIntensity: 0.5, metalness: 0.9 }));
-      rgArch.position.y = 5.2;
-      const rgCrest = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.4), new THREE.MeshBasicMaterial({ map: gununganTex, transparent: true, side: THREE.DoubleSide }));
-      rgCrest.userData.keepTexture = true;
-      rgCrest.position.set(0, 9.35, 0.2);
-      const rgSign = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 2.0), new THREE.MeshBasicMaterial({ map: createPlaqueTexture('BE PART OF IOMU 2027', 'HOTEL ALILA SOLO · MAY 7–9, 2027', 'dark') }));
-      rgSign.userData.keepTexture = true;
-      rgSign.position.set(0, 4.75, 0.65);
-
-      // Archway Center 3D Logo Panel directly beneath BE PART OF IOMU 2027 sign
-      const rgLogoArchGroup = new THREE.Group();
-      rgLogoArchGroup.position.set(0, 2.65, 0.72);
-      const rgLogoArchFrame = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.32, 0.26), new THREE.MeshStandardMaterial({ color: '#14302B' }));
-      const rgLogoArchFront = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 2.08), new THREE.MeshBasicMaterial({ map: logoFinal3dTex, transparent: true }));
-      rgLogoArchFront.userData.keepTexture = true;
-      rgLogoArchFront.position.set(0, 0, 0.15);
-      rgLogoArchGroup.add(rgLogoArchFrame, rgLogoArchFront);
-
-      regGate.add(rgArch, rgCrest, rgSign, rgLogoArchGroup);
-      applySilhouetteLineDesign(THREE, regGate, { lineColor: '#F4E9D7', accentColor: '#C69C54' });
-      scene.add(regGate);
-
-      const posCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 3.2, 36.5),
-        new THREE.Vector3(0.4, 3.4, 24.5),
-        new THREE.Vector3(2.8, 4.7, 11.5),
-        new THREE.Vector3(-2.6, 4.8, -14.0),
-        new THREE.Vector3(0.0, 5.0, -47.0),
-        new THREE.Vector3(0.0, 6.2, -88.0),
-        new THREE.Vector3(0.0, 3.5, -131.0),
-        new THREE.Vector3(0.0, 5.2, -168.0),
-        new THREE.Vector3(2.0, 5.0, -199.0),
-        new THREE.Vector3(1.5, 5.4, -225.0),
-        new THREE.Vector3(0.0, 3.8, -250.0),
-      ]);
-      const lookCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 2.8, 22),
-        new THREE.Vector3(0, 2.4, 6),
-        new THREE.Vector3(0, 2.2, -12),
-        new THREE.Vector3(0.5, 2.4, -36),
-        new THREE.Vector3(0, 2.6, -68),
-        new THREE.Vector3(0, 2.0, -110),
-        new THREE.Vector3(0, 2.3, -152),
-        new THREE.Vector3(0, 2.2, -186),
-        new THREE.Vector3(0, 2.8, -218),
-        new THREE.Vector3(-4.5, 3.8, -236),
-        new THREE.Vector3(0, 3.1, -268),
-      ]);
-
-      const hotspotLayer = document.getElementById('iomu-hotspots-layer');
-      threeRuntime.hotspots.forEach((hs) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 rounded-full border border-[#C69C54]/80 bg-[#14302B]/90 px-2.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-[11px] font-display font-bold text-[#F4E9D7] shadow-lg transition hover:bg-[#C69C54] hover:text-[#14302B] whitespace-nowrap';
-        btn.innerHTML = `<span class="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#C69C54]"></span><span>${L(hs.label)}</span>`;
-        btn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          selectItem(hs.itemPayload);
-        });
-        hotspotLayer.appendChild(btn);
-        hs.el = btn;
-      });
-
-      const pointer = { x: 0, y: 0 };
-      const raycaster = new THREE.Raycaster();
-      const pointerVec = new THREE.Vector2();
-      window.addEventListener('pointermove', (e) => {
-        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-      });
-      canvas.addEventListener('click', (e) => {
-        pointerVec.x = (e.clientX / window.innerWidth) * 2 - 1;
-        pointerVec.y = -(e.clientY / window.innerHeight) * 2 + 1;
-        raycaster.setFromCamera(pointerVec, camera);
-        const hits = raycaster.intersectObjects(threeRuntime.clickableMeshes, false);
-        if (hits.length > 0 && hits[0].object.userData.itemPayload) {
-          selectItem(hits[0].object.userData.itemPayload);
-        }
-      });
-
-      window.addEventListener('resize', () => {
-        const mobileViewport = window.innerWidth < 768;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileViewport ? 1.25 : 1.75));
-        camera.fov = getResponsiveFov();
-        camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      const currentPos = new THREE.Vector3(0, 3.2, 36.5);
-      const currentLook = new THREE.Vector3(0, 2.8, 22);
-      const targetPos = new THREE.Vector3();
-      const targetLook = new THREE.Vector3();
-      const projVec = new THREE.Vector3();
-      const clock = new THREE.Clock();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        if (state.liteMode) return;
-
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.getElapsedTime();
-        const alpha = state.prefersReducedMotion ? 0.35 : 1 - Math.exp(-4.5 * dt);
-
-        const introP = Math.max(0, Math.min(1, state.scrollProgress / 0.12));
-        const eased = introP * introP * (3 - 2 * introP);
-        leftWing.position.x = -eased * 5.2;
-        leftWing.rotation.y = eased * 0.65;
-        rightWing.position.x = eased * 5.2;
-        rightWing.rotation.y = -eased * 0.65;
-
-        if (!state.prefersReducedMotion) {
-          introHalo.rotation.z = elapsed * 0.14;
-          introEmblem.position.y = 4.6 + Math.sin(elapsed * 1.4) * 0.18;
-          cpCrystal.rotation.y = elapsed * 0.45;
-          cpCrystal.position.y = 6.9 + Math.sin(elapsed * 1.5) * 0.16;
-          speakerBoxNodes.forEach(({ group, baseY, baseRotY, idx }) => {
-            group.position.y = baseY + Math.sin(elapsed * 1.55 + idx * 0.85) * 0.22;
-            group.rotation.y = baseRotY + Math.sin(elapsed * 0.8 + idx) * 0.04;
-            group.rotation.z = Math.sin(elapsed * 1.1 + idx) * 0.02;
-          });
-          agendaOrbs.forEach(({ orb, idx }) => {
-            orb.position.y = 4.6 + Math.sin(elapsed * 1.8 + idx * 1.2) * 0.16;
-            orb.rotation.y = elapsed * 0.6 + idx;
-          });
-        }
-
-        if (state.selectedItem && state.selectedItem.data.cameraFocusPos && state.selectedItem.data.cameraLookAt) {
-          targetPos.set(...state.selectedItem.data.cameraFocusPos);
-          targetLook.set(...state.selectedItem.data.cameraLookAt);
-        } else {
-          const tVal = Math.max(0, Math.min(1, state.scrollProgress));
-          posCurve.getPointAt(tVal, targetPos);
-          lookCurve.getPointAt(tVal, targetLook);
-          if (window.innerWidth < 768) {
-            targetPos.z += 3.2;
-          }
-          if (!state.prefersReducedMotion) {
-            targetPos.x += pointer.x * 0.65;
-            targetPos.y += pointer.y * 0.35;
-          }
-        }
-        currentPos.lerp(targetPos, alpha);
-        currentLook.lerp(targetLook, alpha);
-        camera.position.copy(currentPos);
-        camera.lookAt(currentLook);
-
-        const maxHotspotDist = window.innerWidth < 640 ? 34 : 44;
-        threeRuntime.hotspots.forEach((hs) => {
-          if (!state.prefersReducedMotion) {
-            hs.beacon.rotation.y = elapsed * 0.9;
-            hs.beacon.position.y = hs.baseY + Math.sin(elapsed * 2.4) * 0.14;
-          }
-          projVec.copy(hs.worldVec).project(camera);
-          const dist = camera.position.distanceTo(hs.worldVec);
-          if (projVec.z < 1 && projVec.z > -1 && dist < maxHotspotDist && hs.el) {
-            hs.el.style.display = 'flex';
-            hs.el.style.left = `${(projVec.x * 0.5 + 0.5) * window.innerWidth}px`;
-            hs.el.style.top = `${(-projVec.y * 0.5 + 0.5) * window.innerHeight}px`;
-          } else if (hs.el) {
-            hs.el.style.display = 'none';
-          }
-        });
-
-        renderer.render(scene, camera);
-      }
-
-      state.webglReady = true;
-      showFallbackBackdrop(false);
-      animate();
-    } catch (err) {
-      console.warn('WebGL unavailable, activating Heritage 2D fallback:', err);
+    if (state.liteMode || state.prefersReducedMotion) {
+      state.videoReady = false;
       showFallbackBackdrop(true);
+      return;
     }
+
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) {
+      showFallbackBackdrop(true);
+      return;
+    }
+
+    buildVideoHotspots();
+
+    const frameCount = Math.max(1, VIDEO_SCRUB_CONFIG.frameCount);
+    const frames = new Array(frameCount);
+    const loadedFlags = new Array(frameCount).fill(false);
+    let mode = 'probing'; // 'frames' | 'mp4-fallback'
+    let fallbackVideo = null;
+    let lastDrawnIndex = -1;
+    let currentFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let smoothPx = 0;
+    let smoothPy = 0;
+    let lastMp4Seek = -1;
+    let cssW = window.innerWidth || 1280;
+    let cssH = window.innerHeight || 720;
+
+    function resizeCanvas() {
+      cssW = window.innerWidth || 1280;
+      cssH = window.innerHeight || 720;
+      const isMobile = cssW < 768;
+      const maxDpr = isMobile ? VIDEO_SCRUB_CONFIG.maxDprMobile : VIDEO_SCRUB_CONFIG.maxDprDesktop;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      canvas.style.width = `${cssW}px`;
+      canvas.style.height = `${cssH}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lastDrawnIndex = -1;
+    }
+
+    function loadSingleFrame(idx) {
+      if (idx < 0 || idx >= frameCount || frames[idx]) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        loadedFlags[idx] = true;
+        if (idx === 0 && mode === 'probing') {
+          mode = 'frames';
+          state.videoReady = true;
+          showFallbackBackdrop(false);
+          startProgressivePreload();
+        }
+        if (Math.abs(idx - Math.round(currentFrame)) <= 1) {
+          lastDrawnIndex = -1;
+        }
+      };
+      img.onerror = () => {
+        if (idx === 0 && mode === 'probing') {
+          activateMp4Fallback();
+        }
+      };
+      img.src = `${VIDEO_SCRUB_CONFIG.frameBase}/${VIDEO_SCRUB_CONFIG.framePattern(idx + 1)}`;
+      frames[idx] = img;
+    }
+
+    function startProgressivePreload() {
+      const step = Math.max(1, VIDEO_SCRUB_CONFIG.preloadStep);
+      // Priority pass: every Nth frame so initial scrubbing responds immediately
+      for (let i = 0; i < frameCount; i += step) loadSingleFrame(i);
+      // Background pass: fill remaining frames gently without stalling initial paint
+      let nextIdx = 1;
+      const loadRest = () => {
+        if (mode !== 'frames' || !videoScrubRuntime.running) return;
+        let count = 0;
+        while (nextIdx < frameCount && count < 4) {
+          if (!frames[nextIdx]) {
+            loadSingleFrame(nextIdx);
+            count += 1;
+          }
+          nextIdx += 1;
+        }
+        if (nextIdx < frameCount) {
+          setTimeout(loadRest, 90);
+        }
+      };
+      setTimeout(loadRest, 180);
+    }
+
+    function getNearestLoadedFrame(targetIdx) {
+      if (loadedFlags[targetIdx] && frames[targetIdx].complete && frames[targetIdx].naturalWidth > 0) {
+        return { img: frames[targetIdx], idx: targetIdx };
+      }
+      for (let offset = 1; offset < frameCount; offset += 1) {
+        const down = targetIdx - offset;
+        if (down >= 0 && loadedFlags[down] && frames[down].complete && frames[down].naturalWidth > 0) {
+          return { img: frames[down], idx: down };
+        }
+        const up = targetIdx + offset;
+        if (up < frameCount && loadedFlags[up] && frames[up].complete && frames[up].naturalWidth > 0) {
+          return { img: frames[up], idx: up };
+        }
+      }
+      return null;
+    }
+
+    function activateMp4Fallback() {
+      if (mode === 'mp4-fallback') return;
+      mode = 'mp4-fallback';
+      const existing = document.getElementById('iomu-scrub-fallback-video');
+      fallbackVideo = existing || document.createElement('video');
+      if (!existing) {
+        fallbackVideo.id = 'iomu-scrub-fallback-video';
+        fallbackVideo.src = ASSETS.lawuTransitionVideo;
+        fallbackVideo.muted = true;
+        fallbackVideo.playsInline = true;
+        fallbackVideo.preload = 'auto';
+        fallbackVideo.style.display = 'none';
+        document.body.appendChild(fallbackVideo);
+      }
+      fallbackVideo.addEventListener('loadeddata', () => {
+        state.videoReady = true;
+        showFallbackBackdrop(false);
+        drawCoverMedia(ctx, fallbackVideo, cssW, cssH);
+      }, { once: true });
+      fallbackVideo.addEventListener('error', () => {
+        console.warn('Video scrub fallback unavailable; showing 2D Kawung backdrop.');
+        state.videoReady = false;
+        showFallbackBackdrop(true);
+      }, { once: true });
+    }
+
+    const onPointerMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      pointerX = (e.clientX / w - 0.5) * 2;
+      pointerY = (e.clientY / h - 0.5) * 2;
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    videoScrubRuntime.running = true;
+    videoScrubRuntime.cleanup = () => {
+      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('pointermove', onPointerMove);
+    };
+
+    // Kick off frame 0 probe (auto-upgrades to frames/ or falls back to MP4 video scrub)
+    loadSingleFrame(0);
+    state.videoReady = true;
+    showFallbackBackdrop(false);
+
+    function animate() {
+      if (!videoScrubRuntime.running) return;
+      videoScrubRuntime.rafId = requestAnimationFrame(animate);
+
+      const p = Math.max(0, Math.min(1, state.scrollProgress || 0));
+
+      // Crossfade #iomu-home-photo-bg cleanly over scrollProgress 0..crossfadeEnd
+      if (heroBg) {
+        const fade = Math.max(0, Math.min(1, 1 - p / VIDEO_SCRUB_CONFIG.crossfadeEnd));
+        heroBg.style.opacity = fade.toFixed(3);
+        heroBg.style.visibility = fade <= 0.01 ? 'hidden' : 'visible';
+      }
+
+      // Smooth cursor parallax transform on canvas
+      if (!state.prefersReducedMotion) {
+        smoothPx += (pointerX - smoothPx) * 0.08;
+        smoothPy += (pointerY - smoothPy) * 0.08;
+        const tx = (-smoothPx * 14).toFixed(2);
+        const ty = (-smoothPy * 10).toFixed(2);
+        canvas.style.transform = `scale(1.06) translate3d(${tx}px, ${ty}px, 0)`;
+      } else {
+        canvas.style.transform = 'none';
+      }
+
+      // Inertia-smoothed frame interpolation
+      const targetFrame = p * (frameCount - 1);
+      currentFrame += (targetFrame - currentFrame) * VIDEO_SCRUB_CONFIG.smoothing;
+      const targetIdx = Math.max(0, Math.min(frameCount - 1, Math.round(currentFrame)));
+
+      if (mode === 'frames') {
+        const nearest = getNearestLoadedFrame(targetIdx);
+        if (nearest && nearest.idx !== lastDrawnIndex) {
+          if (drawCoverMedia(ctx, nearest.img, cssW, cssH)) {
+            lastDrawnIndex = nearest.idx;
+          }
+        }
+      } else if (mode === 'mp4-fallback' && fallbackVideo && fallbackVideo.duration > 0) {
+        const targetTime = p * Math.max(0.01, fallbackVideo.duration - 0.04);
+        if (Math.abs(targetTime - lastMp4Seek) > 0.03 && !fallbackVideo.seeking) {
+          fallbackVideo.currentTime = targetTime;
+          lastMp4Seek = targetTime;
+        }
+        if (fallbackVideo.readyState >= 2) {
+          drawCoverMedia(ctx, fallbackVideo, cssW, cssH);
+        }
+      }
+
+      updateVideoHotspots(p);
+    }
+
+    animate();
   }
 
   function refreshHotspotLabels() {
-    threeRuntime.hotspots.forEach((hs) => {
+    videoScrubRuntime.hotspots.forEach((hs) => {
       if (hs.el) {
         const spans = hs.el.querySelectorAll('span');
         if (spans[1]) spans[1].textContent = L(hs.label);
@@ -2049,10 +1563,14 @@
 
   function showFallbackBackdrop(visible) {
     const fb = document.getElementById('iomu-fallback-backdrop');
-    const canvas = document.getElementById('iomu-webgl-canvas');
+    const canvas = document.getElementById('iomu-video-scrub-canvas');
+    const heroBg = document.getElementById('iomu-home-photo-bg');
     const hsLayer = document.getElementById('iomu-hotspots-layer');
+    const vignette = document.getElementById('iomu-video-vignette');
     if (fb) fb.classList.toggle('hidden', !visible);
     if (canvas) canvas.classList.toggle('hidden', visible);
+    if (heroBg) heroBg.classList.toggle('hidden', visible);
+    if (vignette) vignette.classList.toggle('hidden', visible);
     if (hsLayer) hsLayer.classList.toggle('hidden', visible);
   }
 
@@ -2071,6 +1589,10 @@
     state.selectedItem = payload;
     const overlays = document.getElementById('iomu-chapters-wrapper');
     if (overlays) overlays.classList.add('opacity-10', 'pointer-events-none');
+    if (payload && payload.kind === 'hotel' && payload.data && payload.data.id === 'alila-solo') {
+      const alilaWp = VIDEO_HOTSPOTS.find((wp) => wp.id === 'alila-solo');
+      if (alilaWp) scrollToVideoProgress(alilaWp.focusProgress);
+    }
     renderDetailDrawer();
   }
 
@@ -2181,12 +1703,12 @@
       badge = L(data.tier);
       title = data.name;
       const thumbStrip = Array.isArray(data.photos) && data.photos.length
-        ? `<div class="grid grid-cols-3 gap-2 pt-1">${data.photos.slice(1, 4).map((p) => `<figure class="overflow-hidden rounded-xl border border-kawung-gold/45 bg-keraton"><img src="${p.src}" alt="${p.label}" loading="lazy" class="h-20 w-full object-cover" /><figcaption class="bg-ivory/95 px-1.5 py-1 text-center text-[10px] font-semibold text-keraton">${p.label}</figcaption></figure>`).join('')}</div>`
+        ? `<div class="grid grid-cols-3 gap-2 pt-1">${data.photos.slice(1, 4).map((p) => `<figure class="overflow-hidden rounded-xl border border-kawung-gold/45 bg-keraton"><img src="${p.src}" alt="${p.label}" loading="lazy" class="h-20 w-full object-cover" /><figcaption class="bg-ivory/86 px-1.5 py-1 text-center text-[10px] font-semibold text-keraton">${p.label}</figcaption></figure>`).join('')}</div>`
         : '';
       bodyHtml = `
         ${data.image ? `<div class="overflow-hidden rounded-2xl border-2 border-kawung-gold/60 bg-keraton"><img src="${data.image}" alt="${data.name}" loading="lazy" class="h-44 sm:h-52 w-full object-cover" /></div>` : ''}
         ${thumbStrip}
-        <div class="rounded-2xl border border-kawung-gold/50 bg-keraton/95 backdrop-blur-sm iomu-kawung-accent p-4 text-ivory"><p class="font-display text-xs font-bold uppercase tracking-wider text-light-gold">${L(data.distanceFromAlila)}</p><p class="mt-2 text-xs leading-relaxed text-ivory/90">${data.address}</p></div>
+        <div class="rounded-2xl border border-kawung-gold/50 bg-keraton/88 backdrop-blur-sm iomu-kawung-accent p-4 text-ivory"><p class="font-display text-xs font-bold uppercase tracking-wider text-light-gold">${L(data.distanceFromAlila)}</p><p class="mt-2 text-xs leading-relaxed text-ivory/90">${data.address}</p></div>
         <p class="leading-relaxed text-keraton">${L(data.summary)}</p>
         <div class="rounded-2xl border border-kawung-gold/45 bg-white/85 p-4"><p class="font-display text-xs font-bold uppercase tracking-wider text-dark-gold">${t('highlightsTitle')}</p><ul class="mt-2 space-y-1.5 text-xs text-emerald list-disc list-inside">${L(data.highlights).map((h) => `<li>${h}</li>`).join('')}</ul><p class="mt-3 border-t border-kawung-gold/30 pt-2 text-[11px] font-semibold text-dark-gold">${L(data.bookingStatus)}</p></div>
         <a href="${data.mapUrl}" target="_blank" rel="noreferrer" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-keraton px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald">${t('viewGoogleMaps')} ↗</a>
@@ -2217,12 +1739,12 @@
 
     drawer.classList.remove('hidden');
     drawer.innerHTML = `
-      <div class="relative flex items-start justify-between gap-4 border-b border-kawung-gold/40 bg-ivory/95 px-6 py-4">
+      <div class="relative flex items-start justify-between gap-4 border-b border-kawung-gold/40 bg-ivory/86 px-6 py-4">
         <div><span class="inline-block rounded-full bg-emerald/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-dark-gold">${badge}</span><h3 class="mt-1 font-display text-lg font-extrabold text-keraton">${title}</h3></div>
         <button id="iomu-close-drawer" type="button" class="rounded-full border border-dark-gold/40 bg-white px-2.5 py-1 text-xs font-bold text-keraton hover:bg-kawung-gold">✕</button>
       </div>
       <div class="relative flex-1 space-y-4 overflow-y-auto px-6 py-5 text-sm">${bodyHtml}</div>
-      <div class="relative border-t border-kawung-gold/40 bg-ivory/95 px-6 py-3"><button id="iomu-return-journey" type="button" class="w-full rounded-xl border border-keraton/25 bg-white py-2 font-display text-xs font-bold uppercase tracking-wider text-keraton hover:bg-kawung-gold">${t('returnJourney')}</button></div>
+      <div class="relative border-t border-kawung-gold/40 bg-ivory/86 px-6 py-3"><button id="iomu-return-journey" type="button" class="w-full rounded-xl border border-keraton/25 bg-white py-2 font-display text-xs font-bold uppercase tracking-wider text-keraton hover:bg-kawung-gold">${t('returnJourney')}</button></div>
     `;
     document.getElementById('iomu-close-drawer').onclick = closeDetailDrawer;
     document.getElementById('iomu-return-journey').onclick = closeDetailDrawer;
@@ -3791,13 +3313,14 @@
   function ensureCanvasLayers() {
     const root = document.getElementById('root');
     if (!root) return null;
-    if (!document.getElementById('iomu-webgl-canvas')) {
+    if (!document.getElementById('iomu-video-scrub-canvas')) {
       root.innerHTML = `
-        <canvas id="iomu-webgl-canvas" class="fixed inset-0 z-0 h-full w-full"></canvas>
+        <canvas id="iomu-video-scrub-canvas" class="fixed inset-0 z-0 h-full w-full" style="will-change:transform;transform-origin:center;"></canvas>
+        <div id="iomu-video-vignette" class="pointer-events-none fixed inset-0 z-[1]" style="background:radial-gradient(circle at 50% 42%, rgba(20,48,43,0.12) 0%, rgba(12,30,27,0.44) 72%, rgba(12,30,27,0.68) 100%), linear-gradient(180deg, rgba(20,48,43,0.28) 0%, rgba(20,48,43,0.08) 50%, rgba(138,102,44,0.18) 100%);"></div>
         <div id="iomu-hotspots-layer" class="pointer-events-none fixed inset-0 z-[5] overflow-hidden"></div>
-        <div id="iomu-home-photo-bg" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index:6;transition:opacity 0.25s ease-out;">
-          <video id="iomu-home-hero-video" src="${ASSETS.homeHeroVideo}" poster="${ASSETS.delegates2026OverlayPhoto}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(0.86) contrast(1.06);"></video>
-          <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(circle at 50% 35%, rgba(20,48,43,0.18) 0%, rgba(12,30,27,0.58) 72%, rgba(20,48,43,0.78) 100%), linear-gradient(180deg, rgba(12,30,27,0.45) 0%, rgba(20,48,43,0.18) 52%, rgba(244,233,215,0.92) 100%);"></div>
+        <div id="iomu-home-photo-bg" class="pointer-events-none fixed inset-0 overflow-hidden" style="z-index:6;transition:opacity 0.2s linear;">
+          <video id="iomu-home-hero-video" src="${ASSETS.homeHeroVideo}" poster="${ASSETS.delegates2026OverlayPhoto}" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(0.88) contrast(1.06);"></video>
+          <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(circle at 50% 35%, rgba(20,48,43,0.14) 0%, rgba(12,30,27,0.5) 72%, rgba(20,48,43,0.7) 100%), linear-gradient(180deg, rgba(12,30,27,0.38) 0%, rgba(20,48,43,0.14) 58%, rgba(20,48,43,0.42) 100%);"></div>
         </div>
         <div id="iomu-fallback-backdrop" class="hidden fixed inset-0 z-0 overflow-hidden bg-ivory">
           <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image:url('${ASSETS.kawungGold}');background-size:360px auto;background-repeat:repeat;"></div>
@@ -4131,9 +3654,9 @@
     const soloIntroLandmarks = EVENT_DATA.landmarks.filter((l) => l.chapterId === 'about');
 
     uiRoot.innerHTML = `
-      <header class="fixed inset-x-0 top-0 z-40 max-w-full overflow-x-clip border-b border-kawung-gold/30 bg-keraton/95 backdrop-blur-md iomu-kawung-accent">
+      <header class="fixed inset-x-0 top-0 z-40 max-w-full overflow-x-clip border-b border-kawung-gold/30 bg-keraton/88 backdrop-blur-md iomu-kawung-accent">
         <!-- Top Bar: Email, Social Icons (YouTube, Instagram), Search -->
-        <div class="border-b border-kawung-gold/20 bg-keraton/95 px-3 py-1 text-[11px] text-ivory/85 sm:px-6">
+        <div class="border-b border-kawung-gold/20 bg-keraton/88 px-3 py-1 text-[11px] text-ivory/85 sm:px-6">
           <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
               <a href="mailto:${EVENT_DATA.email}" class="inline-flex items-center gap-1.5 font-medium text-light-gold hover:text-ivory">
@@ -4185,7 +3708,7 @@
         </div>
 
         <!-- Expandable Tablet / Phone Drawer -->
-        <div id="iomu-mobile-menu-drawer" class="${state.mobileMenuOpen ? '' : 'hidden '}border-t border-kawung-gold/30 bg-keraton/95 px-4 py-3 lg:hidden max-h-[70vh] overflow-y-auto">
+        <div id="iomu-mobile-menu-drawer" class="${state.mobileMenuOpen ? '' : 'hidden '}border-t border-kawung-gold/30 bg-keraton/88 px-4 py-3 lg:hidden max-h-[70vh] overflow-y-auto">
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
             ${EVENT_DATA.chapters.map((c) => `<button type="button" data-scroll-target="${c.id}" class="rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${state.activeChapterIndex === c.index ? 'border-ivory bg-kawung-gold text-keraton' : 'border-kawung-gold/35 bg-emerald/45 text-ivory hover:border-kawung-gold'}"><span class="block text-[10px] opacity-75">${c.code}</span><span>${L(c.menuLabelObj || c.menuLabel)}</span></button>`).join('')}
           </div>
@@ -4206,7 +3729,7 @@
                 <span class="inline-flex items-center gap-2 rounded-full border border-kawung-gold/70 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wider text-light-gold backdrop-blur-md">${t('heroTag')}</span>
                 <button type="button" data-scroll-target="about" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/60 bg-keraton/85 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-ivory hover:bg-emerald">${t('skipIntro')} ⏭</button>
               </div>
-              <div class="iomu-diagonal-band relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-keraton/92 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
+              <div class="iomu-diagonal-band relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-keraton/86 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
                 <div class="iomu-diagonal-band-inner relative z-10 space-y-4 sm:space-y-5 px-5 py-7 text-center sm:px-10 sm:py-10">
                   <div class="flex flex-col items-center">
                     <img src="${ASSETS.logoDarkBg}" alt="IOMU 2027 — The 19th Indonesian Occupational Medicine Updates" class="mb-2 w-48 sm:w-72 md:w-80 max-w-full object-contain" />
@@ -4225,7 +3748,7 @@
                 ${EVENT_DATA.welcomeMessages
                   .map(
                     (msg) => `
-                  <article class="rounded-3xl border-2 border-kawung-gold/75 bg-keraton/92 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-7">
+                  <article class="rounded-3xl border-2 border-kawung-gold/75 bg-keraton/86 p-6 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-7">
                     <div class="flex items-start gap-4 border-b border-kawung-gold/30 pb-4">
                       <div class="iomu-arch-frame flex h-20 w-16 shrink-0 flex-col items-center justify-center bg-emerald/75 p-2 text-center">
                         <span class="text-[9px] font-bold uppercase tracking-wider text-kawung-gold">${t('photoTba')}</span>
@@ -4251,7 +3774,7 @@
 
           <!-- SCENE 02 — ABOUT US (MATCHING iomu.perdoki.or.id/program/ LAYOUT + MORE DETAILS POPUP) -->
           <section id="about" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/86 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <!-- Centered Title Strip matching reference layout -->
               <div class="border-b border-kawung-gold/40 pb-6 text-center">
                 <span class="iomu-fly-up block font-script text-3xl text-dark-gold" style="--fly-i:0">${t('aboutScript')}</span>
@@ -4336,7 +3859,7 @@
 
           <!-- SCENE 03 — PROGRAM AT A GLANCE + MORE DETAILS MODAL CARDS -->
           <section id="workshops" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border-2 border-kawung-gold bg-ivory/86 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <!-- Centered Title Strip matching reference PROGRAM AT A GLANCE -->
               <div class="border-b border-kawung-gold/40 pb-6 text-center">
                 <span class="iomu-fly-up block font-script text-3xl text-dark-gold" style="--fly-i:0">${t('wsScript')}</span>
@@ -4441,7 +3964,7 @@ ${arcRowHtml('sem')}
 
           <!-- SCENE 05 — GALLERY (POST MOMENTS) -->
           <section id="gallery" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/94 p-5 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
+            <div class="pointer-events-auto mx-auto w-full max-w-6xl rounded-3xl border border-kawung-gold/70 bg-keraton/86 p-5 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent sm:p-10">
               <div class="flex flex-col justify-between gap-3 border-b border-kawung-gold/30 pb-5 sm:flex-row sm:items-end">
                 <div>
                   <span class="font-script text-3xl text-light-gold">${t('galleryScript')}</span>
@@ -4470,7 +3993,7 @@ ${arcRowHtml('sem')}
 
           <!-- SCENE 06 — EXPLORE SOLO (HANGING POLAROID IMAGE CAROUSEL) -->
           <section id="explore-solo" class="relative px-4 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-keraton/95 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
+            <div class="pointer-events-auto mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border-2 border-kawung-gold bg-keraton/88 text-ivory shadow-keraton backdrop-blur-md iomu-kawung-accent">
               <!-- Header Block -->
               <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/30 p-6 md:flex-row md:items-end sm:p-10">
                 <div>
@@ -4526,7 +4049,7 @@ ${arcRowHtml('sem')}
 
           <!-- SCENE 08 — ACCOMMODATION (VENUE: HOTEL ALILA SOLO) -->
           <section id="accommodation" class="flex lg:min-h-[100vh] items-center px-4 py-16 sm:px-8 sm:py-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-7xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
+            <div class="pointer-events-auto mx-auto w-full max-w-7xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/86 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="flex flex-col justify-between gap-4 border-b border-kawung-gold/40 pb-6 md:flex-row md:items-end">
                 <div>
                   <span class="font-script text-3xl text-dark-gold">${t('accScript')}</span>
@@ -4537,7 +4060,7 @@ ${arcRowHtml('sem')}
                 <button type="button" data-select-hotel="alila-solo" class="rounded-full bg-keraton px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ivory hover:bg-emerald">${t('focusAlilaBtn')}</button>
               </div>
 
-              <article class="rounded-3xl border-2 border-kawung-gold bg-keraton/95 p-6 text-ivory shadow-gold backdrop-blur-md iomu-kawung-accent sm:p-8">
+              <article class="rounded-3xl border-2 border-kawung-gold bg-keraton/88 p-6 text-ivory shadow-gold backdrop-blur-md iomu-kawung-accent sm:p-8">
                 <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
                   <div class="space-y-4 lg:col-span-6">
                     <span class="inline-block rounded-full border border-kawung-gold bg-emerald px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-light-gold">${L(EVENT_DATA.mainHotel.tier)}</span>
@@ -4607,11 +4130,11 @@ ${arcRowHtml('sem')}
 
           <!-- SCENE 09 — CONTACT US & REGISTRATION -->
           <section id="registration" class="flex lg:min-h-[95vh] items-center px-4 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-            <div class="pointer-events-auto mx-auto w-full max-w-5xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/95 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
+            <div class="pointer-events-auto mx-auto w-full max-w-5xl space-y-6 rounded-3xl border-2 border-kawung-gold bg-ivory/86 p-6 text-keraton shadow-keraton backdrop-blur-md sm:p-10">
               <div class="text-center"><span class="font-script text-3xl text-dark-gold">${t('regScript')}</span><p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('regTag')}</p><h2 class="mt-1 font-display text-3xl font-extrabold text-keraton sm:text-4xl">${t('regHeading')}</h2><p class="mt-1 font-display text-sm font-bold tracking-[0.16em] text-emerald">${t('regSub')}</p></div>
 
               <!-- Contact Us Card + Official Reservation Portal -->
-              <div class="grid gap-4 rounded-2xl border-2 border-kawung-gold bg-keraton/95 p-5 text-ivory backdrop-blur-sm iomu-kawung-accent sm:grid-cols-12 sm:items-center">
+              <div class="grid gap-4 rounded-2xl border-2 border-kawung-gold bg-keraton/88 p-5 text-ivory backdrop-blur-sm iomu-kawung-accent sm:grid-cols-12 sm:items-center">
                 <div class="space-y-2 sm:col-span-7">
                   <h3 class="font-display text-base font-extrabold uppercase tracking-wider text-kawung-gold">${t('contactHeading')}</h3>
                   <p class="text-xs text-ivory/85">${t('contactSub')}</p>
@@ -4928,7 +4451,7 @@ ${arcRowHtml('sem')}
             <button id="iomu-gal-prev" type="button" aria-label="Previous photo" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 rounded-full border border-kawung-gold bg-keraton/85 px-3 py-2 text-sm font-bold text-ivory hover:bg-kawung-gold hover:text-keraton">◀</button>
             <button id="iomu-gal-next" type="button" aria-label="Next photo" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 rounded-full border border-kawung-gold bg-keraton/85 px-3 py-2 text-sm font-bold text-ivory hover:bg-kawung-gold hover:text-keraton">▶</button>
           </div>
-          <p class="border-t border-kawung-gold/30 bg-keraton/95 px-4 py-3 text-center text-xs text-light-gold">${escapeHtml(L(item.caption))}</p>
+          <p class="border-t border-kawung-gold/30 bg-keraton/88 px-4 py-3 text-center text-xs text-light-gold">${escapeHtml(L(item.caption))}</p>
         </div>
       `;
       galModal.classList.remove('hidden');
@@ -4966,7 +4489,13 @@ ${arcRowHtml('sem')}
       const label = state.liteMode ? t('mode3d') : t('mode2d');
       if (liteBtn) liteBtn.innerHTML = `<span>${label}</span>`;
       if (mobLiteBtn) mobLiteBtn.textContent = label;
-      showFallbackBackdrop(state.liteMode || !state.webglReady);
+      if (state.liteMode || state.prefersReducedMotion) {
+        stopVideoScrubLoop();
+        showFallbackBackdrop(true);
+      } else {
+        showFallbackBackdrop(false);
+        initVideoScrubWorld();
+      }
     };
     if (liteBtn) liteBtn.onclick = toggleLite;
     if (mobLiteBtn) mobLiteBtn.onclick = toggleLite;
@@ -4986,14 +4515,14 @@ ${arcRowHtml('sem')}
   let lastScrollY = typeof window !== 'undefined' ? (window.scrollY || 0) : 0;
 
   function updateHomePhotoOnScroll() {
-    const bg = document.getElementById('iomu-home-photo-bg');
-    if (!bg) return;
-    const sy = window.scrollY || window.pageYOffset || 0;
-    const vh = Math.max(1, window.innerHeight || 800);
-    const fadeDist = vh * 0.75;
-    const op = Math.max(0, Math.min(1, 1 - sy / fadeDist));
-    bg.style.opacity = op.toFixed(3);
-    bg.style.visibility = op <= 0.01 ? 'hidden' : 'visible';
+    // Hero video crossfade (scrollProgress 0..0.05) is handled smoothly inside initVideoScrubWorld().
+    if (state.liteMode || state.prefersReducedMotion) {
+      const bg = document.getElementById('iomu-home-photo-bg');
+      if (bg) {
+        bg.style.opacity = '0';
+        bg.style.visibility = 'hidden';
+      }
+    }
   }
 
   function updateFooterSwipeOnScroll() {
@@ -5132,6 +4661,6 @@ ${arcRowHtml('sem')}
     ensureCanvasLayers();
     renderUI();
     setupScrollSync();
-    initThreeWorld();
+    initVideoScrubWorld();
   });
 })();
