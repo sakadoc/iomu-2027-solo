@@ -5,6 +5,8 @@
   const isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
   const assetBase = isFileProtocol ? './public/assets/brand' : './assets/brand';
   const galleryBase = isFileProtocol ? './public/assets/gallery' : './assets/gallery';
+  const hotelBase = isFileProtocol ? './public/assets/hotels' : './assets/hotels';
+  const soloBase = isFileProtocol ? './public/assets/solo' : './assets/solo';
   const DEFAULT_ASSETS = {
     logoDarkBg: `${assetBase}/logo-iomu-dark.png`,
     logoLightBg: `${assetBase}/logo-iomu-light.png`,
@@ -718,7 +720,7 @@
       { index: 3, code: '03 / 08', id: 'workshops', menuLabel: { en: 'Program', id: 'Program' }, title: { en: 'Workshops & Symposia', id: 'Workshop & Simposium' }, subtitle: { en: 'May 7 Workshop · May 8–9 Conference', id: '7 Mei Workshop · 8–9 Mei Konferensi' }, progressStart: 0.25, progressEnd: 0.375 },
       { index: 4, code: '04 / 08', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '15 Workshop Faculty & 40+ Conference Speakers', id: '15 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.375, progressEnd: 0.50 },
       { index: 5, code: '05 / 08', id: 'gallery', menuLabel: { en: 'Gallery', id: 'Galeri' }, title: { en: 'Gallery — Past Moments', id: 'Galeri — Post Moments' }, subtitle: { en: 'IOMU Documentation & Highlights', id: 'Dokumentasi & Sorotan IOMU' }, progressStart: 0.50, progressEnd: 0.625 },
-      { index: 6, code: '06 / 08', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Solo', id: 'Solo' }, title: { en: 'Explore Solo', id: 'Jelajah Solo' }, subtitle: { en: 'Surakarta Heritage & Cultural Stories', id: 'Warisan Budaya & Destinasi Solo' }, progressStart: 0.625, progressEnd: 0.75 },
+      { index: 6, code: '06 / 08', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Explore Solo', id: 'Jelajah Solo' }, title: { en: 'Explore Solo', id: 'Jelajah Solo' }, subtitle: { en: 'Surakarta Heritage & Cultural Stories', id: 'Warisan Budaya & Destinasi Solo' }, progressStart: 0.625, progressEnd: 0.75 },
       { index: 7, code: '07 / 08', id: 'accommodation', menuLabel: { en: 'Accommodation', id: 'Akomodasi' }, title: { en: 'Venue & Accommodation', id: 'Venue & Akomodasi' }, subtitle: { en: 'Alila Solo & Partner Alternatives', id: 'Alila Solo & Pilihan Sekitar' }, progressStart: 0.75, progressEnd: 0.875 },
       { index: 8, code: '08 / 08', id: 'registration', menuLabel: { en: 'Contact Us', id: 'Hubungi Kami' }, title: { en: 'Contact & Registration', id: 'Kontak & Registrasi' }, subtitle: { en: 'Join the Journey at Alila Solo', id: 'Bergabung di Alila Solo' }, progressStart: 0.875, progressEnd: 1.01 },
     ],
@@ -735,6 +737,7 @@
       {
         id: 'dest-keraton',
         name: 'Keraton Kasunanan & Panggung Sangga Buwana',
+        shortName: 'Keraton Surakarta',
         category: { en: 'Royal Palace Heritage', id: 'Pusaka Istana Keraton' },
         locationNote: 'Baluwarti, Pasar Kliwon, Surakarta',
         image: ASSETS.panggungSanggaBuwanaPhoto,
@@ -753,6 +756,7 @@
       {
         id: 'dest-mangkunegaran',
         name: 'Pura Mangkunegaran & Pendopo Ageng',
+        shortName: 'Pura Mangkunegaran',
         category: { en: 'Duchy Palace & Performing Arts', id: 'Istana Kadipaten & Seni Tari' },
         locationNote: 'Jl. Ronggowarsito, Banjarsari, Surakarta',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Pendopo,_Mangkunegaran_Palace.jpg?width=900',
@@ -771,6 +775,7 @@
       {
         id: 'dest-kampung-batik',
         name: 'Kampung Batik Laweyan & Kauman',
+        shortName: 'Kampung Batik Solo',
         category: { en: 'Living Batik Heritage', id: 'Kampung Warisan Batik' },
         locationNote: 'Laweyan & Pasar Kliwon, Surakarta',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kampung_Batik_Kauman.jpg?width=900',
@@ -789,6 +794,7 @@
       {
         id: 'dest-sheikh-zayed',
         name: 'Masjid Raya Sheikh Zayed Solo',
+        shortName: 'Masjid Sheikh Zayed',
         category: { en: 'Modern Architectural Landmark', id: 'Ikon Arsitektur Modern' },
         locationNote: 'Gilingan, Banjarsari, Surakarta',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Halaman_luar_dari_Masjid_Sheikh_Zayed_Surakarta.jpg?width=900',
@@ -807,12 +813,13 @@
       {
         id: 'dest-pasargede',
         name: 'Pasar Gede Harjonagoro & Tugu Jam',
+        shortName: 'Pasar Gede Solo',
         category: { en: 'Culinary & Colonial-Javanese Market', id: 'Pasar Bersejarah & Kuliner Legendaris' },
         locationNote: 'Jl. Jend. Urip Sumoharjo, Jebres, Surakarta',
-        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pasar_Gede_Harjonagoro_Surakarta.jpg?width=900',
-        secondaryImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pasar_Gede_6.jpg?width=900',
+        image: `${soloBase}/solo-pasar-gede.jpg`,
+        secondaryImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pasar_Gede_Harjonagoro_Surakarta.jpg?width=900',
         fallbackImage: createHeritageIllustrationDataUri('Pasar Gede & Tugu Jam', 'pasargede'),
-        imageCaption: 'Foto: Fasad Bersejarah Pasar Gede Harjonagoro Surakarta (Wikimedia Commons, CC BY-SA)',
+        imageCaption: 'Foto: Kawasan Pasar Gede Harjonagoro Surakarta (Koleksi Wisata Solo / IOMU)',
         googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=Pasar+Gede+Harjonagoro+Tugu+Jam+Solo',
         narrativeTitle: { en: 'Thomas Karsten’s 1930 Landmark of Flavors & Acculturation', id: 'Karya Thomas Karsten Tahun 1930 yang Penuh Cita Rasa' },
         narrativeStory: {
@@ -825,6 +832,7 @@
       {
         id: 'dest-triwindu',
         name: 'Pasar Antik Triwindu & Koridor Ngarsopuro',
+        shortName: 'Pasar Triwindu',
         category: { en: 'Antique Curios & Night Promenade', id: 'Pasar Barang Antik & Koridor Seni' },
         locationNote: 'Jl. Diponegoro, Keprabon, Banjarsari, Surakarta',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pasar_Triwindu_1.jpg?width=900',
@@ -843,6 +851,7 @@
       {
         id: 'dest-danar-hadi',
         name: 'Museum Batik Danar Hadi (Ndalem Wuryaningratan)',
+        shortName: 'Museum Danar Hadi',
         category: { en: 'Textile Museum & Heritage Complex', id: 'Museum Tekstil & Ndalem Bersejarah' },
         locationNote: 'Jl. Slamet Riyadi No. 261, Laweyan, Surakarta',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Museum_Batik_Danar_Hadi.jpg?width=900',
@@ -860,26 +869,126 @@
       },
       {
         id: 'dest-tjolomadoe',
-        name: 'De Tjolomadoe & Lokananta Bloc',
-        category: { en: 'Industrial Heritage & Music Legacy', id: 'Pusaka Industri & Sejarah Musik' },
-        locationNote: 'Colomadu & Kerten, Kawasan Solo Raya',
+        name: 'De Tjolomadoe Heritage Sugar Mill',
+        shortName: 'De Tjolomadoe',
+        category: { en: 'Industrial Heritage Museum', id: 'Museum Pusaka Industri' },
+        locationNote: 'Colomadu, ~10 mins from Hotel Alila Solo',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pabrik_Gula_Colomadu.jpg?width=900',
-        secondaryImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Museum_Lokananta.jpg?width=900',
-        fallbackImage: createHeritageIllustrationDataUri('De Tjolomadoe & Lokananta', 'tjolomadoe'),
+        secondaryImage: `${soloBase}/solo-lokananta.jpg`,
+        fallbackImage: createHeritageIllustrationDataUri('De Tjolomadoe', 'tjolomadoe'),
         imageCaption: 'Foto: Arsitektur Heritage De Tjolomadoe / Eks PG Colomadu (Wikimedia Commons, CC BY-SA)',
-        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=De+Tjolomadoe+dan+Lokananta+Bloc+Solo',
-        narrativeTitle: { en: 'Revitalized 1861 Sugar Mill & Indonesia’s First Recording Studio', id: 'Revitalisasi Pabrik Gula 1861 & Studio Musik Pertama Indonesia' },
+        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=De+Tjolomadoe+Karanganyar+Solo',
+        narrativeTitle: { en: 'Revitalized 1861 Sugar Mill Near Hotel Alila Solo', id: 'Revitalisasi Pabrik Gula Bersejarah 1861 Dekat Alila Solo' },
         narrativeStory: {
-          en: 'On Solo’s western edge near Hotel Alila Solo, the historic 1861 Colomadu sugar mill built by Mangkunegara IV has been transformed into De Tjolomadoe, preserving colossal German industrial machinery in a museum-grade hall. Nearby, Lokananta — Indonesia’s pioneering 1956 national vinyl recording studio — thrives anew as a creative hub.',
-          id: 'Di sisi barat Solo tak jauh dari Hotel Alila Solo, bekas Pabrik Gula Colomadu yang didirikan Mangkunegara IV pada tahun 1861 direvitalisasi menjadi De Tjolomadoe dengan mesin-mesin raksasa bersejarah yang terawat artistik. Tak jauh dari sana, Lokananta — studio rekaman piringan hitam pertama milik negara yang lahir pada 1956 — kini hidup kembali sebagai ruang kreatif musik dan budaya.',
+          en: 'Standing on Solo’s western edge minutes from Hotel Alila Solo, the historic 1861 Colomadu sugar mill built by Mangkunegara IV has been transformed into De Tjolomadoe, preserving colossal German industrial machinery in a museum-grade exhibition hall.',
+          id: 'Terletak di sisi barat Solo tak jauh dari Hotel Alila Solo, bekas Pabrik Gula Colomadu yang didirikan Mangkunegara IV pada tahun 1861 direvitalisasi menjadi De Tjolomadoe dengan mesin-mesin raksasa bersejarah yang terawat artistik.',
         },
         culturalTip: { en: 'Only ~10 minutes from Hotel Alila Solo, making it effortless to visit between conference sessions.', id: 'Sangat dekat dari kawasan Hotel Alila Solo (±10 menit berkendara), ideal untuk kunjungan singkat antar-sesi.' },
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=De+Tjolomadoe+Karanganyar',
+      },
+      {
+        id: 'dest-gotikswan',
+        name: 'Galeri Batik Go Tik Swan (Hardjonagoro)',
+        shortName: 'Batik Go Tik Swan',
+        category: { en: 'Maestro Batik Indonesia', id: 'Maestro Batik Indonesia' },
+        locationNote: 'Kratonan, Serengan, Surakarta',
+        image: `${soloBase}/solo-batik-gotikswan.jpg`,
+        fallbackImage: createHeritageIllustrationDataUri('Batik Go Tik Swan', 'batik'),
+        imageCaption: 'Foto: Karya Wastra Batik Go Tik Swan Surakarta (Koleksi IOMU / Alila Solo)',
+        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=Batik+Go+Tik+Swan+Hardjonagoro+Solo',
+        narrativeTitle: { en: 'Where Javanese Court Philosophy Met Vibrant Batik Indonesia', id: 'Perpaduan Filosofi Keraton Jawa & Warna Batik Indonesia' },
+        narrativeStory: {
+          en: 'Honoring the legacy of maestro Panembahan Hardjonagoro (Go Tik Swan), this heritage batik atelier showcases timeless hand-drawn motifs uniting classical Surakarta patterns with rich Nusantara coastal palettes.',
+          id: 'Mengabadikan karya maestro Panembahan Hardjonagoro (Go Tik Swan), galeri batik legendaris ini menampilkan batik tulis berkelas yang menyatukan motif klasik Surakarta dengan kekayaan warna pesisir Nusantara.',
+        },
+        culturalTip: { en: 'Discover collector-grade batik textiles and learn the philosophical stories behind traditional sogan hues.', id: 'Amati koleksi batik tulis klasik dan kisah filosofi di balik warna sogan khas Surakarta.' },
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Batik+Hardjonagoro+Go+Tik+Swan+Solo',
+      },
+      {
+        id: 'dest-lokananta',
+        name: 'Lokananta Bloc — Indonesia’s First Recording Studio',
+        shortName: 'Lokananta Bloc',
+        category: { en: 'Music History & Creative Hub', id: 'Sejarah Musik & Ruang Kreatif' },
+        locationNote: 'Jl. Ahmad Yani No. 379A, Kerten (~6 mins from Alila Solo)',
+        image: `${soloBase}/solo-lokananta.jpg`,
+        fallbackImage: createHeritageIllustrationDataUri('Lokananta Solo', 'museum'),
+        imageCaption: 'Foto: Gedung Bersejarah Lokananta Bloc Surakarta (Koleksi IOMU / Alila Solo)',
+        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=Lokananta+Bloc+Solo',
+        narrativeTitle: { en: 'Preserving Indonesian Musical Archives Since 1956', id: 'Menjaga Arsip Musik & Piringan Hitam Nusantara Sejak 1956' },
+        narrativeStory: {
+          en: 'Founded in 1956 as Indonesia’s pioneering national record label and pressing studio, Lokananta now flourishes as Lokananta Bloc — housing an interactive vinyl museum, heritage recording rooms, live music amphitheater, and artisan cafés.',
+          id: 'Berdiri pada 1956 sebagai studio rekaman dan pabrik piringan hitam pertama milik negara, Lokananta kini bertransformasi menjadi Lokananta Bloc yang memadukan museum arsip musik, panggung seni, dan ruang kuliner kreatif.',
+        },
+        culturalTip: { en: 'Just 6 minutes down Jalan Slamet Riyadi / Ahmad Yani from Hotel Alila Solo — wonderful for an evening visit.', id: 'Hanya ±6 menit dari Hotel Alila Solo, cocok dikunjungi pada sore atau malam hari.' },
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Lokananta+Bloc+Surakarta',
+      },
+      {
+        id: 'dest-museum-keris',
+        name: 'Museum Keris Nusantara Surakarta',
+        shortName: 'Museum Keris',
+        category: { en: 'UNESCO Intangible Heritage', id: 'Warisan Budaya UNESCO' },
+        locationNote: 'Jl. Bhayangkara No. 2, Sriwedari, Laweyan, Surakarta',
+        image: `${soloBase}/solo-museum-keris.jpg`,
+        fallbackImage: createHeritageIllustrationDataUri('Museum Keris Nusantara', 'museum'),
+        imageCaption: 'Foto: Museum Keris Nusantara Surakarta (Koleksi IOMU / Alila Solo)',
+        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=Museum+Keris+Nusantara+Solo',
+        narrativeTitle: { en: 'Craftsmanship, Metallurgy & Symbolism of the Indonesian Kris', id: 'Seni Tempa Logam & Filosofi Keris Nusantara' },
+        narrativeStory: {
+          en: 'Housing over 400 historic kris blades, traditional smithing diorama tools, and royal court manuscripts, Museum Keris Nusantara celebrates the UNESCO-recognized heritage of Indonesian kris craftsmanship right beside Taman Sriwedari.',
+          id: 'Menyimpan ratusan bilah keris bersejarah, diorama besalen pandai besi tradisional, dan naskah pustaka budaya, Museum Keris Nusantara di kawasan Sriwedari merawat warisan adiluhung yang diakui UNESCO.',
+        },
+        culturalTip: { en: 'Conveniently situated in central Solo along the Sriwedari cultural corridor.', id: 'Berada strategis di koridor budaya Sriwedari pusat kota Surakarta.' },
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Museum+Keris+Nusantara+Surakarta',
+      },
+      {
+        id: 'dest-rumah-atsiri',
+        name: 'Rumah Atsiri Indonesia (Tawangmangu)',
+        shortName: 'Rumah Atsiri',
+        category: { en: 'Botanical Heritage & Wellness', id: 'Eduwisata Aromatik & Kebugaran' },
+        locationNote: 'Plumbon, Tawangmangu (~50 mins scenic drive)',
+        image: `${soloBase}/solo-rumah-atsiri.jpg`,
+        fallbackImage: createHeritageIllustrationDataUri('Rumah Atsiri Indonesia', 'pendopo'),
+        imageCaption: 'Foto: Taman Aromatik Rumah Atsiri Indonesia (Koleksi IOMU / Alila Solo)',
+        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=Rumah+Atsiri+Indonesia+Tawangmangu',
+        narrativeTitle: { en: 'Revitalized 1963 Essential-Oil Sanctuary in the Mount Lawu Foothills', id: 'Revitalisasi Kompleks Minyak Atsiri 1963 di Kaki Gunung Lawu' },
+        narrativeStory: {
+          en: 'Originally established in 1963 as an Indonesian-Bulgarian citronella research facility, Rumah Atsiri blends museum galleries, botanical gardens with over 80 aromatic plant species, and tranquil wellness dining overlooking Mount Lawu.',
+          id: 'Berawal dari fasilitas riset minyak sereh wangi sejak 1963, Rumah Atsiri Indonesia menghadirkan museum interaktif, kebun botani puluhan tanaman aromatik, dan sajian kuliner berlatar sejuknya lereng Gunung Lawu.',
+        },
+        culturalTip: { en: 'A refreshing half-day highland excursion to the slopes of Mount Lawu after conference hours.', id: 'Pilihan wisata alam sejuk setengah hari menuju kawasan Tawangmangu di kaki Gunung Lawu.' },
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rumah+Atsiri+Indonesia',
+      },
+      {
+        id: 'dest-taman-rejosari',
+        name: 'Taman Sehat Rejosari Wellness Park',
+        shortName: 'Taman Rejosari',
+        category: { en: 'Community Health & Herbal Garden', id: 'Taman Kebugaran & Tanaman Obat' },
+        locationNote: 'Delanggu / Solo Raya Wellness Corridor',
+        image: `${soloBase}/solo-taman-rejosari.jpg`,
+        fallbackImage: createHeritageIllustrationDataUri('Taman Sehat Rejosari', 'pendopo'),
+        imageCaption: 'Foto: Taman Sehat Rejosari Solo Raya (Koleksi IOMU / Alila Solo)',
+        googlePhotosUrl: 'https://www.google.com/search?tbm=isch&q=Taman+Sehat+Rejosari+Solo',
+        narrativeTitle: { en: 'Green Open Sanctuary Celebrating Javanese Herbal Traditions', id: 'Ruang Terbuka Hijau & Warisan Jamu Tradisional Jawa' },
+        narrativeStory: {
+          en: 'A serene botanical and community wellness retreat featuring open-air Javanese pavilions, medicinal herb beds, and educational workshops rooted in holistic Javanese health and relaxation.',
+          id: 'Kawasan wisata kebugaran dan edukasi tanaman obat keluarga dengan pendopo asri serta nuansa alam pedesaan Jawa yang menenangkan.',
+        },
+        culturalTip: { en: 'Great morning stop for delegates interested in preventive community health and botanical gardens.', id: 'Cocok dikunjungi pagi hari bagi peserta yang tertarik pada tanaman herbal dan kebugaran alami.' },
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Taman+Sehat+Rejosari',
       },
     ],
     mainHotel: {
       id: 'alila-solo',
       name: 'Hotel Alila Solo',
+      image: `${hotelBase}/alila-exterior.jpg`,
+      photos: [
+        { src: `${hotelBase}/alila-exterior.jpg`, label: 'Tower Exterior' },
+        { src: `${hotelBase}/alila-ballroom.jpg`, label: 'Grand Ballroom' },
+        { src: `${hotelBase}/alila-pool.jpg`, label: 'Largo Pool & Terrace' },
+        { src: `${hotelBase}/alila-room.jpg`, label: 'Deluxe King Room' },
+        { src: `${hotelBase}/alila-evening.jpg`, label: 'Evening View' },
+        { src: `${hotelBase}/alila-skylounge.jpg`, label: 'Agra Sky Lounge' },
+      ],
       tier: { en: 'Official Conference Venue & Main Hotel · 5-Star Luxury', id: 'Venue Resmi Konferensi & Hotel Utama · Bintang 5' },
       distanceFromAlila: { en: 'Official IOMU 2027 Venue · Jl. Slamet Riyadi Corridor', id: 'Lokasi Resmi IOMU 2027 · Koridor Jl. Slamet Riyadi' },
       address: 'Jl. Slamet Riyadi No. 562, Jajar, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57144',
@@ -908,12 +1017,12 @@
       cameraLookAt: [-8.5, 4.2, -236],
     },
     alternativeHotels: [
-      { id: 'hotel-royal-heritage', name: 'The Royal Surakarta Heritage — Handwritten Collection', tier: { en: '5-Star Heritage Luxury', id: 'Hotel Pusaka Bintang 5' }, distanceFromAlila: { en: '~15 mins east of Hotel Alila Solo (Gladag / Keraton area)', id: '±15 menit ke arah timur Hotel Alila Solo (Kawasan Gladag / Keraton)' }, address: 'Jl. Slamet Riyadi No. 6, Kp. Baru, Pasar Kliwon, Surakarta', summary: { en: 'Elegant Javanese-styled heritage hotel steps away from Gapura Gladag, Keraton Surakarta, and Pasar Gede.', id: 'Hotel bernuansa pusaka Jawa elegan tepat di dekat Gapura Gladag, Keraton Surakarta, dan Pasar Gede.' }, highlights: { en: ['Classic Javanese batik interiors', 'Walking distance to royal landmarks'], id: ['Interior batik klasik Jawa', 'Akses jalan kaki ke kawasan Keraton'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Royal+Surakarta+Heritage' },
-      { id: 'hotel-solia-zigna', name: 'SOLIA Zigna Kampung Batik Laweyan', tier: { en: '4-Star Boutique Heritage', id: 'Hotel Butik Bintang 4' }, distanceFromAlila: { en: '~5 mins drive from Hotel Alila Solo (Laweyan Quarter)', id: '±5 menit berkendara dari Hotel Alila Solo (Kawasan Laweyan)' }, address: 'Jl. Dr. Rajiman No. 525, Laweyan, Surakarta', summary: { en: 'Contemporary boutique hotel celebrating Laweyan batik craftsmanship with vibrant cultural touches and rooftop pool.', id: 'Hotel butik kontemporer bernuansa kerajinan batik Laweyan lengkap dengan kolam renang rooftop.' }, highlights: { en: ['Adjacent to Kampung Batik Laweyan', 'Easy 5-min transfer to venue'], id: ['Bersebelahan dengan Kampung Batik Laweyan', 'Hanya ±5 menit ke venue utama'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Solia+Zigna+Kampung+Batik+Solo' },
-      { id: 'hotel-harris-solo', name: 'HARRIS Hotel & Conventions Solo', tier: { en: '4-Star Business & Convention', id: 'Hotel Bisnis Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Slamet Riyadi No. 464, Purwosari, Laweyan, Surakarta', summary: { en: 'Modern business hotel positioned directly along Slamet Riyadi Boulevard near Purwosari Station.', id: 'Hotel bisnis modern tepat di tepi Jl. Slamet Riyadi dekat Stasiun Purwosari dan Hotel Alila Solo.' }, highlights: { en: ['4 minutes to Hotel Alila Solo', 'Spacious business rooms & lounges'], id: ['±4 menit menuju Hotel Alila Solo', 'Kamar bisnis lapang dan nyaman'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=HARRIS+Hotel+Solo' },
-      { id: 'hotel-swiss-belinn', name: 'Swiss-Belinn Saripetojo Solo', tier: { en: '4-Star Modern City Hotel', id: 'Hotel Kota Modern Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Brigjen Slamet Riyadi No. 437, Sondakan, Laweyan, Surakarta', summary: { en: 'Contemporary accommodation standing on a historic Solo landmark site with convenient rail and venue access.', id: 'Akomodasi kontemporer di lokasi bersejarah Solo dengan akses cepat ke Stasiun Purwosari dan Hotel Alila.' }, highlights: { en: ['Minutes from Purwosari Station', 'Comfortable business amenities'], id: ['Dekat Stasiun Purwosari', 'Fasilitas bisnis lengkap'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Swiss-Belinn+Saripetojo+Solo' },
-      { id: 'hotel-novotel-solo', name: 'Novotel Solo', tier: { en: '4-Star International Business Hotel', id: 'Hotel Bisnis Internasional Bintang 4' }, distanceFromAlila: { en: '~10 mins east of Hotel Alila Solo (Timuran)', id: '±10 menit ke arah timur Hotel Alila Solo (Timuran)' }, address: 'Jl. Slamet Riyadi No. 272, Timuran, Banjarsari, Surakarta', summary: { en: 'Established international-standard hotel featuring tropical garden courtyards near Mangkunegaran and Ngarsopuro.', id: 'Hotel standar internasional dengan taman tropis yang asri di dekat Pura Mangkunegaran dan koridor Ngarsopuro.' }, highlights: { en: ['Central Solo location', 'Tropical courtyard pool & fitness'], id: ['Lokasi strategis pusat kota', 'Kolam taman tropis & pusat kebugaran'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Novotel+Solo' },
-      { id: 'hotel-swiss-belhotel', name: 'Swiss-Belhotel Solo', tier: { en: '4-Star Upscale City Hotel', id: 'Hotel Kota Bintang 4' }, distanceFromAlila: { en: '~12 mins northeast of Hotel Alila Solo (Gilingan)', id: '±12 menit ke arah timur laut Hotel Alila Solo (Gilingan)' }, address: 'Jl. Ahmad Yani No. 45, Gilingan, Banjarsari, Surakarta', summary: { en: 'Modern upscale hotel located close to Solo Balapan Railway Station and Masjid Raya Sheikh Zayed.', id: 'Hotel modern berkelas dekat Stasiun Solo Balapan dan Masjid Raya Sheikh Zayed.' }, highlights: { en: ['Near Solo Balapan Station', 'Easy toll-road & airport access'], id: ['Dekat Stasiun Solo Balapan', 'Akses mudah ke jalan tol & bandara'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Swiss-Belhotel+Solo' },
+      { id: 'hotel-royal-heritage', name: 'The Royal Surakarta Heritage — Handwritten Collection', image: `${hotelBase}/hotel-royal-heritage.jpg`, tier: { en: '5-Star Heritage Luxury', id: 'Hotel Pusaka Bintang 5' }, distanceFromAlila: { en: '~15 mins east of Hotel Alila Solo (Gladag / Keraton area)', id: '±15 menit ke arah timur Hotel Alila Solo (Kawasan Gladag / Keraton)' }, address: 'Jl. Slamet Riyadi No. 6, Kp. Baru, Pasar Kliwon, Surakarta', summary: { en: 'Elegant Javanese-styled heritage hotel steps away from Gapura Gladag, Keraton Surakarta, and Pasar Gede.', id: 'Hotel bernuansa pusaka Jawa elegan tepat di dekat Gapura Gladag, Keraton Surakarta, dan Pasar Gede.' }, highlights: { en: ['Classic Javanese batik interiors', 'Walking distance to royal landmarks'], id: ['Interior batik klasik Jawa', 'Akses jalan kaki ke kawasan Keraton'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=The+Royal+Surakarta+Heritage' },
+      { id: 'hotel-solia-zigna', name: 'SOLIA Zigna Kampung Batik Laweyan', image: `${hotelBase}/hotel-solia-zigna.jpg`, tier: { en: '4-Star Boutique Heritage', id: 'Hotel Butik Bintang 4' }, distanceFromAlila: { en: '~5 mins drive from Hotel Alila Solo (Laweyan Quarter)', id: '±5 menit berkendara dari Hotel Alila Solo (Kawasan Laweyan)' }, address: 'Jl. Dr. Rajiman No. 525, Laweyan, Surakarta', summary: { en: 'Contemporary boutique hotel celebrating Laweyan batik craftsmanship with vibrant cultural touches and rooftop pool.', id: 'Hotel butik kontemporer bernuansa kerajinan batik Laweyan lengkap dengan kolam renang rooftop.' }, highlights: { en: ['Adjacent to Kampung Batik Laweyan', 'Easy 5-min transfer to venue'], id: ['Bersebelahan dengan Kampung Batik Laweyan', 'Hanya ±5 menit ke venue utama'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Solia+Zigna+Kampung+Batik+Solo' },
+      { id: 'hotel-harris-solo', name: 'HARRIS Hotel & Conventions Solo', image: `${hotelBase}/hotel-harris-solo.jpg`, tier: { en: '4-Star Business & Convention', id: 'Hotel Bisnis Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Slamet Riyadi No. 464, Purwosari, Laweyan, Surakarta', summary: { en: 'Modern business hotel positioned directly along Slamet Riyadi Boulevard near Purwosari Station.', id: 'Hotel bisnis modern tepat di tepi Jl. Slamet Riyadi dekat Stasiun Purwosari dan Hotel Alila Solo.' }, highlights: { en: ['4 minutes to Hotel Alila Solo', 'Spacious business rooms & lounges'], id: ['±4 menit menuju Hotel Alila Solo', 'Kamar bisnis lapang dan nyaman'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=HARRIS+Hotel+Solo' },
+      { id: 'hotel-swiss-belinn', name: 'Swiss-Belinn Saripetojo Solo', image: `${hotelBase}/hotel-swiss-belinn.jpg`, tier: { en: '4-Star Modern City Hotel', id: 'Hotel Kota Modern Bintang 4' }, distanceFromAlila: { en: '~4 mins east of Hotel Alila Solo (Purwosari)', id: '±4 menit ke arah timur Hotel Alila Solo (Purwosari)' }, address: 'Jl. Brigjen Slamet Riyadi No. 437, Sondakan, Laweyan, Surakarta', summary: { en: 'Contemporary accommodation standing on a historic Solo landmark site with convenient rail and venue access.', id: 'Akomodasi kontemporer di lokasi bersejarah Solo dengan akses cepat ke Stasiun Purwosari dan Hotel Alila.' }, highlights: { en: ['Minutes from Purwosari Station', 'Comfortable business amenities'], id: ['Dekat Stasiun Purwosari', 'Fasilitas bisnis lengkap'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Swiss-Belinn+Saripetojo+Solo' },
+      { id: 'hotel-novotel-solo', name: 'Novotel Solo', image: `${hotelBase}/hotel-novotel-solo.jpg`, tier: { en: '4-Star International Business Hotel', id: 'Hotel Bisnis Internasional Bintang 4' }, distanceFromAlila: { en: '~10 mins east of Hotel Alila Solo (Timuran)', id: '±10 menit ke arah timur Hotel Alila Solo (Timuran)' }, address: 'Jl. Slamet Riyadi No. 272, Timuran, Banjarsari, Surakarta', summary: { en: 'Established international-standard hotel featuring tropical garden courtyards near Mangkunegaran and Ngarsopuro.', id: 'Hotel standar internasional dengan taman tropis yang asri di dekat Pura Mangkunegaran dan koridor Ngarsopuro.' }, highlights: { en: ['Central Solo location', 'Tropical courtyard pool & fitness'], id: ['Lokasi strategis pusat kota', 'Kolam taman tropis & pusat kebugaran'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Novotel+Solo' },
+      { id: 'hotel-swiss-belhotel', name: 'Swiss-Belhotel Solo', image: `${hotelBase}/hotel-swiss-belhotel.jpg`, tier: { en: '4-Star Upscale City Hotel', id: 'Hotel Kota Bintang 4' }, distanceFromAlila: { en: '~12 mins northeast of Hotel Alila Solo (Gilingan)', id: '±12 menit ke arah timur laut Hotel Alila Solo (Gilingan)' }, address: 'Jl. Ahmad Yani No. 45, Gilingan, Banjarsari, Surakarta', summary: { en: 'Modern upscale hotel located close to Solo Balapan Railway Station and Masjid Raya Sheikh Zayed.', id: 'Hotel modern berkelas dekat Stasiun Solo Balapan dan Masjid Raya Sheikh Zayed.' }, highlights: { en: ['Near Solo Balapan Station', 'Easy toll-road & airport access'], id: ['Dekat Stasiun Solo Balapan', 'Akses mudah ke jalan tol & bandara'] }, bookingStatus: { en: 'Nearby alternative · Independent booking', id: 'Alternatif sekitar · Pemesanan mandiri' }, mapUrl: 'https://www.google.com/maps/search/?api=1&query=Swiss-Belhotel+Solo' },
     ],
     conferencePillars: [
       { badge: { en: '19th Edition', id: 'Edisi ke-19' }, title: { en: 'About IOMU 2027', id: 'Tentang IOMU 2027' }, description: { en: 'Indonesian Occupational Medicine Updates (IOMU) is an annual scientific conference and workshop platform dedicated to advancing occupational health practice and evidence-based clinical standards.', id: 'Indonesian Occupational Medicine Updates (IOMU) adalah konferensi ilmiah dan workshop tahunan untuk memajukan praktik kesehatan kerja serta standar klinis berbasis bukti.' } },
@@ -1947,6 +2056,11 @@
 
   function navigateToChapter(id) {
     closeDetailDrawer();
+    const ch = EVENT_DATA.chapters.find((c) => c.id === id);
+    if (ch) {
+      state.activeChapterIndex = ch.index;
+      updateHUD();
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -2064,7 +2178,12 @@
     } else if (kind === 'hotel') {
       badge = L(data.tier);
       title = data.name;
+      const thumbStrip = Array.isArray(data.photos) && data.photos.length
+        ? `<div class="grid grid-cols-3 gap-2 pt-1">${data.photos.slice(1, 4).map((p) => `<figure class="overflow-hidden rounded-xl border border-kawung-gold/45 bg-keraton"><img src="${p.src}" alt="${p.label}" loading="lazy" class="h-20 w-full object-cover" /><figcaption class="bg-ivory/95 px-1.5 py-1 text-center text-[10px] font-semibold text-keraton">${p.label}</figcaption></figure>`).join('')}</div>`
+        : '';
       bodyHtml = `
+        ${data.image ? `<div class="overflow-hidden rounded-2xl border-2 border-kawung-gold/60 bg-keraton"><img src="${data.image}" alt="${data.name}" loading="lazy" class="h-44 sm:h-52 w-full object-cover" /></div>` : ''}
+        ${thumbStrip}
         <div class="rounded-2xl border border-kawung-gold/50 bg-keraton/95 backdrop-blur-sm iomu-kawung-accent p-4 text-ivory"><p class="font-display text-xs font-bold uppercase tracking-wider text-light-gold">${L(data.distanceFromAlila)}</p><p class="mt-2 text-xs leading-relaxed text-ivory/90">${data.address}</p></div>
         <p class="leading-relaxed text-keraton">${L(data.summary)}</p>
         <div class="rounded-2xl border border-kawung-gold/45 bg-white/85 p-4"><p class="font-display text-xs font-bold uppercase tracking-wider text-dark-gold">${t('highlightsTitle')}</p><ul class="mt-2 space-y-1.5 text-xs text-emerald list-disc list-inside">${L(data.highlights).map((h) => `<li>${h}</li>`).join('')}</ul><p class="mt-3 border-t border-kawung-gold/30 pt-2 text-[11px] font-semibold text-dark-gold">${L(data.bookingStatus)}</p></div>
@@ -2133,6 +2252,16 @@
         ribbonEl.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
       }
     });
+
+    const mobileDrawer = document.getElementById('iomu-mobile-menu-drawer');
+    if (mobileDrawer) {
+      mobileDrawer.querySelectorAll('[data-scroll-target]').forEach((btn) => {
+        const active = btn.getAttribute('data-scroll-target') === ch.id;
+        btn.className = active
+          ? 'rounded-xl border px-3 py-2 text-left text-xs font-semibold transition border-ivory bg-kawung-gold text-keraton'
+          : 'rounded-xl border px-3 py-2 text-left text-xs font-semibold transition border-kawung-gold/35 bg-emerald/45 text-ivory hover:border-kawung-gold';
+      });
+    }
   }
 
   // ===================================================================
@@ -2790,17 +2919,17 @@
   // SCENE 07 — HANGING POLAROID IMAGE CAROUSEL (EXPLORE SOLO)
   // ===================================================================
   const POLAROID_CSS = `
-.pl-root{position:relative;width:100%;height:clamp(470px,68vh,620px);overflow:hidden;background:radial-gradient(circle at 50% 20%,#FAF3E6 0%,#F4E9D7 65%,#EADAC0 100%);color:#14302B;user-select:none;-webkit-user-select:none;touch-action:pan-y;outline:none;cursor:grab;border-radius:1.5rem}
+.pl-root{position:relative;width:100%;height:clamp(510px,70vh,640px);overflow:hidden;background:radial-gradient(circle at 50% 20%,#FAF3E6 0%,#F4E9D7 65%,#EADAC0 100%);color:#14302B;user-select:none;-webkit-user-select:none;touch-action:pan-y;outline:none;cursor:grab;border-radius:1.5rem}
 .pl-root[data-drag='1']{cursor:grabbing}
 .pl-root:focus-visible{box-shadow:inset 0 0 0 2px #8A662C}
 .pl-string{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.pl-card{position:absolute;left:0;top:0;width:var(--pl-cw,240px);transform-origin:50% 0;will-change:transform;cursor:pointer}
+.pl-card{position:absolute;left:0;top:0;width:var(--pl-cw,230px);transform-origin:50% 0;will-change:transform;cursor:pointer}
 .pl-print{margin-top:10px;background:#fbfaf7;padding:10px 10px 0;border:1px solid rgba(198,156,84,.45);border-radius:4px;box-shadow:0 2px 4px rgba(20,48,43,.14),0 18px 30px -16px rgba(20,48,43,.42);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease}
 .pl-card[data-on='0'] .pl-print{transform:scale(.9);filter:saturate(.72) brightness(.95)}
 .pl-card[data-on='1'] .pl-print{box-shadow:0 4px 10px rgba(20,48,43,.18),0 24px 40px -14px rgba(20,48,43,.45)}
 .pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#14302B;border-radius:2px}
 .pl-shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}
-.pl-note{height:44px;display:flex;align-items:center;justify-content:center;padding:0 6px;font:italic 600 13px/1.15 ui-serif,Georgia,'Times New Roman',serif;color:#14302B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-note{height:48px;display:flex;align-items:center;justify-content:center;padding:4px 8px;text-align:center;font:italic 600 12.5px/1.18 ui-serif,Georgia,'Times New Roman',serif;color:#14302B;overflow:hidden}
 .pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#b88940,#ddbe82 45%,#9a6e2b);box-shadow:0 2px 4px rgba(0,0,0,.28)}
 .pl-peg::after{content:'';position:absolute;left:4px;top:8px;width:2px;height:7px;background:rgba(20,48,43,.5);border-radius:1px}
 .pl-bar{position:absolute;left:clamp(14px,3vw,36px);right:clamp(14px,3vw,36px);bottom:clamp(14px,2.8vh,28px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:default;background:rgba(255,252,246,.88);border:1px solid rgba(198,156,84,.55);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px);box-shadow:0 10px 25px -12px rgba(20,48,43,.25)}
@@ -2875,7 +3004,7 @@
     let visible = true;
     let raf = 0;
     let prevTime = performance.now();
-    const sag = 42;
+    const sag = 32;
 
     function syncActiveUI(idx) {
       active = idx;
@@ -2905,7 +3034,7 @@
       if (!r.width || !r.height) return;
       rw = r.width;
       rh = r.height;
-      cw = Math.round(Math.max(150, Math.min(255, rw * 0.42, rh * 0.44)));
+      cw = Math.round(Math.max(145, Math.min(235, rw * 0.4, rh * 0.36)));
       spacing = cw * 1.1;
       root.style.setProperty('--pl-cw', `${cw}px`);
       sim.target = active * spacing;
@@ -2934,7 +3063,7 @@
       if (!visible || !root.isConnected) return;
       const dt = Math.min(0.033, Math.max(0.001, (now - prevTime) / 1000));
       prevTime = now;
-      const y0 = Math.max(24, rh * 0.11);
+      const y0 = Math.max(20, rh * 0.08);
       const gain = state.prefersReducedMotion ? 0 : 1;
 
       let lineVel = 0;
@@ -4200,14 +4329,6 @@
                   </div>
                 </aside>
               </div>
-
-              <!-- Compact Interactive Solo 3D Landmarks Strip -->
-              <div class="mt-8 border-t border-kawung-gold/35 pt-3">
-                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('aboutLandmarksTitle')}</p>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  ${soloIntroLandmarks.map((lm) => `<button type="button" data-select-landmark="${lm.id}" class="inline-flex items-center gap-1.5 rounded-full border border-kawung-gold/65 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-keraton shadow-sm transition hover:border-keraton hover:bg-kawung-gold">📍 ${lm.name}</button>`).join('')}
-                </div>
-              </div>
             </div>
           </section>
 
@@ -4294,14 +4415,6 @@
                   </div>
                 </aside>
               </div>
-
-              <!-- Compact Interactive 3D Plaza Pavilions -->
-              <div class="mt-8 border-t border-kawung-gold/35 pt-3">
-                <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-dark-gold">${t('wsPavilionSectionTitle')}</p>
-                <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  ${EVENT_DATA.pavilions.map((pav) => `<button type="button" data-select-pavilion="${pav.id}" class="rounded-2xl border border-kawung-gold/60 bg-white/80 p-4 text-left text-keraton shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-keraton hover:bg-white/95"><span class="text-[10px] font-bold uppercase tracking-wider text-dark-gold">${t('wsPavilionHint')}</span><h3 class="mt-1 font-display text-xs font-extrabold text-keraton">${L(pav.shortTitle)}</h3><p class="mt-1 text-[11px] leading-relaxed text-emerald">${L(pav.summary)}</p></button>`).join('')}
-                </div>
-              </div>
             </div>
           </section>
 
@@ -4381,7 +4494,7 @@ ${arcRowHtml('sem')}
                         <div class="pl-shot">
                           <img src="${dest.image}" alt="${dest.name}" loading="lazy" draggable="false" data-fallback="${dest.fallbackImage || ''}" onerror="if(this.dataset.fallback && this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" />
                         </div>
-                        <div class="pl-note">${dest.name}</div>
+                        <div class="pl-note">${dest.shortName || dest.name}</div>
                       </div>
                       <div class="pl-peg"></div>
                     </div>`
@@ -4424,20 +4537,37 @@ ${arcRowHtml('sem')}
 
               <article class="rounded-3xl border-2 border-kawung-gold bg-keraton/95 p-6 text-ivory shadow-gold backdrop-blur-md iomu-kawung-accent sm:p-8">
                 <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-                  <div class="space-y-3 lg:col-span-7">
+                  <div class="space-y-4 lg:col-span-6">
                     <span class="inline-block rounded-full border border-kawung-gold bg-emerald px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-light-gold">${L(EVENT_DATA.mainHotel.tier)}</span>
                     <h3 class="font-display text-2xl font-extrabold text-ivory sm:text-3xl">${EVENT_DATA.mainHotel.name}</h3>
                     <p class="text-xs font-semibold text-kawung-gold">${EVENT_DATA.mainHotel.address}</p>
                     <p class="text-sm leading-relaxed text-ivory/90">${L(EVENT_DATA.mainHotel.summary)}</p>
-                    <div class="flex flex-wrap gap-3 pt-2">
+                    <div class="rounded-2xl border border-kawung-gold/45 bg-emerald/60 p-4 backdrop-blur-sm">
+                      <p class="font-display text-[11px] font-bold uppercase tracking-wider text-light-gold">${t('highlightsTitle')}</p>
+                      <ul class="mt-2 space-y-1.5 text-xs text-ivory/90 list-disc list-inside">${L(EVENT_DATA.mainHotel.highlights).map((h) => `<li>${h}</li>`).join('')}</ul>
+                      <p class="mt-3 border-t border-kawung-gold/30 pt-2.5 text-[11px] font-semibold text-kawung-gold">${L(EVENT_DATA.mainHotel.bookingStatus)}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-1">
                       <button type="button" data-select-hotel="alila-solo" class="rounded-full bg-kawung-gold px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-keraton hover:bg-light-gold">${t('inspectDetails')}</button>
                       <a href="${EVENT_DATA.mainHotel.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-kawung-gold/70 px-5 py-2 text-xs font-semibold text-ivory hover:bg-emerald">${t('viewGoogleMaps')} ↗</a>
                     </div>
                   </div>
-                  <div class="rounded-2xl border border-kawung-gold/45 bg-emerald/60 backdrop-blur-sm iomu-kawung-accent p-5 lg:col-span-5">
-                    <p class="font-display text-xs font-bold uppercase tracking-wider text-light-gold">${t('highlightsTitle')}</p>
-                    <ul class="mt-3 space-y-2 text-xs text-ivory/90 list-disc list-inside">${L(EVENT_DATA.mainHotel.highlights).map((h) => `<li>${h}</li>`).join('')}</ul>
-                    <p class="mt-4 border-t border-kawung-gold/30 pt-3 text-[11px] font-semibold text-kawung-gold">${L(EVENT_DATA.mainHotel.bookingStatus)}</p>
+                  <div class="space-y-3 lg:col-span-6">
+                    <div class="overflow-hidden rounded-2xl border-2 border-kawung-gold/70 bg-emerald shadow-md">
+                      <img src="${EVENT_DATA.mainHotel.image}" alt="Hotel Alila Solo Exterior" loading="lazy" class="h-56 w-full object-cover sm:h-64" />
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                      ${EVENT_DATA.mainHotel.photos
+                        .slice(1, 4)
+                        .map(
+                          (ph) => `
+                        <figure class="overflow-hidden rounded-xl border border-kawung-gold/55 bg-emerald/75">
+                          <img src="${ph.src}" alt="Hotel Alila Solo — ${ph.label}" loading="lazy" class="h-20 w-full object-cover sm:h-24" />
+                          <figcaption class="px-2 py-1 text-center text-[10px] font-semibold text-light-gold">${ph.label}</figcaption>
+                        </figure>`
+                        )
+                        .join('')}
+                    </div>
                   </div>
                 </div>
               </article>
@@ -4449,14 +4579,19 @@ ${arcRowHtml('sem')}
                   ${EVENT_DATA.alternativeHotels
                     .map(
                       (h) => `
-                    <article class="flex flex-col justify-between rounded-2xl border border-kawung-gold/55 bg-white/90 p-5 shadow-sm">
+                    <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-kawung-gold/55 bg-white/90 shadow-sm">
                       <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-dark-gold">${L(h.tier)}</span>
-                        <h4 class="mt-1 font-display text-sm font-extrabold text-keraton">${h.name}</h4>
-                        <p class="mt-1 text-[11px] font-semibold text-emerald">${L(h.distanceFromAlila)}</p>
-                        <p class="mt-2 text-xs leading-relaxed text-keraton/85">${L(h.summary)}</p>
+                        <div class="overflow-hidden border-b border-kawung-gold/30 bg-keraton">
+                          <img src="${h.image}" alt="${h.name}" loading="lazy" class="h-44 w-full object-cover transition duration-300 hover:scale-105" />
+                        </div>
+                        <div class="p-5 pb-3">
+                          <span class="text-[10px] font-bold uppercase tracking-wider text-dark-gold">${L(h.tier)}</span>
+                          <h4 class="mt-1 font-display text-sm font-extrabold text-keraton">${h.name}</h4>
+                          <p class="mt-1 text-[11px] font-semibold text-emerald">${L(h.distanceFromAlila)}</p>
+                          <p class="mt-2 text-xs leading-relaxed text-keraton/85">${L(h.summary)}</p>
+                        </div>
                       </div>
-                      <div class="mt-4 flex items-center justify-between gap-2 border-t border-kawung-gold/25 pt-3">
+                      <div class="flex items-center justify-between gap-2 border-t border-kawung-gold/25 px-5 py-3">
                         <button type="button" data-select-hotel="${h.id}" class="text-xs font-bold text-dark-gold hover:underline">${t('detailsBtn')}</button>
                         <a href="${h.mapUrl}" target="_blank" rel="noreferrer" class="rounded-full border border-keraton/25 px-3 py-1 text-[11px] font-semibold text-keraton hover:bg-ivory">${t('openMap')} ↗</a>
                       </div>
@@ -4887,6 +5022,25 @@ ${arcRowHtml('sem')}
     }
   }
 
+  function detectActiveChapterFromDOM() {
+    const pivot = (window.innerHeight || 800) * 0.36;
+    let chosen = EVENT_DATA.chapters[0];
+    let bestDist = Infinity;
+    for (let i = 0; i < EVENT_DATA.chapters.length; i += 1) {
+      const ch = EVENT_DATA.chapters[i];
+      const sec = document.getElementById(ch.id);
+      if (!sec) continue;
+      const r = sec.getBoundingClientRect();
+      if (r.top <= pivot && r.bottom >= pivot) return ch;
+      const dist = r.top > pivot ? r.top - pivot : pivot - r.bottom;
+      if (dist < bestDist) {
+        bestDist = dist;
+        chosen = ch;
+      }
+    }
+    return chosen;
+  }
+
   function setupScrollSync() {
     const main = document.getElementById('iomu-scroll-main');
     const footerBanner = document.getElementById('iomu-footer-banner');
@@ -4907,7 +5061,7 @@ ${arcRowHtml('sem')}
         scrub: true,
         onUpdate: (self) => {
           state.scrollProgress = self.progress;
-          const ch = EVENT_DATA.chapters.find((c) => self.progress >= c.progressStart && self.progress < c.progressEnd) || EVENT_DATA.chapters[EVENT_DATA.chapters.length - 1];
+          const ch = detectActiveChapterFromDOM();
           state.activeChapterIndex = ch.index;
           updateHUD();
         },
@@ -4937,11 +5091,17 @@ ${arcRowHtml('sem')}
       window.onscroll = () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         state.scrollProgress = Math.max(0, Math.min(1, window.scrollY / max));
-        const ch = EVENT_DATA.chapters.find((c) => state.scrollProgress >= c.progressStart && state.scrollProgress < c.progressEnd) || EVENT_DATA.chapters[EVENT_DATA.chapters.length - 1];
+        const ch = detectActiveChapterFromDOM();
         state.activeChapterIndex = ch.index;
         updateHUD();
         updateFooterSwipeOnScroll();
       };
+    }
+
+    const activeNow = detectActiveChapterFromDOM();
+    if (activeNow) {
+      state.activeChapterIndex = activeNow.index;
+      updateHUD();
     }
 
     window.removeEventListener('scroll', updateFooterSwipeOnScroll);

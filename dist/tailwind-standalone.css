@@ -536,4 +536,13 @@ img { height: auto; }
   .sm\:w-8 { width: 2rem; }
   .sm\:h-9 { height: 2.25rem; }
   .sm\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+  .sm\:h-24 { height: 6rem; }
+  .sm\:h-52 { height: 13rem; }
+}
+
+/* Hotel Gallery Utilities */
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pb-3 { padding-bottom: 0.75rem; }
+@media (min-width: 1024px) {
+  .lg\:col-span-6 { grid-column: span 6 / span 6; }
 }
