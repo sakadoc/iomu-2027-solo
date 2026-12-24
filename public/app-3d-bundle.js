@@ -179,7 +179,7 @@
       spScript: 'Distinguished Faculty',
       spTag: '04 / 08 · Speaker Exhibition Colonnade',
       spHeading: 'Speakers & Experts',
-      spDesc: 'Two dedicated speaker lineups: <strong>10 Confirmed Workshop Speakers</strong> and <strong>42 Symposium Speakers</strong>. Drag or swipe to explore, click a photo to view the full profile.',
+      spDesc: 'Two dedicated speaker lineups: <strong>10 Confirmed Workshop Speakers</strong> and <strong>37 Confirmed Symposium Speakers</strong>. Drag or swipe to explore, click a photo to view the full profile.',
       spSearchPlaceholder: 'Search name, role, or institution…',
       wsListTitle: '1. Workshop Speakers',
       wsListSub: 'Clinical & practical hands-on workshop instructors (Photo · Name · Position/Role)',
@@ -386,7 +386,7 @@
       spScript: 'Jajaran Pakar',
       spTag: '04 / 08 · Galeri Pameran Pembicara',
       spHeading: 'Pembicara & Pakar',
-      spDesc: 'Dua deretan narasumber: <strong>10 Pembicara Workshop Terkonfirmasi</strong> dan <strong>42 Pembicara Symposium</strong>. Seret atau geser untuk menjelajah, klik foto untuk melihat profil lengkap.',
+      spDesc: 'Dua deretan narasumber: <strong>10 Pembicara Workshop Terkonfirmasi</strong> dan <strong>37 Pembicara Symposium Terkonfirmasi</strong>. Seret atau geser untuk menjelajah, klik foto untuk melihat profil lengkap.',
       spSearchPlaceholder: 'Cari nama, jabatan, atau institusi…',
       wsListTitle: '1. Pembicara Workshop',
       wsListSub: 'Instruktur praktik klinis & teknis workshop (Foto · Nama · Jabatan/Peran)',
@@ -607,30 +607,64 @@
     };
   });
 
-  const CONFERENCE_SPEAKERS = Array.from({ length: 42 }, (_, idx) => {
+  const SYMPOSIUM_SPEAKERS_DATA = [
+    { name: 'Prof. Muchtaruddin Mansyur', topic: 'Ethical Decision-Making in Occupational Medicine: Navigating Professional Responsibilities, Worker Rights, and Organizational Interests' },
+    { name: 'dr. Peter Conaughton', topic: 'Bridging Policy and Practice in Occupational Health' },
+    { name: 'President Elect ICOH', topic: 'From Global Evidence to Local Action: Bridging Occupational Health Gaps Across Diverse Workforces' },
+    { name: 'Dr. dr. Liem Jen Fuk, MKK, Sp.Ok., Subsp.ToksiKO(K)', topic: 'Shaping the Future of Occupational Medicine through Education and Leadership' },
+    { name: 'Dr. dr. Astrid B. Sulistomo, MPH, Sp.Ok, Subsp.BioKO(K)', topic: 'Navigating Complex Fitness-for-Work Decisions in Occupational Medicine' },
+    { name: 'dr. Iwan Susilo Joko, MKK, Sp.Ok', topic: 'From Compliance to Impact: Measuring the Value of Occupational Health Programs' },
+    { name: 'dr. Vitri Widyaningsih, MS, Ph.D', topic: 'Integrating Occupational Health into Primary Healthcare: Lessons from Central Java' },
+    { name: 'Prof. Dr. Sunisa Chaiklieng', topic: 'Advancing Occupational Health Protection for Agricultural Workers: Lessons from Thailand' },
+    { name: 'dr. David Rudy Wibowo, Sp.Ok', topic: 'Standardizing Occupational Health Services through Clinical Pathways and Quality Assurance' },
+    { name: 'Prof. Dr. dr. Stevanus Adrianto Passat, SH, MKK, MH, MM, C.Med, CIRP, QRGP, FIMMA', topic: 'Disability and Inclusive Employment: Medicolegal and Social Health Insurance Perspectives' },
+    { name: 'dr. Rakhmi Savitri, MKK, SpOk', topic: 'From Clinical Recovery to Work Readiness: Occupational Rehabilitation and Return-to-Work' },
+    { name: 'dr. Kiki Sutjahyo, MS, SpOk, Subsp. ToksiKO', topic: 'Recognizing Occupational Toxicity: Clinical Red Flags and Exposure-Based Diagnosis' },
+    { name: 'dr. Franseda, SpOk', topic: 'From Suspected Work-Related Disease to Defensible Clinical Causation' },
+    { name: 'dr. Lidwina Margaretha Laka Bansena, Sp.Ok', topic: 'Optimizing Medical Surveillance for Early Detection of Occupational Diseases' },
+    { name: 'dr. Agustina Puspitasari, SpOk, Subsp. BioKO(K)', topic: 'Integrating Vaccination and Primary Prevention into Worker Health Programs' },
+    { name: 'Prof. Dr. dr. Dewi Sumaryani Soemarko, MS, Sp.Ok., Subsp.PsiKO(K)', topic: 'Occupational Health Risks in Land Transportation: Evidence to Practice' },
+    { name: 'dr. Endang Jojor Tinambunan, SpOk', topic: 'Fitness for Safety-Critical Jobs: Risk-Based Decisions in Heavy Industry' },
+    { name: 'Prof. Koji Mori', topic: 'Beyond Compliance: Health and Productivity Management as a Strategic Investment in Sustainable Workforces' },
+    { name: 'Prof. David Koh', topic: 'The Evolving Landscape of Occupational Medicine: Global Evidence, Emerging Risks, and New Frontiers' },
+    { name: 'dr. Ratih Nurdiany Sumirat, MKK, SpOk, HIMA', topic: 'Managing Chemical Exposures in Mining and Oil & Gas: From Exposure Assessment to Occupational Disease Prevention' },
+    { name: 'dr. Bramantyo Eko Wahyudi, MKK, Sp.Ok', topic: 'Managing Occupational Health Across Multiple Mining Sites: Challenges and Best Practices' },
+    { name: 'Prof. Tomohiro Ishimaru', topic: 'Advancing Occupational Health Services for Small Enterprises and Informal Workers: Lessons from Pneumoconiosis Research in Kazakhstan' },
+    { name: 'Ms. Yuka Shimizu', topic: 'Strengthening Social Protection and Partnerships for Healthy, Resilient, and Sustainable Workforces' },
+    { name: 'dr. Freddy Christianto, MKK, SpOk', topic: 'Artificial Intelligence in Occupational Medicine: Model Development, Validation, and Clinical Translation' },
+    { name: 'dr. Iwan Sugiarta, Sp.Ok', topic: 'Beyond Annual MCU: Implementing Integrated Digital Occupational Health Management Systems' },
+    { name: 'dr. Denta Aditya Episana, MKK, Sp.Ok', topic: 'Bridging Hospitals and Workplaces through Digital Occupational Health Services' },
+    { name: 'dr. Dewi Yunia Fitriani, SpOk, PhD', topic: 'Planetary Health in Occupational Medicine: A New Perspective on Workplace Risk Assessment' },
+    { name: 'Dr. Gogillan Sevaratnam', topic: 'Occupational Health in the Green Transition: Emerging Risks and Strategies for Sustainable Worker Protection' },
+    { name: 'Muthia Ashifa, SKM, M.K.K.K, HIU, CCMs', topic: 'Protecting Workers from Extreme Heat: Evidence-Based Strategies for Occupational Heat Stress Prevention' },
+    { name: 'Prof. Akinori Nakata', topic: 'Social Jetlag in Modern Workplaces: Implications for Worker Health and Management Strategies' },
+    { name: 'Dr. dr. Yosephine Sri Sutanti, MS, SpOk, Subsp PsiKO', topic: 'Mental Health at Work: From Early Recognition to Fitness-for-Work Decisions' },
+    { name: 'Dr. dr. Suryo Wibowo, MKK, SpOk, Subsp. PsiKO(K)', topic: 'When Fatigue Compromises Safety: Cognitive Performance and Fitness for Duty in High-Risk Work' },
+    { name: 'Dr. Haris Setyawan, SKM, M.Kes.', topic: 'Managing Fatigue Risks in Shift Work: From Workload Assessment to Preventive Controls' },
+    { name: 'dr. Reny Mulyani, MKK, Sp.Ok', topic: 'Managing Chronic Diseases at Work: Integrating Clinical Care, Functional Assessment, and Job Retention' },
+    { name: 'dr. Izzatul Abadiyah, SpOk', topic: 'Preventing Cardiometabolic Diseases through Workplace Lifestyle and Health Promotion Programs' },
+    { name: 'Ardiyanto, S.T., M.Sc., Ph.D., AEP', topic: 'From Ergonomic Risk Assessment to Workplace Redesign: Evidence-Based Strategies for MSD Prevention' },
+    { name: 'dr. Wening Tri Mawanti, Sp.Ok', topic: 'Clinical Management of Work-Related Low Back Pain: From Diagnosis to Functional Recovery' },
+  ];
+
+  const CONFERENCE_SPEAKERS = SYMPOSIUM_SPEAKERS_DATA.map((item, idx) => {
     const num = String(idx + 1).padStart(2, '0');
-    const baseRole = CONFERENCE_ROLES[idx % CONFERENCE_ROLES.length];
-    const panelNum = Math.floor(idx / CONFERENCE_ROLES.length) + 1;
-    const role = {
-      en: baseRole.en + (idx >= CONFERENCE_ROLES.length ? ` (Panel ${panelNum})` : ''),
-      id: baseRole.id + (idx >= CONFERENCE_ROLES.length ? ` (Panel ${panelNum})` : ''),
-    };
     const coord = GALLERY_COORDS[idx % GALLERY_COORDS.length];
     return {
       id: `conf-speaker-${num}`,
       track: 'conference',
       photo: null, // isi URL/path foto resmi, mis. './assets/brand/speakers/sem-01.jpg'
-      slotLabel: { en: `Conference Speaker ${num}`, id: `Pembicara Konferensi ${num}` },
-      fullName: { en: 'To Be Announced', id: 'Akan Diumumkan' },
-      titles: { en: 'Academic & Professional Titles — TBA', id: 'Gelar Akademik & Profesi — TBA' },
-      positionTitle: role,
-      institution: { en: 'Institution To Be Announced', id: 'Institusi Akan Diumumkan' },
-      presentationTitle: { en: 'Conference Lecture Topic To Be Announced', id: 'Topik Kuliah Konferensi Akan Diumumkan' },
+      slotLabel: { en: `Symposium Speaker ${num}`, id: `Pembicara Symposium ${num}` },
+      fullName: { en: item.name, id: item.name },
+      titles: { en: 'Symposium Speaker · IOMU XIX Solo 2027', id: 'Pembicara Symposium · IOMU XIX Solo 2027' },
+      positionTitle: { en: item.topic, id: item.topic },
+      institution: { en: 'IOMU XIX Solo 2027 Faculty', id: 'Pembicara IOMU XIX Solo 2027' },
+      presentationTitle: { en: item.topic, id: item.topic },
       biography: {
-        en: 'Confirmed conference speaker identity, academic title, photo, and abstract details will be announced by the IOMU 2027 Scientific Committee.',
-        id: 'Identitas resmi pembicara konferensi, gelar akademik, foto, dan abstrak akan diumumkan oleh Komite Ilmiah IOMU 2027.',
+        en: `Confirmed Symposium speaker presenting "${item.topic}" at IOMU XIX Solo 2027 (May 8–9, 2027 at Hotel Alila Solo). Portrait and detailed biography to follow.`,
+        id: `Pembicara Symposium terkonfirmasi dengan topik "${item.topic}" pada IOMU XIX Solo 2027 (8–9 Mei 2027 di Hotel Alila Solo). Foto dan biografi lengkap menyusul.`,
       },
-      status: 'Coming Soon',
+      status: 'Confirmed',
       position: coord,
       cameraFocusPos: [coord[0] < 0 ? -3.5 : 3.5, 3.2, coord[2] + 6],
       cameraLookAt: [coord[0], 2.3, coord[2]],
@@ -796,7 +830,7 @@
       { index: 1, code: '01 / 08', id: 'home', menuLabel: { en: 'Home', id: 'Beranda' }, title: { en: 'Welcome to Solo', id: 'Selamat Datang di Solo' }, subtitle: { en: 'Opening Gunungan & Chairperson Welcomes', id: 'Gerbang Gunungan & Sambutan Pimpinan' }, progressStart: 0.0, progressEnd: 0.125 },
       { index: 2, code: '02 / 08', id: 'about', menuLabel: { en: 'About Us', id: 'Tentang Kami' }, title: { en: 'About IOMU 2027', id: 'Tentang IOMU 2027' }, subtitle: { en: 'Know More About Our Grand Event', id: 'Kenali Lebih Dekat Acara Kami' }, progressStart: 0.125, progressEnd: 0.25 },
       { index: 3, code: '03 / 08', id: 'workshops', menuLabel: { en: 'Program', id: 'Program' }, title: { en: 'Workshops & Symposia', id: 'Workshop & Simposium' }, subtitle: { en: 'May 7 Workshop · May 8–9 Conference', id: '7 Mei Workshop · 8–9 Mei Konferensi' }, progressStart: 0.25, progressEnd: 0.375 },
-      { index: 4, code: '04 / 08', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '10 Workshop Faculty & 40+ Symposium Speakers', id: '10 Instruktur Workshop & 40+ Pembicara' }, progressStart: 0.375, progressEnd: 0.50 },
+      { index: 4, code: '04 / 08', id: 'speakers', menuLabel: { en: 'Speaker', id: 'Pembicara' }, title: { en: 'Speakers & Experts', id: 'Pembicara & Pakar' }, subtitle: { en: '10 Workshop & 37 Symposium Speakers', id: '10 Instruktur Workshop & 37 Pembicara Symposium' }, progressStart: 0.375, progressEnd: 0.50 },
       { index: 5, code: '05 / 08', id: 'gallery', menuLabel: { en: 'Gallery', id: 'Galeri' }, title: { en: 'Gallery — Past Moments', id: 'Galeri — Post Moments' }, subtitle: { en: 'IOMU Documentation & Highlights', id: 'Dokumentasi & Sorotan IOMU' }, progressStart: 0.50, progressEnd: 0.625 },
       { index: 6, code: '06 / 08', id: 'explore-solo', menuLabel: 'Explore Solo', menuLabelObj: { en: 'Explore Solo', id: 'Jelajah Solo' }, title: { en: 'Explore Solo', id: 'Jelajah Solo' }, subtitle: { en: 'Surakarta Heritage & Cultural Stories', id: 'Warisan Budaya & Destinasi Solo' }, progressStart: 0.625, progressEnd: 0.75 },
       { index: 7, code: '07 / 08', id: 'accommodation', menuLabel: { en: 'Accommodation', id: 'Akomodasi' }, title: { en: 'Venue & Accommodation', id: 'Venue & Akomodasi' }, subtitle: { en: 'Alila Solo & Partner Alternatives', id: 'Alila Solo & Pilihan Sekitar' }, progressStart: 0.75, progressEnd: 0.875 },
@@ -2471,7 +2505,7 @@
     return `<button type="button" class="iomu-arc-card iomu-arc-card--${rowKey}" data-select-speaker="${sp.id}" data-arc-index="${i}" aria-label="${escapeHtml(`${t('spViewProfile')}: ${name}, ${role}`)}" style="${style}">
         <span class="iomu-arc-photo iomu-arc-tone-${tone}">${photo}</span>
         <span class="iomu-arc-badge">
-          <span class="iomu-arc-label">${rowKey === 'ws' ? 'Workshop' : 'Conference'} · ${escapeHtml(num)}</span>
+          <span class="iomu-arc-label">${rowKey === 'ws' ? 'Workshop' : 'Symposium'} · ${escapeHtml(num)}</span>
           <span class="iomu-arc-name">${escapeHtml(name)}</span>
         </span>
       </button>`;
