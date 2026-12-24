@@ -60,7 +60,7 @@
       mode3d: '3D',
       heroTag: '01 / 08 · HOME',
       heroEyebrow: 'ANNUAL EVENT',
-      heroTitleGold: 'CONFERENCE',
+      heroTitleGold: 'SYMPOSIUM',
       heroSubtitleYear: 'IOMU 2027',
       bookReservation: 'BOOK RESERVATION',
       buyTicket: 'Buy Ticket',
@@ -149,12 +149,12 @@
       wsSchedulePointer: 'The detailed three-day conference and workshop rundown is accessible via the Event Schedule section or by exploring each detail popup on the right.',
       wsAccessRundownHero: 'Access Event Rundown Here',
       wsMoreDetailsTitle: 'MORE DETAILS',
-      wsMoreConf: 'Conference',
+      wsMoreConf: 'Symposium',
       wsMoreConfSub: 'Symposium Days · May 8–9, 2027',
       wsMoreWorkshop: 'Workshop',
       wsMoreWorkshopSub: '5 Hands-On Tracks · May 7, 2027',
       wsMorePricing: 'Pricing',
-      wsMorePricingSub: 'Package Tiers & Fees (TBA)',
+      wsMorePricingSub: 'Early Bird & Regular Fees',
       wsMoreOralPoster: 'Oral and Poster Presentation',
       wsMoreOralPosterSub: 'Call for Abstracts & Scientific Sessions',
       wsClickInspect: 'View details',
@@ -179,26 +179,26 @@
       spScript: 'Distinguished Faculty',
       spTag: '04 / 08 · Speaker Exhibition Colonnade',
       spHeading: 'Speakers & Experts',
-      spDesc: 'Two dedicated speaker lineups: <strong>15 Workshop Speakers</strong> and <strong>42 Conference Speakers</strong>. Official names and portraits follow Scientific Committee confirmation. Drag or swipe to explore, click a photo to view the profile.',
+      spDesc: 'Two dedicated speaker lineups: <strong>15 Workshop Speakers</strong> and <strong>42 Symposium Speakers</strong>. Official names and portraits follow Scientific Committee confirmation. Drag or swipe to explore, click a photo to view the profile.',
       spSearchPlaceholder: 'Search name, role, or institution…',
       wsListTitle: '1. Workshop Speakers',
       wsListSub: 'Clinical & practical hands-on workshop instructors (Photo · Name · Position/Role)',
       wsBadge: 'Workshop Track · To Be Announced',
-      confListTitle: '2. Conference Speakers',
+      confListTitle: '2. Symposium Speakers',
       confListSub: 'Keynote, plenary & international symposium faculty (Photo · Name · Position/Role)',
       showCompact: 'Show Compact Grid (12)',
       showAllPrefix: 'Show All',
-      confSpeakersSuffix: 'Conference Speakers',
+      confSpeakersSuffix: 'Symposium Speakers',
       spFilterAll: 'All Faculty & Speakers',
       spFilterWs: 'Workshop Faculty',
-      spFilterConf: 'Conference Faculty',
+      spFilterConf: 'Symposium Faculty',
       spTopicLabel: 'SESSION TOPIC',
       spViewProfile: 'View Profile',
       spSearchLabel: 'Search speakers',
       spWsEyebrow: 'Track 01 · Hands-on Clinical Workshops',
       spWsTitle: 'Workshop Speakers',
       spSemEyebrow: 'Track 02 · Plenary & Symposium',
-      spSemTitle: 'Conference Speakers',
+      spSemTitle: 'Symposium Speakers',
       spPeople: 'speakers',
       spOf: 'of',
       spDragHint: 'Drag / swipe',
@@ -356,12 +356,12 @@
       wsSchedulePointer: 'Rundown lengkap acara tiga hari dapat diakses melalui tombol Jadwal Acara di samping atau dengan mengklik setiap menu detail di kotak More Details.',
       wsAccessRundownHero: 'Akses Rundown Acara di Sini',
       wsMoreDetailsTitle: 'MORE DETAILS',
-      wsMoreConf: 'Conference',
+      wsMoreConf: 'Symposium',
       wsMoreConfSub: 'Hari Simposium · 8–9 Mei 2027',
       wsMoreWorkshop: 'Workshop',
       wsMoreWorkshopSub: '5 Jalur Praktik · 7 Mei 2027',
       wsMorePricing: 'Pricing',
-      wsMorePricingSub: 'Kategori & Biaya Registrasi (TBA)',
+      wsMorePricingSub: 'Tarif Early Bird & Reguler',
       wsMoreOralPoster: 'Oral and Poster Presentation',
       wsMoreOralPosterSub: 'Panggilan Abstrak & Presentasi Ilmiah',
       wsClickInspect: 'Lihat detail',
@@ -3188,7 +3188,7 @@
           </div>
           <div class="pt-1">
             <a href="${conferenceRegisterUrl}" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full bg-kawung-gold px-6 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-keraton shadow-sm transition hover:bg-light-gold">
-              ${isId ? 'Daftar Conference / Symposium' : 'Register Conference / Symposium'} ↗
+              ${isId ? 'Daftar Symposium' : 'Register Symposium'} ↗
             </a>
           </div>
         </div>`;
@@ -3213,50 +3213,95 @@
           <div id="iomu-modal-workshop-accordion" class="iomu-ws-acc-list"></div>
         </div>`;
     } else if (current === 'pricing') {
+      const wsPricingLinks = [
+        { code: 'WS 1', title: 'Human-in-the-Loop AI in Occupational Medicine', url: 'https://event.perdoki.or.id/events/show/a388a715-d7c6-40bc-8418-f45ab444d3b3' },
+        { code: 'WS 2', title: 'Advanced Health Impact Assessment', url: 'https://event.perdoki.or.id/events/show/a38917cd-7155-4bc8-9916-9668d224d5dc' },
+        { code: 'WS 3', title: 'Fatigue Risk Management', url: 'https://event.perdoki.or.id/events/show/a3892099-b7bd-43fe-ba1f-205cfc478195' },
+        { code: 'WS 4', title: 'Work-Related Musculoskeletal Disorders', url: 'https://event.perdoki.or.id/events/show/a38922b7-2cbf-4d21-b511-17bf1ebe86d5' },
+        { code: 'WS 5', title: 'Etiologic Reasoning: Cognitive Bias and Noise (Sp.Ok only)', url: 'https://event.perdoki.or.id/events/show/a3893356-2acc-49e4-bbf2-42da34e8b09d' },
+      ];
       bodyHtml = `
         <div class="space-y-5">
           <div class="rounded-2xl border border-kawung-gold bg-white/90 p-4">
             <span class="inline-block rounded-full bg-keraton px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-kawung-gold">
-              ${isId ? 'Status Biaya · Segera Diumumkan (TBA)' : 'Registration Fees · To Be Announced'}
+              ${isId ? 'Early Bird: 24 Des 2026 – 14 Mar 2027' : 'Early Bird: 24 Dec 2026 – 14 Mar 2027'}
             </span>
             <h3 class="mt-2 font-display text-xl font-extrabold text-keraton">
-              ${isId ? 'Struktur Paket & Biaya Registrasi IOMU 2027' : 'IOMU 2027 Package Tiers & Registration Fees'}
+              ${isId ? 'Biaya Registrasi Symposium & Workshop IOMU 2027' : 'IOMU 2027 Symposium & Workshop Registration Fees'}
             </h3>
             <p class="mt-1 text-xs leading-relaxed text-emerald sm:text-sm">
               ${
                 isId
-                  ? 'Tarif resmi Early Bird, Regular, dan Onsite untuk IOMU XIX Solo 2027 akan segera dirilis oleh Panitia melalui portal resmi event.perdoki.or.id.'
-                  : 'Official Early Bird, Regular, and Onsite registration fees for IOMU XIX Solo 2027 are currently To Be Announced and will be published via event.perdoki.or.id.'
+                  ? 'Tarif Early Bird berlaku 24 Desember 2026 hingga 14 Maret 2027. Harga normal dicoret sebagai pembanding. Pendaftaran dilakukan langsung melalui portal resmi event.perdoki.or.id.'
+                  : 'Early Bird rates apply from 24 December 2026 to 14 March 2027. Regular rates are shown struck through for reference. Register directly via event.perdoki.or.id.'
               }
             </p>
           </div>
-          <div class="space-y-4">
-            <div>
-              <h4 class="mb-2 font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
-                1. ${isId ? 'Konferensi Internasional (8–9 Mei 2027)' : 'International Conference (May 8–9, 2027)'}
-              </h4>
-              <div class="overflow-x-auto">
-                <table class="iomu-prog-table">
-                  <thead><tr><th>${isId ? 'Kategori Peserta' : 'Participant Category'}</th><th>Early Bird</th><th>Regular</th><th>Onsite</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>PERDOKI Member</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
-                    <tr><td><strong>Non-PERDOKI / General & Company Doctor</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
-                    <tr><td><strong>International Delegate</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
-                  </tbody>
-                </table>
+          <div class="space-y-5">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
+                  1. ${isId ? 'Symposium (8–9 Mei 2027)' : 'Symposium (May 8–9, 2027)'}
+                </h4>
+                <a href="${conferenceRegisterUrl}" target="_blank" rel="noreferrer" class="rounded-full bg-kawung-gold px-4 py-1.5 font-display text-[11px] font-extrabold text-keraton transition hover:bg-light-gold">
+                  ${isId ? 'Daftar Symposium' : 'Register Symposium'} ↗
+                </a>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl border border-kawung-gold/60 bg-white p-4 shadow-sm">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-dark-gold">Member Price</p>
+                  <p class="mt-1 text-xs font-semibold text-emerald/70 line-through" style="text-decoration:line-through;color:#c24141;">Rp 3.250.000</p>
+                  <p class="font-display text-lg font-extrabold text-keraton">Rp 2.350.000</p>
+                  <p class="mt-1 text-[10px] font-medium text-emerald">Early Bird · 24-12-2026 to 14-03-2027</p>
+                </div>
+                <div class="rounded-2xl border border-kawung-gold/60 bg-white p-4 shadow-sm">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-dark-gold">Nationals Price</p>
+                  <p class="mt-1 text-xs font-semibold" style="text-decoration:line-through;color:#c24141;">Rp 3.250.000</p>
+                  <p class="font-display text-lg font-extrabold text-keraton">Rp 2.550.000</p>
+                  <p class="mt-1 text-[10px] font-medium text-emerald">Early Bird · 24-12-2026 to 14-03-2027</p>
+                </div>
+                <div class="rounded-2xl border border-kawung-gold/60 bg-white p-4 shadow-sm">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-dark-gold">International Price</p>
+                  <p class="mt-1 text-xs font-semibold" style="text-decoration:line-through;color:#c24141;">Rp 5.600.000</p>
+                  <p class="font-display text-lg font-extrabold text-keraton">Rp 4.900.000</p>
+                  <p class="mt-1 text-[10px] font-medium text-emerald">Early Bird · 24-12-2026 to 14-03-2027</p>
+                </div>
               </div>
             </div>
-            <div>
-              <h4 class="mb-2 font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
-                2. ${isId ? 'Paket Workshop + Konferensi (7–9 Mei 2027)' : 'Workshop + Conference Package (May 7–9, 2027)'}
+
+            <div class="space-y-2.5">
+              <h4 class="font-display text-xs font-extrabold uppercase tracking-wider text-dark-gold">
+                2. ${isId ? 'Symposium + Workshop 1–5 (7–9 Mei 2027)' : 'Symposium + Workshop 1–5 (May 7–9, 2027)'}
               </h4>
-              <div class="overflow-x-auto">
+              <div class="grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl border border-kawung-gold/60 bg-white p-4 shadow-sm">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-dark-gold">Member Price</p>
+                  <p class="mt-1 text-xs font-semibold" style="text-decoration:line-through;color:#c24141;">Rp 4.600.000</p>
+                  <p class="font-display text-lg font-extrabold text-keraton">Rp 3.950.000</p>
+                  <p class="mt-1 text-[10px] font-medium text-emerald">Early Bird · 24-12-2026 to 14-03-2027</p>
+                </div>
+                <div class="rounded-2xl border border-kawung-gold/60 bg-white p-4 shadow-sm">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-dark-gold">Nationals Price</p>
+                  <p class="mt-1 text-xs font-semibold" style="text-decoration:line-through;color:#c24141;">Rp 4.600.000</p>
+                  <p class="font-display text-lg font-extrabold text-keraton">Rp 4.150.000</p>
+                  <p class="mt-1 text-[10px] font-medium text-emerald">Early Bird · 24-12-2026 to 14-03-2027</p>
+                </div>
+                <div class="rounded-2xl border border-kawung-gold/60 bg-white p-4 shadow-sm">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-dark-gold">International Price</p>
+                  <p class="mt-1 text-xs font-semibold" style="text-decoration:line-through;color:#c24141;">Rp 8.000.000</p>
+                  <p class="font-display text-lg font-extrabold text-keraton">Rp 7.000.000</p>
+                  <p class="mt-1 text-[10px] font-medium text-emerald">Early Bird · 24-12-2026 to 14-03-2027</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto pt-1">
                 <table class="iomu-prog-table">
-                  <thead><tr><th>${isId ? 'Kategori Peserta' : 'Participant Category'}</th><th>Early Bird</th><th>Regular</th><th>Onsite</th></tr></thead>
+                  <thead><tr><th>${isId ? 'Paket Workshop' : 'Workshop Package'}</th><th>${isId ? 'Early Bird (Member / National / Int’l)' : 'Early Bird (Member / National / Int’l)'}</th><th>${isId ? 'Daftar' : 'Register'}</th></tr></thead>
                   <tbody>
-                    <tr><td><strong>PERDOKI Member</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
-                    <tr><td><strong>Non-PERDOKI / General & Company Doctor</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
-                    <tr><td><strong>International Delegate</strong></td><td>TBA</td><td>TBA</td><td>TBA</td></tr>
+                    ${wsPricingLinks
+                      .map(
+                        (w) => `<tr><td><strong>${w.code}:</strong> ${w.title}</td><td>Rp 3.950.000 / Rp 4.150.000 / Rp 7.000.000</td><td><a href="${w.url}" target="_blank" rel="noreferrer" class="font-bold text-dark-gold hover:underline">${isId ? 'Daftar' : 'Register'} ↗</a></td></tr>`
+                      )
+                      .join('')}
                   </tbody>
                 </table>
               </div>
