@@ -25,6 +25,7 @@
     panggungSanggaBuwanaPhoto: `${assetBase}/landmark-panggung-sangga-buwana.png`,
     delegates2026OverlayPhoto: `${assetBase}/foto-peserta-2026-overlay.jpg`,
     homeHeroVideo: `${assetBase}/home-hero-bg.mp4`,
+    footerBannerVideo: `${assetBase}/footer-banner-video.mp4`,
     pinGoldIcon: `${assetBase}/icon-pin-emas.png`,
     footerDelegatesPhoto: `${assetBase}/foto-peserta-footer.jpg`,
     logoFooterWhite: `${assetBase}/logo-footer-white.png`,
@@ -4630,16 +4631,16 @@ ${arcRowHtml('sem')}
       </main>
 
       <footer class="relative z-20 overflow-hidden border-t border-kawung-gold/40 bg-keraton text-ivory">
-        <!-- Swipe In / Swipe Out Delegates Photo Banner with White Logo, replacing the silhouette -->
+        <!-- Swipe In / Swipe Out Video Banner with White IOMU Logo on Left -->
         <div class="relative mx-auto max-w-5xl px-4 py-8 sm:py-12">
           <div id="iomu-footer-banner" class="iomu-swipe-banner is-out relative overflow-hidden rounded-3xl border-2 border-kawung-gold shadow-keraton bg-keraton/95">
-            <!-- Delegates Photo Background -->
-            <img src="${ASSETS.footerDelegatesPhoto}" alt="IOMU 2027 Solo Delegates" class="h-64 sm:h-80 md:h-[380px] w-full object-cover object-center filter brightness-[0.88]" />
-            <!-- Soft Gradient Vignette for optimal logo contrast -->
-            <div class="absolute inset-0 bg-gradient-to-t from-keraton/85 via-transparent to-keraton/35 pointer-events-none"></div>
-            <!-- Centered White IOMU 2027 Logo in front of image -->
-            <div class="absolute inset-0 flex items-center justify-center p-6 sm:p-10 pointer-events-none">
-              <img src="${ASSETS.logoFooterWhite}" alt="IOMU SOLO 2027" class="iomu-banner-logo w-64 sm:w-80 md:w-[440px] max-w-[85%] object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]" />
+            <!-- Looping Video Background -->
+            <video src="${ASSETS.footerBannerVideo}" poster="${ASSETS.footerDelegatesPhoto}" autoplay muted loop playsinline preload="auto" class="h-64 sm:h-80 md:h-[380px] w-full object-cover object-center" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;min-height:260px;"></video>
+            <!-- Soft Left Gradient Vignette for optimal white logo contrast -->
+            <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(90deg, rgba(12,30,27,0.72) 0%, rgba(12,30,27,0.34) 40%, rgba(12,30,27,0.04) 75%, rgba(12,30,27,0) 100%);"></div>
+            <!-- White IOMU 2027 Logo positioned on the left (open area) -->
+            <div class="absolute inset-0 flex items-center justify-start p-6 sm:p-10 pointer-events-none" style="padding-left:clamp(1.5rem,5vw,3.5rem);">
+              <img src="${ASSETS.logoFooterWhite}" alt="IOMU SOLO 2027" class="iomu-banner-logo object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]" style="width:clamp(180px,32vw,340px);max-width:52%;height:auto;" />
             </div>
           </div>
         </div>
